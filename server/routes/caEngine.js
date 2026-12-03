@@ -14,10 +14,10 @@ import {
   auditVendorInvoice,
   generateSchedule3Financials,
   generateForm3CDTaxAudit,
-  askCaCopilotRagVector,
 } from "../caEngine.js";
 import { getBusinessesForUser, getBusinessForUser } from "../db.js";
 import { listDocumentsForUser } from "../operations.js";
+import { askCaCopilot } from "../assistant.js";
 
 const router = Router();
 
@@ -338,9 +338,13 @@ router.get("/form3cd-tax-audit", async (_req, res) => {
 // Ask Copilot (RAG)
 router.post("/ask-copilot", async (req, res) => {
   try {
-    const schema = z.object({ query: z.string().trim().min(1, "Query is required.").max(2000) });
+    const schema = z.object({
+      query: z.string().trim().min(1, "Query is required.").max(2000),
+      businessId: z.coerce.number().int().positive().optional(),
+    });
     const parsed = schema.parse(req.body ?? {});
-    const result = await askCaCopilotRagVector(parsed.query);
+    const businessId = await resolveBusinessId(req.user.id, parsed.businessId);
+    const result = await askCaCopilot(req.user.id, { query: parsed.query, businessId });
     return sendData(res, result);
   } catch (error) {
     return sendError(res, error, 400);

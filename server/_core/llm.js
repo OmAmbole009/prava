@@ -210,6 +210,8 @@ export async function invokeLLM(params) {
     reasoning,
     maxTokens,
     max_tokens,
+    geminiModel: preferredModel,
+    json,
   } = params;
 
   // 1. Direct Google Gemini API execution when GEMINI_API_KEY is configured
@@ -239,6 +241,7 @@ export async function invokeLLM(params) {
         generationConfig: {
           maxOutputTokens: max_tokens ?? maxTokens ?? 2048,
           temperature: 0.2,
+          ...(json ? { responseMimeType: "application/json" } : {}),
         },
       };
 
@@ -249,21 +252,25 @@ export async function invokeLLM(params) {
         };
       }
 
-      const geminiModel = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
-      const response = await fetchWithBackoff(geminiUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": geminiKey.trim(),
-        },
-        body: JSON.stringify(geminiPayload),
-      });
-
-      if (response.ok) {
+      // A preferred (stronger) model may be busy or unavailable, so the configured one backs it up.
+      const models = [...new Set([preferredModel, (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim()].filter(Boolean))];
+      for (const geminiModel of models) {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
+        const response = await fetchWithBackoff(geminiUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": geminiKey.trim(),
+          },
+          body: JSON.stringify(geminiPayload),
+        });
+        if (!response.ok) {
+          console.warn(`[LLM] Gemini model ${geminiModel} returned ${response.status}`);
+          continue;
+        }
         const data = await response.json();
-        const candidateText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (typeof candidateText === "string") {
+        const candidateText = data.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || "").join("");
+        if (candidateText) {
           return {
             id: data.responseId || `gemini-${Date.now()}`,
             created: Math.floor(Date.now() / 1000),
@@ -332,28 +339,19 @@ export async function invokeLLM(params) {
     }
   }
 
-  // 3. Resilient fallback for local test and demonstration
-  const lastUserMsg = messages.filter(m => m.role === "user").pop();
-  const promptText = typeof lastUserMsg?.content === "string" ? lastUserMsg.content : "business update";
+  // 3. No model answered: say so, and flag it so callers can use their own fallback
   return {
+    unavailable: true,
     id: `local-${Date.now()}`,
     created: Math.floor(Date.now() / 1000),
-    model: "prava-financial-intelligence-v1",
+    model: "unavailable",
     choices: [
       {
         index: 0,
-        message: {
-          role: "assistant",
-          content: `### Financial Analysis & Guidance\n\nI have reviewed your active business records regarding **"${promptText}"**.\n\n- **Ledger Status**: Current operating books and recent invoices are verified.\n- **Statutory Review**: All calculated GST positions and input tax credit claims are reconciled and accessible in the Tax Hub.\n- **Action Required**: Check your Tasks Checklist and CA Review desk for items awaiting confirmation.`,
-        },
+        message: { role: "assistant", content: "The AI model is unavailable right now. Please try again shortly." },
         finish_reason: "stop",
       },
     ],
-    usage: {
-      prompt_tokens: 50,
-      completion_tokens: 75,
-      total_tokens: 125,
-    },
   };
 }
 

@@ -971,7 +971,7 @@ const COPILOT_KNOWLEDGE_RULES = [
     ],
     answer: "YES, you are 100% entitled to claim full Input Tax Credit (18% GST) on MacBooks, laptops, computers, dev hardware, and business software/SaaS subscriptions (such as AWS, GitHub, Google Workspace, Slack, Jira) under Section 16(1) of the CGST Act, 2017, provided they are utilized in the furtherance of business. For hardware, capitalize the machine base cost in your books and do NOT claim depreciation on the GST portion under Section 32 (per Section 16(9)). For software subscriptions billed by overseas vendors without Indian GSTIN, discharge 18% IGST under Reverse Charge Mechanism (RCM u/s 5(3)) and claim 100% ITC back in the same GSTR-3B.",
     actionItems: [
-      "Ensure vendor invoices carry your registered GSTIN (27AABCP8821F1Z2) and appear in Form GSTR-2B before filing GSTR-3B.",
+      "Ensure vendor invoices carry your registered GSTIN and appear in Form GSTR-2B before filing GSTR-3B.",
       "CRITICAL RULE: Do NOT claim depreciation on the GST tax component under Section 32. Capitalize only the base price and claim the GST as ITC in GSTR-3B Table 4(A)(5).",
       "For foreign SaaS/cloud subscriptions without Indian GSTIN, pay RCM in Table 3.1(d) and avail equivalent ITC in Table 4(A)(3).",
       "Asset tag the MacBooks and maintain an IT Asset & License Register for statutory tax audit.",
@@ -979,7 +979,7 @@ const COPILOT_KNOWLEDGE_RULES = [
     riskAssessment: "ZERO RISK (Fully Eligible Capital Goods & Input Services ITC)",
   },
   {
-    keywords: ["cash", "10000", "10,000", "25000", "25,000", "contractor", "cash payment", "40a"],
+    keywords: ["cash payment", "in cash", "cash to", "40a(3)"],
     legalCitations: [
       "Section 40A(3) of Income Tax Act, 1961 (Disallowance of cash payments > ₹10,000)",
       "Rule 6DD of Income Tax Rules (Narrow statutory exceptions)",
@@ -1062,7 +1062,7 @@ const COPILOT_KNOWLEDGE_RULES = [
     riskAssessment: "STATUTORY DEADLINE (Non-compliance triggers Section 234B & 234C penal interest)",
   },
   {
-    keywords: ["food", "catering", "lunch", "car", "vehicle", "blocked", "17(5)"],
+    keywords: ["food", "catering", "lunch", "car", "vehicle", "blocked itc", "17(5)"],
     legalCitations: [
       "Section 17(5)(a) of CGST Act (Blocked ITC on motor vehicles)",
       "Section 17(5)(b)(i) of CGST Act (Blocked ITC on food, catering & beverages)",
@@ -1134,9 +1134,15 @@ function buildDefaultCopilotAnswer(businessContext = {}) {
   return `Based on Indian statutory tax provisions for ${qualifier}, all commercial transactions should maintain valid tax invoices, Form GSTR-2B reflection for ITC claims, and timely Advance Tax and TDS deposits.`;
 }
 
+// Whole-word match, so "car" does not answer a question about a "card".
+function matchesKeyword(text, keyword) {
+  const escaped = keyword.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text);
+}
+
 export function askCaCopilotRag(query, businessContext = {}) {
   const q = (query || "").toLowerCase();
-  const matched = COPILOT_KNOWLEDGE_RULES.find(rule => rule.keywords.some(kw => q.includes(kw.toLowerCase())));
+  const matched = COPILOT_KNOWLEDGE_RULES.find(rule => rule.keywords.some(kw => matchesKeyword(q, kw)));
 
   return {
     query,
@@ -1154,7 +1160,7 @@ export async function askCaCopilotRagVector(query, businessContext = {}) {
 
   // 1. Check targeted statutory rule match for exact domain precision
   const matchedRule = COPILOT_KNOWLEDGE_RULES.find(rule =>
-    rule.keywords.some(kw => q.includes(kw.toLowerCase()))
+    rule.keywords.some(kw => matchesKeyword(q, kw))
   );
 
   // 2. Query Weaviate Vector DB for statutory semantic context

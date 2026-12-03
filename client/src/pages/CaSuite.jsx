@@ -211,7 +211,7 @@ export default function CaSuite() {
         if (!q.trim())
             return;
         setCopilotQuery(q);
-        copilotMutation.mutate({ query: q.trim() });
+        copilotMutation.mutate({ query: q.trim(), businessId: activeBiz?.id });
     };
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
@@ -1382,7 +1382,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                           <h5 className="font-bold text-foreground text-xs uppercase tracking-wider text-blue-400">
                             Chartered Accountant Executive Verdict:
                           </h5>
-                          <p className="text-xs text-foreground font-serif leading-relaxed">
+                          <p className="text-xs text-foreground font-serif leading-relaxed whitespace-pre-wrap">
                             {copilotMutation.data.answer}
                           </p>
                         </div>

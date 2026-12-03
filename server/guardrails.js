@@ -79,6 +79,7 @@ const IN_SCOPE_TERMS = [
 
 // Strong business tax/accounting intent indicators that can override domain false-positives
 const STRONG_FINANCIAL_INTENT = [
+  /\b(gst|tds|itc|income[\s-]tax|invoices?|deductible|section\s+\d+)\b/i,
   /\b(tax\s+deductible|business\s+expense|claim\s+(itc|gst|deduction)|gst\s+rate|tds\s+rate|company\s+expense|depreciation\s+rate|invoice\s+for|billing\s+for|company\s+tax)\b/i,
 ];
 

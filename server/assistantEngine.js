@@ -100,14 +100,14 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `Prava is an autonomous financial compliance operating system built for businesses and their accountants:\n\n` +
         `- **[Dashboard](/dashboard)**: Central cockpit displaying live cash runway, monthly revenue/burn, and prioritized operational action items.\n` +
         `- **[Invoices & Receipts](/documents)**: Inward bill repository with AI OCR extraction, line-item verification, and Supabase cloud document archiving.\n` +
-        `- **[Issued Invoices / Sales](/invoices/issued)**: Create professional GST sales invoices and bills with sequential numbering, QR codes, and downloadable PDFs.\n` +
+        `- **[Issued Invoices / Sales](/invoice-studio)**: Create professional GST sales invoices and bills with sequential numbering, QR codes, and downloadable PDFs.\n` +
         `- **[Taxes & Compliance](/tax)**: Real-time GST ledger computing Output Tax on sales, Input Tax Credit (ITC) on purchases, net tax payable, and GSTR-3B preparation.\n` +
         `- **[Autonomous CA Suite](/ca-suite)**: Automated statutory audits for Section 43B(h) MSME limits, Section 194 TDS disallowance, GSTR-2B matching, and Form 3CD clauses.\n` +
         `- **[CA Review Desk](/ca-review)**: Multi-stakeholder collaboration interface for your Chartered Accountant to review flags and authorize filings.\n` +
-        `- **[Reconciliation Hub](/reconciliation)**: Bank statement vs invoice ledger matching, variance resolution, and cash tracking.\n` +
-        `- **[Financial Health & Intelligence](/health)**: Proactive health scoring (0–100), cashflow forecasting, and early warning detection.\n` +
-        `- **[Money In & Out](/finance)**: Deep financial ledger covering revenues, expenses, payables, and receivables.\n` +
-        `- **[Workspace Settings](/settings)**: Legal entity profile, GSTIN configuration, team invitations, and audit log.`,
+        `- **[Reconciliation Hub](/tasks)**: Bank statement vs invoice ledger matching, variance resolution, and cash tracking.\n` +
+        `- **[Financial Health & Intelligence](/dashboard)**: Proactive health scoring (0–100), cashflow forecasting, and early warning detection.\n` +
+        `- **[Money In & Out](/money)**: Deep financial ledger covering revenues, expenses, payables, and receivables.\n` +
+        `- **[Workspace Settings](/onboarding)**: Legal entity profile, GSTIN configuration, team invitations, and audit log.`,
       actions: [
         { label: "Open Dashboard →", path: "/dashboard", variant: "default" },
         { label: "View Autonomous CA Suite →", path: "/ca-suite", variant: "outline" },
@@ -119,13 +119,13 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
   if (/\b(reconciliation|how\s+to\s+reconcile|bank\s+reconcil|unreconciled|match\s+bank|bank\s+statement)\b/i.test(lower)) {
     return {
       answer: `### 🏦 How Bank Reconciliation Works in Prava\n\n` +
-        `1. Go to **[Reconciliation Hub](/reconciliation)**.\n` +
+        `1. Go to **[Reconciliation Hub](/tasks)**.\n` +
         `2. Prava automatically matches bank transactions against verified purchase invoices and sales receipts based on **Amount**, **Date window**, and **Reference/UTR number**.\n` +
         `3. **One-Click Settlement**: Review suggested matches and click **Approve** to mark entries as reconciled.\n` +
         `4. **Exception Handling**: Unmatched items are flagged as uncredited deposits or unpresented cheques so your cash balance matches your bank statement exactly.\n` +
         `5. Reconciled entries are sealed in your permanent audit trail.`,
       actions: [
-        { label: "Open Reconciliation Hub →", path: "/reconciliation", variant: "default" },
+        { label: "Open Reconciliation Hub →", path: "/tasks", variant: "default" },
       ],
     };
   }
@@ -167,13 +167,13 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
   if (/\b(how\s+to\s+create\s+(an?\s+)?invoice|issue\s+invoice|sales\s+invoice|create\s+bill|make\s+an?\s+invoice)\b/i.test(lower)) {
     return {
       answer: `### 🧾 How to Issue GST Sales Invoices\n\n` +
-        `1. Open **[Issued Invoices](/invoices/issued)**.\n` +
+        `1. Open **[Issued Invoices](/invoice-studio)**.\n` +
         `2. Click **Create New Invoice**.\n` +
         `3. Fill in customer details, GSTIN, and place of supply (automatically applies intra-state CGST+SGST or inter-state IGST).\n` +
         `4. Add item descriptions, HSN/SAC codes, quantity, and unit rate.\n` +
         `5. Click **Issue Document**: Generates sequential numbering (e.g. \`INV-2026-0001\`) and a downloadable, branded PDF ready to email to your client.`,
       actions: [
-        { label: "Open Invoicing Hub →", path: "/invoices/issued", variant: "default" },
+        { label: "Open Invoicing Hub →", path: "/invoice-studio", variant: "default" },
       ],
     };
   }
@@ -182,7 +182,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
   if (/\b(invite|add\s+member|add\s+ca|invite\s+accountant|permissions|roles|team\s+access)\b/i.test(lower)) {
     return {
       answer: `### 👥 Inviting Team Members & Chartered Accountants\n\n` +
-        `1. Go to **[Workspace Settings](/settings)** and select the **Members & Access** tab.\n` +
+        `1. Go to **[Workspace Settings](/onboarding)** and select the **Members & Access** tab.\n` +
         `2. Enter the user's work email address.\n` +
         `3. Select their access role:\n` +
         `   - **Owner**: Complete administration, billing, and financial authority.\n` +
@@ -190,7 +190,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `   - **Viewer**: Read-only access to invoices and high-level reports.\n` +
         `4. Click **Send Invitation**: They will receive an email invitation to join this workspace.`,
       actions: [
-        { label: "Open Workspace Settings →", path: "/settings", variant: "default" },
+        { label: "Open Workspace Settings →", path: "/onboarding", variant: "default" },
       ],
     };
   }
@@ -204,7 +204,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `- **Zero Unauthorized Access**: Platform administrators cannot view raw invoice contents or confidential customer contracts.\n` +
         `- **Two-Step Authentication**: Every session is protected by password validation and verified 6-digit OTP dispatch.`,
       actions: [
-        { label: "View Audit Log in Settings →", path: "/settings", variant: "default" },
+        { label: "View Audit Log in Settings →", path: "/onboarding", variant: "default" },
       ],
     };
   }
@@ -217,17 +217,17 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
   if (/\b(my\s+business|our\s+business|my\s+company|our\s+company|company\s+name|legal\s+name|who\s+are\s+we|business\s+details|about\s+my\s+business|what\s+is\s+my\s+business)\b/i.test(lower)) {
     return {
       answer: `### 🏢 Business Entity Profile\n\n` +
-        `- **Operating Name**: **${ws.name || "Prava Technologies Private Limited"}**\n` +
-        `- **Legal Name**: **${ws.legalName || ws.name || "Prava Technologies Private Limited"}**\n` +
-        `- **Entity Type**: ${ws.businessType || "Private Limited Company"}\n` +
-        `- **Industry**: ${ws.industry || "Financial Technology & Cloud Software"}\n` +
-        `- **GSTIN**: \`${ws.gstin || "27AABCP8821F1Z2"}\` (${ws.gstStatus === "registered" ? "Registered (Active)" : "Unregistered"})\n` +
-        `- **Registered Location**: ${ws.city || "Mumbai"}, ${ws.state || "Maharashtra"} (${ws.country || "IN"})\n` +
+        `- **Operating Name**: **${ws.name || "Not recorded"}**\n` +
+        `- **Legal Name**: **${ws.legalName || ws.name || "Not recorded"}**\n` +
+        `- **Entity Type**: ${ws.businessType || "Not recorded"}\n` +
+        `- **Industry**: ${ws.industry || "Not recorded"}\n` +
+        `- **GSTIN**: \`${ws.gstin || "Not recorded"}\` (${ws.gstStatus === "registered" ? "Registered (Active)" : "Unregistered"})\n` +
+        `- **Registered Location**: ${ws.city || "Not recorded"}, ${ws.state || "Not recorded"} (${ws.country || "IN"})\n` +
         `- **Currency & Tax System**: ${ws.currency || "INR"} (${ws.taxSystem || "GST & Indian Direct Tax"})\n` +
-        `- **Contact Email**: ${ws.email || "demo@prava.io"}\n` +
-        `- **Contact Phone**: ${ws.phone || "+91 98200 12345"}`,
+        `- **Contact Email**: ${ws.email || "Not recorded"}\n` +
+        `- **Contact Phone**: ${ws.phone || "Not recorded"}`,
       actions: [
-        { label: "Edit Business Settings →", path: "/settings", variant: "default" },
+        { label: "Edit Business Settings →", path: "/onboarding", variant: "default" },
       ],
     };
   }
@@ -236,14 +236,14 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
   if (/\b(what\s+is\s+(my|our)\s+gst(in)?|what('s|\s+is)\s+our\s+gst\s+number|show\s+(my|our)\s+gstin)\b/i.test(lower)) {
     return {
       answer: `### 🆔 Registered GSTIN\n\n` +
-        `- **GSTIN**: **\`${ws.gstin || "27AABCP8821F1Z2"}\`**\n` +
+        `- **GSTIN**: **\`${ws.gstin || "Not recorded"}\`**\n` +
         `- **Legal Name**: ${ws.legalName || ws.name}\n` +
-        `- **Jurisdiction State**: 27 (Maharashtra)\n` +
+        `- **State**: ${ws.state || "Not recorded"}\n` +
         `- **Status**: Registered & Active for GST compliance.\n\n` +
         `This GSTIN is automatically applied to all your issued sales invoices and GSTR-3B filings.`,
       actions: [
         { label: "View Taxes & GST Position →", path: "/tax", variant: "default" },
-        { label: "Edit Entity Profile →", path: "/settings", variant: "outline" },
+        { label: "Edit Entity Profile →", path: "/onboarding", variant: "outline" },
       ],
     };
   }
@@ -255,10 +255,10 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `- **Available Cash in Bank**: **${fin.cashFormatted || "₹0.00"}**\n` +
         `- **Account Type**: Operating Business Current Account\n` +
         `- **Status**: Live ledger balance synchronized with verified bank transactions.\n\n` +
-        `To inspect unreconciled bank statements or match deposits against invoices, visit [Reconciliation Hub](/reconciliation).`,
+        `To inspect unreconciled bank statements or match deposits against invoices, visit [Reconciliation Hub](/tasks).`,
       actions: [
         { label: "View Money & Cashflow →", path: "/money", variant: "default" },
-        { label: "Open Reconciliation Hub →", path: "/reconciliation", variant: "outline" },
+        { label: "Open Reconciliation Hub →", path: "/tasks", variant: "outline" },
       ],
     };
   }
@@ -269,9 +269,9 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
       answer: `### 📈 Accounts Receivable (Money Owed to You)\n\n` +
         `- **Total Outstanding Receivables**: **${fin.receivablesFormatted || "₹0.00"}**\n` +
         `- **Status**: Customer invoices billed but pending bank receipt.\n\n` +
-        `You can generate new GST-compliant sales invoices or track payment collections at [Issued Invoices](/invoices/issued).`,
+        `You can generate new GST-compliant sales invoices or track payment collections at [Issued Invoices](/invoice-studio).`,
       actions: [
-        { label: "View Issued Invoices →", path: "/invoices/issued", variant: "default" },
+        { label: "View Issued Invoices →", path: "/invoice-studio", variant: "default" },
         { label: "Inspect Financial Position →", path: "/money", variant: "outline" },
       ],
     };
@@ -296,7 +296,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
     return {
       answer: `### 🏛️ Net GST Position & Liability\n\n` +
         `- **Estimated Net GST to Pay**: **${fin.gstPositionFormatted || "₹0.00"}**\n` +
-        `- **Registered GSTIN**: \`${ws.gstin || "27AABCP8821F1Z2"}\`\n` +
+        `- **Registered GSTIN**: \`${ws.gstin || "Not recorded"}\`\n` +
         `- **Computation**: \`Output GST (Sales) - Eligible Input Tax Credit (Verified Purchases)\`\n\n` +
         `Review auto-generated GSTR-3B monthly drafts and send for your Chartered Accountant's review at [Taxes & Compliance](/tax).`,
       actions: [
@@ -319,7 +319,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `You have **${invoices.length}** verified invoices and **${openActions.length}** open action items requiring review.`,
       actions: [
         { label: "Open Financial Cockpit →", path: "/dashboard", variant: "default" },
-        { label: "View Full Money Overview →", path: "/finance", variant: "outline" },
+        { label: "View Full Money Overview →", path: "/money", variant: "outline" },
       ],
     };
   }
@@ -380,7 +380,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `- **What It Excludes**: Indirect expenses such as marketing, sales commissions, office rent, and corporate management salaries.\n` +
         `- **Key Role**: Directly determines **Gross Profit = Revenue - COGS**.`,
       actions: [
-        { label: "View Money & Expenses →", path: "/finance", variant: "default" },
+        { label: "View Money & Expenses →", path: "/money", variant: "default" },
       ],
     };
   }
@@ -412,7 +412,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - **Enterprise Value (EV)**: \`Market Cap + Total Debt - Cash & Cash Equivalents\`.\n` +
         `  - **Common Multiples**: EV / EBITDA (profitable companies) or EV / Revenue (high-growth software startups).`,
       actions: [
-        { label: "View Financial Health →", path: "/health", variant: "default" },
+        { label: "View Financial Health →", path: "/dashboard", variant: "default" },
       ],
     };
   }
@@ -429,7 +429,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - Reflects the pure cash-generating power of day-to-day business operations.\n` +
         `  - Used by investors and lenders to calculate debt service coverage and company valuation multiples (e.g. EV/EBITDA).`,
       actions: [
-        { label: "View Financial Overview →", path: "/finance", variant: "default" },
+        { label: "View Financial Overview →", path: "/money", variant: "default" },
       ],
     };
   }
@@ -446,7 +446,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - The true bottom line: what percentage of each rupee earned turns into actual profit for the business.\n\n` +
         `- **Key Difference**: Gross margin reflects unit economics; Net margin reflects total company viability including overheads, marketing, payroll, and taxes.`,
       actions: [
-        { label: "View Money & Margins →", path: "/finance", variant: "default" },
+        { label: "View Money & Margins →", path: "/money", variant: "default" },
       ],
     };
   }
@@ -462,7 +462,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - **Formula**: \`Current Assets / Current Liabilities\`\n` +
         `  - **Benchmark**: A ratio between **1.5x and 2.0x** is generally considered healthy. Below 1.0x indicates potential cashflow distress; above 3.0x may indicate idle, uninvested capital.`,
       actions: [
-        { label: "Check Financial Health →", path: "/health", variant: "default" },
+        { label: "Check Financial Health →", path: "/dashboard", variant: "default" },
       ],
     };
   }
@@ -492,7 +492,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  2. **Real Accounts**: *Debit what comes in, Credit what goes out* (e.g. Cash, Machinery, Inventory).\n` +
         `  3. **Nominal Accounts**: *Debit all expenses & losses, Credit all income & gains* (e.g. Rent, Sales).`,
       actions: [
-        { label: "View Verified Ledger →", path: "/finance", variant: "default" },
+        { label: "View Verified Ledger →", path: "/money", variant: "default" },
       ],
     };
   }
@@ -519,7 +519,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `- **Opex (Operating Expenditure)**: Day-to-day ongoing business operating costs (e.g. AWS hosting, Google Workspace, office rent, staff salaries). Expensed **100% immediately** against current-year revenue in the **Profit & Loss statement**.\n\n` +
         `- **Tax Impact**: Opex gives an immediate 100% tax write-off in the current financial year; Capex is written off over several years via Section 32 depreciation blocks.`,
       actions: [
-        { label: "View Expenses Breakdown →", path: "/finance", variant: "default" },
+        { label: "View Expenses Breakdown →", path: "/money", variant: "default" },
       ],
     };
   }
@@ -536,7 +536,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - Monthly Revenue: **${fin.revenueFormatted || "₹0.00"}**\n` +
         `  - Prava tracks your burn rate continuously and triggers proactive alerts when runway drops below 3 months.`,
       actions: [
-        { label: "View Health & Runway Cockpit →", path: "/health", variant: "default" },
+        { label: "View Health & Runway Cockpit →", path: "/dashboard", variant: "default" },
       ],
     };
   }
@@ -554,7 +554,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `  - Expenses: **${fin.expensesFormatted || "₹0.00"}**\n` +
         `  - Cash on Hand: **${fin.cashFormatted || "₹0.00"}**`,
       actions: [
-        { label: "View Live Financials →", path: "/finance", variant: "default" },
+        { label: "View Live Financials →", path: "/money", variant: "default" },
         { label: "Generate Schedule III P&L in CA Suite →", path: "/ca-suite", variant: "outline" },
       ],
     };
@@ -710,7 +710,7 @@ export function resolveIntelligentAnswer(query, context, vectorStatutes = [], ve
         `- **Section 269ST Penalty**: Accepting ₹2 Lakhs or more in cash in a day attracts a **100% penalty** equal to the amount received.\n` +
         `- **Prava Enforcement**: Always execute vendor payments via banking channels (IMPS/NEFT/UPI) to protect your tax deductions.`,
       actions: [
-        { label: "Review Cash Entries in Reconciliation →", path: "/reconciliation", variant: "default" },
+        { label: "Review Cash Entries in Reconciliation →", path: "/tasks", variant: "default" },
       ],
     };
   }
