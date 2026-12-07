@@ -1,11 +1,11 @@
 import { PravaMark } from "@/components/PravaMark";
-import { ElectricHorizonBackground } from "@/components/ElectricHorizonBackground";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
 import { COOKIE_NAME } from "@shared/const";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowLeft,
@@ -14,15 +14,15 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  FileCheck2,
   GraduationCap,
   KeyRound,
+  Layers,
   Lock,
   Mail,
   Phone,
   RefreshCw,
   ShieldCheck,
-  Smartphone,
-  Sparkles,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -600,79 +600,185 @@ export default function Login() {
     }
   }, [loginStep, forgotStep]);
 
+  const cardTitle =
+    mode === "forgot"
+      ? forgotStep === "reset"
+        ? "Set New Password"
+        : forgotStep === "verify"
+        ? "Verify Reset Code"
+        : "Reset Password"
+      : loginStep === "otp"
+      ? "Verify One-Time Code"
+      : mode === "register"
+      ? "Register Business"
+      : isSuperAdmin
+      ? "Administrator Console"
+      : "Business Sign In";
+
+  const cardSubtitle =
+    mode === "forgot"
+      ? forgotStep === "reset"
+        ? "Enter your new secure password (minimum 8 characters)"
+        : forgotStep === "verify"
+        ? `Enter the 6-digit code dispatched to ${maskedTarget}`
+        : "Enter your registered email or mobile number to receive a verification code"
+      : loginStep === "otp"
+      ? `Enter the 6-digit verification code sent to ${maskedTarget}`
+      : mode === "register"
+      ? "Create your business workspace to get started with Prava"
+      : isSuperAdmin
+      ? "Elevated system operator credentials detected"
+      : "Sign in with your registered email or mobile number";
+
+  const activeViewKey =
+    mode === "forgot"
+      ? `forgot-${forgotStep}`
+      : loginStep === "otp"
+      ? "login-otp"
+      : mode;
+
+  const valueProps = [
+    {
+      icon: Layers,
+      title: "Automated Double-Entry Ledgers",
+      description: "Invoices and bank feeds reconciled continuously into clean accounting records.",
+    },
+    {
+      icon: FileCheck2,
+      title: "Deterministic Tax Positioning",
+      description: "Real-time GST liabilities and verified input tax credit before every filing.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Certified CA Verification",
+      description: "Chartered Accountant review and sign-off built directly into your workflow.",
+    },
+  ];
+
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#030405] text-[#F5F7FA] overflow-hidden selection:bg-blue-600/30 selection:text-white">
-      {/* Planetary Horizon Glow */}
-      <ElectricHorizonBackground variant="hero" />
+    <div className="relative flex min-h-screen flex-col bg-[#05070a] text-[#F3F4F6] font-['Inter',sans-serif] overflow-x-hidden selection:bg-white/20 selection:text-white">
+      {/* Subtle Ambient Lighting inspired by Landing Page */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-[18%] -left-[10%] h-[680px] w-[780px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(ellipse at 35% 35%, rgba(56, 189, 248, 0.085) 0%, rgba(30, 64, 175, 0.045) 42%, transparent 72%)",
+            filter: "blur(64px)",
+          }}
+        />
+        <div
+          className="absolute bottom-[-16%] left-[8%] h-[520px] w-[620px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(ellipse at 40% 60%, rgba(245, 158, 11, 0.055) 0%, rgba(217, 119, 6, 0.02) 45%, transparent 72%)",
+            filter: "blur(72px)",
+          }}
+        />
+        <div
+          className="absolute top-[18%] right-[-8%] h-[540px] w-[540px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.04) 0%, transparent 70%)",
+            filter: "blur(70px)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 90% 80% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.55) 100%)",
+          }}
+        />
+      </div>
 
       {/* Top Navbar */}
-      <header className="relative z-10 border-b border-white/[0.08] bg-[#030405]/80 px-6 py-4 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => setLocation("/")}>
+      <header className="relative z-10 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:px-10 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setLocation("/")}
+            className="flex items-center gap-3 text-left transition-opacity hover:opacity-90 focus:outline-none"
+          >
             <PravaMark size="md" inverse={true} />
-          </div>
+          </button>
+
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setLocation("/ca/login")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold text-blue-300 transition hover:bg-blue-500/20"
+              type="button"
+              onClick={() => setLocation("/")}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:text-white"
             >
-              <GraduationCap className="size-3.5 text-blue-400" />
+              <ArrowLeft className="size-3.5" />
+              <span>Overview</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocation("/ca/login")}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
+            >
+              <GraduationCap className="size-3.5 text-sky-300/80" />
               <span>CA Verification Portal</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
-      <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-10 sm:px-6">
-        <div className="grid w-full gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          {/* Left Column: Context & Overview */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
-              <span className="size-2 rounded-full bg-blue-400 animate-pulse shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
-              <span>Production-Grade Authentication & Vault</span>
+      {/* Main Two-Column Auth Layout */}
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
+        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* LEFT SECTION — BRAND EXPERIENCE */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="space-y-6 lg:space-y-9"
+          >
+            <div className="space-y-4">
+              <h1 className="font-['Playfair_Display',Georgia,serif] text-3xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.06] tracking-[-0.02em] text-white">
+                Your Business.{" "}
+                <span className="hidden sm:inline">
+                  <br />
+                </span>
+                <em className="italic font-normal text-white/95">In Control.</em>
+              </h1>
+
+              <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-white/65 font-normal">
+                A unified financial operating system for automated bookkeeping, tax compliance, and certified Chartered Accountant verification.
+              </p>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl font-bold leading-[1.15] tracking-tight text-white">
-              Autonomous Tax, Ledgers & <span className="text-blue-400">Audit Compliance</span>.
-            </h1>
-
-            <p className="text-sm leading-relaxed text-slate-400">
-              Two-step verified authentication ensures that corporate returns, Section 43B(h) MSME compliance ledgers, and Supabase cloud document vaults remain strictly isolated and cryptographically secured.
-            </p>
-
-            <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#07090E] p-3.5">
-                <ShieldCheck className="size-5 shrink-0 text-emerald-400 mt-0.5" />
-                <div className="text-xs">
-                  <span className="font-semibold text-white">Two-Step Security Pipeline: </span>
-                  <span className="text-slate-400">
-                    Password verification is coupled with an enforced 6-digit one-time passcode sent directly to your verified email or mobile phone.
-                  </span>
+            {/* Subtle Value Propositions (Desktop / Tablet) */}
+            <div className="hidden lg:block max-w-md divide-y divide-white/[0.06] border-t border-white/[0.06]">
+              {valueProps.map((item) => (
+                <div key={item.title} className="flex items-start gap-3.5 py-4">
+                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-white/75">
+                    <item.icon className="size-4" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <h2 className="text-xs font-medium tracking-wide text-white/90">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs leading-relaxed text-white/50">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#07090E] p-3.5">
-                <Building2 className="size-5 shrink-0 text-blue-400 mt-0.5" />
-                <div className="text-xs">
-                  <span className="font-semibold text-white">Audited Access Control: </span>
-                  <span className="text-slate-400">
-                    Role-verified sessions protect GSTIN filings, cash reconciliation tasks, and proprietary financial ledgers.
-                  </span>
-                </div>
-              </div>
+              ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Interactive Login Box */}
-          <div>
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#07090E] p-6 sm:p-7 shadow-[0_8px_32px_rgba(0,0,0,0.8)]">
-              <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent" />
-              <div className="pointer-events-none absolute left-1/2 -top-12 h-20 w-1/2 -translate-x-1/2 rounded-full bg-blue-500/10 blur-xl" />
-
-              {/* Mode Selector (When not in OTP step or forgot password reset) */}
+          {/* RIGHT SECTION — AUTHENTICATION CARD */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+            className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0"
+          >
+            <div className="relative rounded-2xl border border-white/[0.09] bg-[#0b0e13]/80 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+              {/* Mode Selector (When not in OTP step or forgot password steps) */}
               {loginStep === "credentials" && forgotStep === "request" && (
-                <div className="relative z-10 mb-6 grid grid-cols-2 gap-1 rounded-full bg-[#0B0E14] p-1 border border-white/[0.08]">
+                <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -680,13 +786,18 @@ export default function Login() {
                       setErrorMessage("");
                       setSuccessMessage("");
                     }}
-                    className={`rounded-full py-2 text-xs font-semibold transition-all ${
-                      mode === "login"
-                        ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(59,130,246,0.3)]"
-                        : "text-slate-400 hover:text-white"
+                    className={`relative rounded-lg py-2 text-xs font-medium transition-colors ${
+                      mode === "login" ? "text-[#05070a] font-semibold" : "text-white/60 hover:text-white"
                     }`}
                   >
-                    Business Sign In
+                    {mode === "login" && (
+                      <motion.div
+                        layoutId="auth-mode-pill"
+                        transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">Business Sign In</span>
                   </button>
                   <button
                     type="button"
@@ -695,78 +806,40 @@ export default function Login() {
                       setErrorMessage("");
                       setSuccessMessage("");
                     }}
-                    className={`rounded-full py-2 text-xs font-semibold transition-all ${
-                      mode === "register"
-                        ? "bg-blue-600 text-white shadow-[0_0_12px_rgba(59,130,246,0.3)]"
-                        : "text-slate-400 hover:text-white"
+                    className={`relative rounded-lg py-2 text-xs font-medium transition-colors ${
+                      mode === "register" ? "text-[#05070a] font-semibold" : "text-white/60 hover:text-white"
                     }`}
                   >
-                    Register Business
+                    {mode === "register" && (
+                      <motion.div
+                        layoutId="auth-mode-pill"
+                        transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">Register Business</span>
                   </button>
                 </div>
               )}
 
-              {/* Box Header */}
-              <div className="mb-5 flex items-center justify-between border-b border-border/60 pb-4">
-                <div>
-                  <h2 className="font-['Playfair_Display',Georgia,serif] text-2xl font-bold tracking-tight text-foreground">
-                    {mode === "forgot"
-                      ? forgotStep === "reset"
-                        ? "Set New Password"
-                        : forgotStep === "verify"
-                        ? "Verify Reset Code"
-                        : "Reset Password"
-                      : loginStep === "otp"
-                      ? "Verify One-Time Code"
-                      : mode === "register"
-                      ? "Register Business"
-                      : isSuperAdmin
-                      ? "Administrator Console"
-                      : "Business Sign In"
-                  }
-                  </h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {mode === "forgot"
-                      ? forgotStep === "reset"
-                        ? "Enter your new secure password (minimum 8 characters)"
-                        : forgotStep === "verify"
-                        ? `Enter the 6-digit code dispatched to ${maskedTarget}`
-                        : "Enter your registered email or mobile number to receive a verification code"
-                      : loginStep === "otp"
-                      ? `Enter the 6-digit verification code sent to ${maskedTarget}`
-                      : mode === "register"
-                      ? "Configure your corporate profile to launch autonomous tax workflows"
-                      : isSuperAdmin
-                      ? "Elevated system operator credentials detected"
-                      : "Enter your registered email or mobile number with your password"
-                  }
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-medium text-muted-foreground shrink-0">
-                  {loginStep === "otp" || (mode === "forgot" && forgotStep === "verify") ? (
-                    <Smartphone className="size-3.5 text-emerald-500" />
-                  ) : mode === "register" ? (
-                    <Sparkles className="size-3.5 text-primary" />
-                  ) : (
-                    <Lock className="size-3.5" />
-                  )}
-                  <span>
-                    {loginStep === "otp" || (mode === "forgot" && forgotStep === "verify")
-                      ? "Step 2 // OTP"
-                      : "Step 1 // Auth"
-                  }
-                  </span>
-                </div>
+              {/* Card Header */}
+              <div className="mb-6 border-b border-white/[0.07] pb-5">
+                <h2 className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-[1.65rem] font-normal tracking-tight text-white">
+                  {cardTitle}
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/55">
+                  {cardSubtitle}
+                </p>
               </div>
 
               {/* Error Message Alert */}
               {errorMessage && (
-                <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
-                  <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] p-3.5 text-xs text-rose-200">
+                  <AlertCircle className="size-4 shrink-0 mt-0.5 text-rose-400" />
                   <div className="flex-1 space-y-1.5">
-                    <div className="font-medium">{errorMessage}</div>
+                    <div className="font-medium leading-relaxed">{errorMessage}</div>
                     {errorHint && (
-                      <p className="text-[11px] font-normal leading-relaxed text-destructive/80">
+                      <p className="text-[11px] font-normal leading-relaxed text-rose-200/75">
                         {errorHint}
                       </p>
                     )}
@@ -783,7 +856,7 @@ export default function Login() {
                               })
                             }
                             disabled={loginStep1Mutation.isPending}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold underline underline-offset-2 disabled:opacity-50"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-white underline underline-offset-2 disabled:opacity-50"
                           >
                             <RefreshCw className={`size-3 ${loginStep1Mutation.isPending ? "animate-spin" : ""}`} />
                             Retry sending code
@@ -792,7 +865,7 @@ export default function Login() {
                         <button
                           type="button"
                           onClick={handleGoogleSignIn}
-                          className="text-[11px] font-semibold underline underline-offset-2"
+                          className="text-[11px] font-semibold text-white underline underline-offset-2"
                         >
                           Sign in with Google instead
                         </button>
@@ -804,9 +877,9 @@ export default function Login() {
 
               {/* Success Message Alert */}
               {successMessage && (
-                <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-600 dark:text-emerald-400">
-                  <CheckCircle2 className="size-4 shrink-0 mt-0.5" />
-                  <div className="flex-1 font-medium">{successMessage}</div>
+                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.08] p-3.5 text-xs text-emerald-200">
+                  <CheckCircle2 className="size-4 shrink-0 mt-0.5 text-emerald-400" />
+                  <div className="flex-1 font-medium leading-relaxed">{successMessage}</div>
                 </div>
               )}
 
@@ -819,7 +892,7 @@ export default function Login() {
                       type="button"
                       onClick={handleGoogleSignIn}
                       disabled={googleLoginMutation.isPending}
-                      className="relative flex w-full items-center justify-center gap-3 rounded-xl border border-white/[0.12] bg-[#0E131F] py-2.5 px-4 text-xs font-semibold text-white transition hover:bg-white/[0.06] hover:border-white/[0.2] focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                      className="flex h-10 w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-xs font-medium text-white/90 transition-colors hover:border-white/[0.2] hover:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-sky-400/25 disabled:opacity-50"
                     >
                       <svg className="size-4 shrink-0" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -831,345 +904,140 @@ export default function Login() {
                     </button>
                   )}
 
-                  <div className="relative my-4 flex items-center justify-center">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-white/[0.08]" />
-                    </div>
-                    <div className="relative bg-[#07090E] px-3 text-[10px] uppercase font-mono tracking-wider text-slate-500">
-                      Or continue with {mode === "register" ? "registration details" : "credentials"}
-                    </div>
+                  <div className="relative my-5 flex items-center justify-center">
+                    <div className="w-full border-t border-white/[0.08]" />
+                    <span className="shrink-0 px-3 text-[11px] font-medium text-white/40">
+                      or continue with {mode === "register" ? "details" : "email"}
+                    </span>
+                    <div className="w-full border-t border-white/[0.08]" />
                   </div>
                 </div>
               )}
 
-              {/* ----------------------------------------------------------- */}
-              {/* FLOW A: LOGIN (STEP 1 - PASSWORD / STEP 2 - OTP) */}
-              {/* ----------------------------------------------------------- */}
-              {mode === "login" && loginStep === "credentials" && (
-                <form onSubmit={handleLoginSubmit} className="space-y-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="login-identifier" className="text-xs font-medium text-foreground">
-                      Email Address or Mobile Number
-                    </Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input
-                        id="login-identifier"
-                        type="text"
-                        autoComplete="username"
-                        required
-                        value={identifier}
-                        onChange={(e) => setIdentifier(e.target.value)}
-                        placeholder="e.g. founder@enterprise.com or +91 98765 43210"
-                        className="pl-10 text-xs bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-10 rounded-xl"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="login-password" className="text-xs font-medium text-foreground">
-                        Password
-                      </Label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMode("forgot");
-                          setForgotStep("request");
-                          setErrorMessage("");
-                        }}
-                        className="text-[11px] font-semibold text-primary hover:underline"
-                      >
-                        Forgot password?
-                      </button>
-                    </div>
-                    <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input
-                        id="login-password"
-                        type={showPassword ? "text" : "password"}
-                        autoComplete="current-password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••••••"
-                        className="pl-10 pr-10 text-xs bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-10 rounded-xl"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                      >
-                        {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={loginStep1Mutation.isPending || !identifier || !password}
-                    className="w-full h-11 rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-lg hover:opacity-90 active:scale-[0.99] transition mt-2"
-                  >
-                    {loginStep1Mutation.isPending ? (
-                      "Verifying credentials…"
-                    ) : isSuperAdmin ? (
-                      <>
-                        <ShieldCheck className="mr-2 size-4" />
-                        Verify Admin & Dispatch OTP <ArrowRight className="ml-2 size-4" />
-                      </>
-                    ) : (
-                      <>
-                        <KeyRound className="mr-2 size-4" />
-                        Proceed to Verification <ArrowRight className="ml-2 size-4" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-              )}
-
-              {/* FLOW A (STEP 2): OTP VERIFICATION FOR LOGIN / REGISTRATION */}
-              {loginStep === "otp" && (
-                <form onSubmit={handleOtpSubmit} className="space-y-4">
-                  <div className="rounded-xl border border-primary/20 bg-primary/5 p-3.5 text-xs space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Verification code sent to:</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLoginStep("credentials");
-                          setOtpCode("");
-                          setErrorMessage("");
-                        }}
-                        className="font-semibold text-primary hover:underline flex items-center gap-1"
-                      >
-                        <ArrowLeft className="size-3" /> Change email
-                      </button>
-                    </div>
-                    <div className="font-semibold text-foreground">{maskedTarget}</div>
-                    <p className="text-[11px] text-muted-foreground pt-0.5">
-                      Check your inbox for the 6-digit code. Valid for 5 minutes.
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label htmlFor="login-otp" className="text-xs font-medium text-foreground">
-                      Enter 6-Digit One-Time Code
-                    </Label>
-                    <Input
-                      id="login-otp"
-                      type="text"
-                      maxLength={6}
-                      autoFocus
-                      required
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
-                      placeholder="••••••"
-                      className="text-center font-mono tracking-widest text-lg font-bold bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-11 rounded-xl"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">Didn't receive the code?</span>
-                    <button
-                      type="button"
-                      disabled={resendCooldown > 0 || resendOtpMutation.isPending}
-                      onClick={() => resendOtpMutation.mutate({ challengeToken })}
-                      className="font-semibold text-primary disabled:opacity-50 hover:underline flex items-center gap-1"
-                    >
-                      <RefreshCw className={`size-3 ${resendOtpMutation.isPending ? "animate-spin" : ""}`} />
-                      {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend OTP"}
-                    </button>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={loginStep2Mutation.isPending || otpCode.length !== 6}
-                    className="w-full h-11 rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-lg hover:opacity-90 active:scale-[0.99] transition mt-2"
-                  >
-                    {loginStep2Mutation.isPending ? (
-                      "Verifying code…"
-                    ) : (
-                      <>
-                        <CheckCircle2 className="mr-2 size-4" />
-                        Complete Sign In & Open Workspace <ArrowRight className="ml-2 size-4" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-              )}
-
-              {/* ----------------------------------------------------------- */}
-              {/* FLOW B: REGISTER NEW BUSINESS */}
-              {/* ----------------------------------------------------------- */}
-              {mode === "register" && loginStep === "credentials" && (
-                <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
-                  <div className="space-y-1">
-                    <Label htmlFor="reg-company" className="text-xs font-semibold text-foreground">
-                      Company / Business Legal Name <span className="text-red-500">*</span>
-                    </Label>
-                    <div className="relative">
-                      <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input
-                        id="reg-company"
-                        type="text"
-                        required
-                        value={companyName}
-                        onChange={(e) => setCompanyName(e.target.value)}
-                        placeholder="e.g. Acme Tech Solutions Pvt Ltd"
-                        className="pl-10 text-xs bg-background border-border/80 h-10 rounded-xl focus:ring-2 focus:ring-primary/20"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="space-y-1">
-                      <Label htmlFor="reg-email" className="text-xs font-medium text-foreground">
-                        Work Email
-                      </Label>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <Input
-                          id="reg-email"
-                          type="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="founder@company.com"
-                          className="pl-9 text-xs bg-background border-border/80 h-10 rounded-xl"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <Label htmlFor="reg-phone" className="text-xs font-medium text-foreground">
-                        Mobile Phone
-                      </Label>
-                      <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                        <Input
-                          id="reg-phone"
-                          type="tel"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="+91 98765 43210"
-                          className="pl-9 text-xs bg-background border-border/80 h-10 rounded-xl"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <Label htmlFor="reg-password" className="text-xs font-medium text-foreground">
-                      Password (min 8 chars) <span className="text-red-500">*</span>
-                    </Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input
-                        id="reg-password"
-                        type={showPassword ? "text" : "password"}
-                        autoComplete="new-password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="At least 8 characters"
-                        className="pl-10 pr-10 text-xs bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-10 rounded-xl"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                      >
-                        {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={registerMutation.isPending || !companyName.trim() || password.length < 8}
-                    className="w-full h-11 rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-lg hover:opacity-90 active:scale-[0.99] transition mt-2"
-                  >
-                    {registerMutation.isPending ? (
-                      "Creating business profile…"
-                    ) : (
-                      <>
-                        <Building2 className="mr-2 size-4" />
-                        Create Account & Send Verification Code <ArrowRight className="ml-2 size-4" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-              )}
-
-              {/* ----------------------------------------------------------- */}
-              {/* FLOW C: FORGOT PASSWORD */}
-              {/* ----------------------------------------------------------- */}
-              {mode === "forgot" && (
-                <div className="space-y-4">
-                  {forgotStep === "request" && (
-                    <form onSubmit={handleForgotRequest} className="space-y-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeViewKey}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                >
+                  {/* ----------------------------------------------------------- */}
+                  {/* FLOW A: LOGIN (STEP 1 - PASSWORD / STEP 2 - OTP) */}
+                  {/* ----------------------------------------------------------- */}
+                  {mode === "login" && loginStep === "credentials" && (
+                    <form onSubmit={handleLoginSubmit} className="space-y-4">
                       <div className="space-y-1.5">
-                        <Label htmlFor="forgot-identifier" className="text-xs font-medium text-foreground">
-                          Registered Email Address or Mobile Number
+                        <Label htmlFor="login-identifier" className="text-xs font-medium text-white/75">
+                          Email address or mobile number
                         </Label>
                         <div className="relative">
-                          <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
                           <Input
-                            id="forgot-identifier"
+                            id="login-identifier"
                             type="text"
+                            autoComplete="username"
                             required
                             value={identifier}
                             onChange={(e) => setIdentifier(e.target.value)}
-                            placeholder="e.g. founder@enterprise.com or +91 98765 43210"
-                            className="pl-10 text-xs bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-10 rounded-xl"
+                            placeholder="founder@enterprise.com or +91 98765 43210"
+                            className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                           />
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setMode("login");
-                            setLoginStep("credentials");
-                            setErrorMessage("");
-                          }}
-                          className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1"
-                        >
-                          <ArrowLeft className="size-3" /> Back to Sign In
-                        </button>
-                        <Button
-                          type="submit"
-                          disabled={forgotRequestMutation.isPending || !identifier.trim()}
-                          className="h-10 rounded-xl bg-primary text-xs font-bold px-4"
-                        >
-                          {forgotRequestMutation.isPending ? "Sending…" : "Send Reset Code →"}
-                        </Button>
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="login-password" className="text-xs font-medium text-white/75">
+                            Password
+                          </Label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMode("forgot");
+                              setForgotStep("request");
+                              setErrorMessage("");
+                            }}
+                            className="text-[11px] font-medium text-sky-300/85 transition-colors hover:text-sky-300"
+                          >
+                            Forgot password?
+                          </button>
+                        </div>
+                        <div className="relative">
+                          <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
+                          <Input
+                            id="login-password"
+                            type={showPassword ? "text" : "password"}
+                            autoComplete="current-password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••••••"
+                            className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 pr-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                          />
+                          <button
+                            type="button"
+                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 transition-colors hover:text-white/85"
+                          >
+                            {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                          </button>
+                        </div>
                       </div>
+
+                      <Button
+                        type="submit"
+                        disabled={loginStep1Mutation.isPending || !identifier || !password}
+                        className="mt-2 h-11 w-full rounded-xl bg-white text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
+                      >
+                        {loginStep1Mutation.isPending ? (
+                          "Verifying credentials…"
+                        ) : isSuperAdmin ? (
+                          <>
+                            <ShieldCheck className="mr-2 size-4" />
+                            Verify Admin & Dispatch OTP <ArrowRight className="ml-2 size-4" />
+                          </>
+                        ) : (
+                          <>
+                            <KeyRound className="mr-2 size-4" />
+                            Proceed to Verification <ArrowRight className="ml-2 size-4" />
+                          </>
+                        )}
+                      </Button>
                     </form>
                   )}
 
-                  {forgotStep === "verify" && (
-                    <form onSubmit={handleForgotVerify} className="space-y-4">
-                      <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-muted-foreground">Reset code sent to:</span>
+                  {/* FLOW A (STEP 2): OTP VERIFICATION FOR LOGIN / REGISTRATION */}
+                  {loginStep === "otp" && (
+                    <form onSubmit={handleOtpSubmit} className="space-y-4">
+                      <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5 text-xs space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-white/55">Verification code sent to:</span>
                           <button
                             type="button"
-                            onClick={() => setForgotStep("request")}
-                            className="font-semibold text-primary hover:underline text-[11px]"
+                            onClick={() => {
+                              setLoginStep("credentials");
+                              setOtpCode("");
+                              setErrorMessage("");
+                            }}
+                            className="font-medium text-sky-300/90 hover:text-sky-300 flex items-center gap-1 transition-colors"
                           >
-                            Change email
+                            <ArrowLeft className="size-3" /> Change email
                           </button>
                         </div>
-                        <div className="font-semibold text-foreground">{maskedTarget}</div>
+                        <div className="font-medium text-white">{maskedTarget}</div>
+                        <p className="text-[11px] text-white/45 pt-0.5">
+                          Check your inbox for the 6-digit code. Valid for 5 minutes.
+                        </p>
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label htmlFor="forgot-otp" className="text-xs font-medium text-foreground">
-                          Enter 6-Digit Password Reset Code
+                        <Label htmlFor="login-otp" className="text-xs font-medium text-white/75">
+                          Enter 6-digit verification code
                         </Label>
                         <Input
-                          id="forgot-otp"
+                          id="login-otp"
                           type="text"
                           maxLength={6}
                           autoFocus
@@ -1177,119 +1045,338 @@ export default function Login() {
                           value={otpCode}
                           onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
                           placeholder="••••••"
-                          className="text-center font-mono tracking-widest text-lg font-bold bg-background border-border/80 focus:ring-2 focus:ring-primary/20 h-11 rounded-xl"
+                          className="h-12 rounded-xl border-white/[0.1] bg-white/[0.03] text-center font-mono text-lg font-semibold tracking-[0.35em] text-white placeholder:text-white/25 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                         />
                       </div>
 
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-muted-foreground">Didn't receive the code?</span>
+                        <span className="text-white/50">Didn't receive the code?</span>
                         <button
                           type="button"
                           disabled={resendCooldown > 0 || resendOtpMutation.isPending}
                           onClick={() => resendOtpMutation.mutate({ challengeToken })}
-                          className="font-semibold text-primary disabled:opacity-50 hover:underline flex items-center gap-1"
+                          className="font-medium text-sky-300/90 hover:text-sky-300 disabled:opacity-45 flex items-center gap-1.5 transition-colors"
                         >
                           <RefreshCw className={`size-3 ${resendOtpMutation.isPending ? "animate-spin" : ""}`} />
-                          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend Code"}
+                          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend OTP"}
                         </button>
                       </div>
 
                       <Button
                         type="submit"
-                        disabled={forgotVerifyMutation.isPending || otpCode.length !== 6}
-                        className="w-full h-11 rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-lg hover:opacity-90 active:scale-[0.99] transition mt-2"
+                        disabled={loginStep2Mutation.isPending || otpCode.length !== 6}
+                        className="mt-2 h-11 w-full rounded-xl bg-white text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
                       >
-                        {forgotVerifyMutation.isPending ? "Verifying…" : "Authorize Password Reset →"}
+                        {loginStep2Mutation.isPending ? (
+                          "Verifying code…"
+                        ) : (
+                          <>
+                            <CheckCircle2 className="mr-2 size-4" />
+                            Complete Sign In & Open Workspace <ArrowRight className="ml-2 size-4" />
+                          </>
+                        )}
                       </Button>
                     </form>
                   )}
 
-                  {forgotStep === "reset" && (
-                    <form onSubmit={handleForgotReset} className="space-y-3.5">
+                  {/* ----------------------------------------------------------- */}
+                  {/* FLOW B: REGISTER NEW BUSINESS */}
+                  {/* ----------------------------------------------------------- */}
+                  {mode === "register" && loginStep === "credentials" && (
+                    <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
                       <div className="space-y-1.5">
-                        <Label htmlFor="forgot-new-pass" className="text-xs font-medium text-foreground">
-                          New Password (min 8 chars)
+                        <Label htmlFor="reg-company" className="text-xs font-medium text-white/75">
+                          Company / Business Legal Name <span className="text-rose-400">*</span>
                         </Label>
                         <div className="relative">
-                          <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
                           <Input
-                            id="forgot-new-pass"
-                            type={showNewPassword ? "text" : "password"}
+                            id="reg-company"
+                            type="text"
                             required
-                            value={newPassword}
-                            onChange={(e) => setNewPassword(e.target.value)}
-                            placeholder="At least 8 characters"
-                            className="pl-10 pr-10 text-xs bg-background border-border/80 h-10 rounded-xl"
+                            value={companyName}
+                            onChange={(e) => setCompanyName(e.target.value)}
+                            placeholder="Acme Tech Solutions Pvt Ltd"
+                            className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                           />
-                          <button
-                            type="button"
-                            onClick={() => setShowNewPassword(!showNewPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                          >
-                            {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <Label htmlFor="reg-email" className="text-xs font-medium text-white/75">
+                            Work Email
+                          </Label>
+                          <div className="relative">
+                            <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-white/35" />
+                            <Input
+                              id="reg-email"
+                              type="email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              placeholder="founder@company.com"
+                              className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-9 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <Label htmlFor="reg-phone" className="text-xs font-medium text-white/75">
+                            Mobile Phone
+                          </Label>
+                          <div className="relative">
+                            <Phone className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-white/35" />
+                            <Input
+                              id="reg-phone"
+                              type="tel"
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                              placeholder="+91 98765 43210"
+                              className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-9 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                            />
+                          </div>
                         </div>
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label htmlFor="forgot-confirm-pass" className="text-xs font-medium text-foreground">
-                          Confirm New Password
+                        <Label htmlFor="reg-password" className="text-xs font-medium text-white/75">
+                          Password (min 8 chars) <span className="text-rose-400">*</span>
                         </Label>
                         <div className="relative">
-                          <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                          <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
                           <Input
-                            id="forgot-confirm-pass"
-                            type="password"
+                            id="reg-password"
+                            type={showPassword ? "text" : "password"}
+                            autoComplete="new-password"
                             required
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            placeholder="Re-enter password"
-                            className="pl-10 text-xs bg-background border-border/80 h-10 rounded-xl"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="At least 8 characters"
+                            className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 pr-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                           />
+                          <button
+                            type="button"
+                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 transition-colors hover:text-white/85"
+                          >
+                            {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                          </button>
                         </div>
                       </div>
 
                       <Button
                         type="submit"
-                        disabled={forgotResetMutation.isPending || newPassword.length < 8 || newPassword !== confirmPassword}
-                        className="w-full h-11 rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-lg hover:opacity-90 active:scale-[0.99] transition mt-2"
+                        disabled={registerMutation.isPending || !companyName.trim() || password.length < 8}
+                        className="mt-2 h-11 w-full rounded-xl bg-white text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
                       >
-                        {forgotResetMutation.isPending ? "Resetting Password…" : "Save New Password & Sign In"}
+                        {registerMutation.isPending ? (
+                          "Creating business profile…"
+                        ) : (
+                          <>
+                            <Building2 className="mr-2 size-4" />
+                            Create Account & Send Verification Code <ArrowRight className="ml-2 size-4" />
+                          </>
+                        )}
                       </Button>
                     </form>
                   )}
-                </div>
-              )}
+
+                  {/* ----------------------------------------------------------- */}
+                  {/* FLOW C: FORGOT PASSWORD */}
+                  {/* ----------------------------------------------------------- */}
+                  {mode === "forgot" && (
+                    <div className="space-y-4">
+                      {forgotStep === "request" && (
+                        <form onSubmit={handleForgotRequest} className="space-y-4">
+                          <div className="space-y-1.5">
+                            <Label htmlFor="forgot-identifier" className="text-xs font-medium text-white/75">
+                              Registered email address or mobile number
+                            </Label>
+                            <div className="relative">
+                              <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
+                              <Input
+                                id="forgot-identifier"
+                                type="text"
+                                required
+                                value={identifier}
+                                onChange={(e) => setIdentifier(e.target.value)}
+                                placeholder="founder@enterprise.com or +91 98765 43210"
+                                className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMode("login");
+                                setLoginStep("credentials");
+                                setErrorMessage("");
+                              }}
+                              className="text-xs font-medium text-white/55 hover:text-white flex items-center gap-1.5 transition-colors"
+                            >
+                              <ArrowLeft className="size-3.5" /> Back to Sign In
+                            </button>
+                            <Button
+                              type="submit"
+                              disabled={forgotRequestMutation.isPending || !identifier.trim()}
+                              className="h-10 rounded-xl bg-white px-4 text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 disabled:opacity-50"
+                            >
+                              {forgotRequestMutation.isPending ? "Sending…" : "Send Reset Code"}
+                              {!forgotRequestMutation.isPending && <ArrowRight className="ml-1.5 size-3.5" />}
+                            </Button>
+                          </div>
+                        </form>
+                      )}
+
+                      {forgotStep === "verify" && (
+                        <form onSubmit={handleForgotVerify} className="space-y-4">
+                          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5 text-xs space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="text-white/55">Reset code sent to:</span>
+                              <button
+                                type="button"
+                                onClick={() => setForgotStep("request")}
+                                className="font-medium text-sky-300/90 hover:text-sky-300 text-[11px] transition-colors"
+                              >
+                                Change email
+                              </button>
+                            </div>
+                            <div className="font-medium text-white">{maskedTarget}</div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <Label htmlFor="forgot-otp" className="text-xs font-medium text-white/75">
+                              Enter 6-digit password reset code
+                            </Label>
+                            <Input
+                              id="forgot-otp"
+                              type="text"
+                              maxLength={6}
+                              autoFocus
+                              required
+                              value={otpCode}
+                              onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
+                              placeholder="••••••"
+                              className="h-12 rounded-xl border-white/[0.1] bg-white/[0.03] text-center font-mono text-lg font-semibold tracking-[0.35em] text-white placeholder:text-white/25 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-white/50">Didn't receive the code?</span>
+                            <button
+                              type="button"
+                              disabled={resendCooldown > 0 || resendOtpMutation.isPending}
+                              onClick={() => resendOtpMutation.mutate({ challengeToken })}
+                              className="font-medium text-sky-300/90 hover:text-sky-300 disabled:opacity-45 flex items-center gap-1.5 transition-colors"
+                            >
+                              <RefreshCw className={`size-3 ${resendOtpMutation.isPending ? "animate-spin" : ""}`} />
+                              {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend Code"}
+                            </button>
+                          </div>
+
+                          <Button
+                            type="submit"
+                            disabled={forgotVerifyMutation.isPending || otpCode.length !== 6}
+                            className="mt-2 h-11 w-full rounded-xl bg-white text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
+                          >
+                            {forgotVerifyMutation.isPending ? "Verifying…" : "Authorize Password Reset"}
+                            {!forgotVerifyMutation.isPending && <ArrowRight className="ml-2 size-4" />}
+                          </Button>
+                        </form>
+                      )}
+
+                      {forgotStep === "reset" && (
+                        <form onSubmit={handleForgotReset} className="space-y-3.5">
+                          <div className="space-y-1.5">
+                            <Label htmlFor="forgot-new-pass" className="text-xs font-medium text-white/75">
+                              New Password (min 8 chars)
+                            </Label>
+                            <div className="relative">
+                              <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
+                              <Input
+                                id="forgot-new-pass"
+                                type={showNewPassword ? "text" : "password"}
+                                required
+                                value={newPassword}
+                                onChange={(e) => setNewPassword(e.target.value)}
+                                placeholder="At least 8 characters"
+                                className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 pr-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                              />
+                              <button
+                                type="button"
+                                aria-label={showNewPassword ? "Hide password" : "Show password"}
+                                onClick={() => setShowNewPassword(!showNewPassword)}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 transition-colors hover:text-white/85"
+                              >
+                                {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <Label htmlFor="forgot-confirm-pass" className="text-xs font-medium text-white/75">
+                              Confirm New Password
+                            </Label>
+                            <div className="relative">
+                              <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-white/35" />
+                              <Input
+                                id="forgot-confirm-pass"
+                                type="password"
+                                required
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                placeholder="Re-enter password"
+                                className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
+                              />
+                            </div>
+                          </div>
+
+                          <Button
+                            type="submit"
+                            disabled={forgotResetMutation.isPending || newPassword.length < 8 || newPassword !== confirmPassword}
+                            className="mt-2 h-11 w-full rounded-xl bg-white text-xs font-semibold text-[#05070a] transition-all hover:bg-white/90 active:scale-[0.99] disabled:opacity-50"
+                          >
+                            {forgotResetMutation.isPending ? "Resetting Password…" : "Save New Password & Sign In"}
+                          </Button>
+                        </form>
+                      )}
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
 
               {/* Mode switch helper link */}
               {loginStep === "credentials" && (
-                <div className="mt-4 text-center">
+                <div className="mt-5 text-center">
                   {mode === "register" ? (
-                    <p className="text-xs text-muted-foreground">
-                      Already registered?{" "}
+                    <p className="text-xs text-white/50">
+                      Already have an account?{" "}
                       <button
                         type="button"
                         onClick={() => {
                           setMode("login");
                           setErrorMessage("");
                         }}
-                        className="font-bold text-primary hover:underline"
+                        className="font-medium text-sky-300/90 hover:text-sky-300 transition-colors"
                       >
-                        Sign in with password & OTP →
+                        Sign in →
                       </button>
                     </p>
                   ) : mode === "login" ? (
-                    <p className="text-xs text-muted-foreground">
-                      New business looking to automate tax & ledgers?{" "}
+                    <p className="text-xs text-white/50">
+                      New to Prava?{" "}
                       <button
                         type="button"
                         onClick={() => {
                           setMode("register");
                           setErrorMessage("");
                         }}
-                        className="font-bold text-primary hover:underline"
+                        className="font-medium text-sky-300/90 hover:text-sky-300 transition-colors"
                       >
-                        Register New Business Workspace →
+                        Register business →
                       </button>
                     </p>
                   ) : null}
@@ -1297,16 +1384,16 @@ export default function Login() {
               )}
 
               {/* Distinct CA Login Gate */}
-              <div className="mt-5 border-t border-border/60 pt-4 text-center">
-                <p className="text-xs text-muted-foreground">
-                  Practicing Chartered Accountant with ICAI credentials?{" "}
-                  <a href="/ca/login" className="font-bold text-primary hover:underline">
-                    Login to CA Portal
+              <div className="mt-5 border-t border-white/[0.07] pt-4 text-center">
+                <p className="text-xs text-white/45">
+                  Practicing Chartered Accountant?{" "}
+                  <a href="/ca/login" className="font-medium text-white/80 hover:text-white underline underline-offset-4 decoration-white/25 transition-colors">
+                    Sign in to CA Portal
                   </a>
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </main>
     </div>
