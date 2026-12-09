@@ -48,7 +48,7 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
   return (
     <div className="rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-white/[0.08] dark:bg-[#0A0F16]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
           <KeyRound className="size-3.5" aria-hidden="true" />
           Client authorization
         </p>

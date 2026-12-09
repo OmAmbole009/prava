@@ -84,10 +84,10 @@ export default function CaRequests() {
             aria-pressed={state === key}
             onClick={() => setState(state === key ? "all" : key)}
             className={`rounded-2xl border p-4 text-left transition ${
-              state === key ? "border-cyan-500/40 bg-cyan-500/[0.07]" : "border-slate-800/80 bg-[#0A0F16] hover:border-slate-700"
+              state === key ? "border-sky-500/40 bg-sky-500/[0.07]" : "border-slate-800/80 bg-[#0A0F16] hover:border-slate-700"
             }`}
           >
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{label}</p>
+            <p className="text-[11px] text-slate-400">{label}</p>
             <p className="mt-1.5 font-mono text-2xl font-bold text-white">{counts[key] ?? 0}</p>
           </button>
         ))}
@@ -117,7 +117,7 @@ export default function CaRequests() {
               <option value="resolved">Resolved</option>
               <option value="dismissed">Dismissed</option>
             </select>
-            <Button size="sm" onClick={() => setOpen(true)} className="bg-cyan-600 text-xs text-white hover:bg-cyan-500">
+            <Button size="sm" onClick={() => setOpen(true)} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
               <MessageSquarePlus className="mr-1.5 size-3.5" />
               New request
             </Button>
@@ -134,7 +134,7 @@ export default function CaRequests() {
             title="No requests in this view"
             description="Ask a client for a missing document or a clarification. The request stays open until the business resolves it."
             action={
-              <Button size="sm" onClick={() => setOpen(true)} className="bg-cyan-600 text-xs text-white hover:bg-cyan-500">
+              <Button size="sm" onClick={() => setOpen(true)} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 Create the first request
               </Button>
             }
@@ -146,7 +146,7 @@ export default function CaRequests() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-100">{item.title}</p>
-                    <p className="mt-0.5 text-[10px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-slate-500">
                       {item.businessName || `Business #${item.businessId}`}
                       {item.taskId ? ` · task #${item.taskId}` : ""} · {String(item.type).replaceAll("_", " ")}
                     </p>
@@ -159,12 +159,12 @@ export default function CaRequests() {
                   </div>
                 </div>
                 <p className="mt-2 whitespace-pre-wrap text-[11px] leading-5 text-slate-300">{item.description}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-[10px] text-slate-500">
+                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-[11px] text-slate-500">
                   <span>Raised {formatDateTime(item.createdAt)}</span>
                   {item.resolvedAt ? <span className="text-emerald-300">Resolved {formatDateTime(item.resolvedAt)}</span> : null}
                   <Link
                     href={`/ca/clients/${item.businessId}`}
-                    className="inline-flex items-center gap-0.5 font-semibold text-cyan-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-0.5 font-semibold text-sky-300 hover:text-sky-200"
                   >
                     Open client
                     <ArrowUpRight className="size-3" />
@@ -275,7 +275,7 @@ export default function CaRequests() {
                   || form.title.trim().length < 5
                   || form.description.trim().length < 10
                 }
-                className="bg-cyan-600 text-xs text-white hover:bg-cyan-500"
+                className="bg-sky-600 text-xs text-white hover:bg-sky-500"
               >
                 {createRequest.isPending ? "Sending…" : "Send request"}
               </Button>

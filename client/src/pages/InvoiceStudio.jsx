@@ -65,11 +65,11 @@ function initialForm(business) {
 
 function Section({ title, description, icon: Icon, children }) {
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] shadow-md">
-      <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent pointer-events-none" />
+    <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-md bg-white/[0.03]">
+      <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
       <div className="border-b border-white/[0.06] px-5 py-4">
         <div className="flex items-center gap-2.5">
-          {Icon ? <Icon className="size-4 text-cyan-400" /> : null}
+          {Icon ? <Icon className="size-4 text-slate-400" /> : null}
           <div>
             <h2 className="text-sm font-medium text-white">{title}</h2>
             {description ? <p className="mt-0.5 text-[11px] text-slate-400">{description}</p> : null}
@@ -320,12 +320,12 @@ export default function InvoiceStudio() {
     <DashboardLayout>
       <div className="mx-auto max-w-6xl space-y-6 py-2">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-6 shadow-xl sm:p-8">
-          <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent pointer-events-none" />
+        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-xl sm:p-8 bg-white/[0.03]">
+          <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+              <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
+                <span className="size-1.5 rounded-full bg-sky-400" />
                 INVOICE & BILL STUDIO
               </span>
               <h1 className="mt-3 text-2xl font-medium tracking-tight text-white sm:text-3xl">
@@ -515,7 +515,7 @@ export default function InvoiceStudio() {
                 icon={FileSpreadsheet}
               >
                 <div className="space-y-3">
-                  <div className="hidden grid-cols-[28px_minmax(0,1fr)_90px_72px_96px_100px_36px] gap-2 text-[10px] uppercase tracking-wider text-slate-500 lg:grid">
+                  <div className="hidden grid-cols-[28px_minmax(0,1fr)_90px_72px_96px_100px_36px] gap-2 text-[11px] text-slate-500 lg:grid">
                     <span>#</span>
                     <span>Description</span>
                     <span>HSN/SAC</span>
@@ -643,8 +643,8 @@ export default function InvoiceStudio() {
                 </div>
 
                 {form.taxMode === "gst" ? (
-                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.06] p-3 text-[11px] leading-relaxed text-cyan-200">
-                    <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-cyan-400" />
+                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-3 text-[11px] leading-relaxed text-sky-200">
+                    <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
                     {totals.isInterState
                       ? "Place of supply is outside your state, so integrated tax (IGST) is applied at the full rate."
                       : "Place of supply matches your state, so the tax is split evenly into CGST and SGST."}
@@ -674,11 +674,11 @@ export default function InvoiceStudio() {
 
             {/* Summary column */}
             <aside className="space-y-4 lg:sticky lg:top-6">
-              <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] shadow-md">
-                <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+              <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-md bg-white/[0.03]">
+                <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                 <div className="border-b border-white/[0.06] px-5 py-4">
-                  <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                    <span className="size-1.5 rounded-full bg-cyan-400" />
+                  <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
+                    <span className="size-1.5 rounded-full bg-sky-400" />
                     LIVE TOTALS
                   </span>
                 </div>
@@ -715,7 +715,7 @@ export default function InvoiceStudio() {
 
                   <div className="mt-3 flex items-end justify-between border-t border-white/[0.08] pt-3">
                     <span className="text-xs font-medium text-white">Total</span>
-                    <span className="font-mono text-xl font-medium text-cyan-300">{fmt(totals.totalMinor)}</span>
+                    <span className="font-mono text-xl font-medium text-sky-300">{fmt(totals.totalMinor)}</span>
                   </div>
                 </div>
 
@@ -768,8 +768,8 @@ export default function InvoiceStudio() {
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                  <span className="size-1.5 rounded-full bg-cyan-400" />
+                <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
+                  <span className="size-1.5 rounded-full bg-sky-400" />
                   YOUR DOCUMENTS
                 </span>
                 <h2 className="mt-2 text-lg font-medium text-white">Invoices and bills you created</h2>
@@ -793,8 +793,8 @@ export default function InvoiceStudio() {
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-cyan-300">{document_.invoiceNumber}</span>
-                        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] uppercase tracking-wide text-slate-400">
+                        <span className="font-mono text-xs text-sky-300">{document_.invoiceNumber}</span>
+                        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] tracking-wide text-slate-400">
                           {document_.documentKind}
                         </span>
                         <span
@@ -810,7 +810,7 @@ export default function InvoiceStudio() {
                         </span>
                       </div>
                       <p className="mt-1 truncate text-xs text-slate-300">{document_.partyName}</p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-slate-500">
                         {new Date(document_.invoiceDate).toLocaleDateString(locale)} ·{" "}
                         {(document_.lineItems ?? []).length} line item{(document_.lineItems ?? []).length === 1 ? "" : "s"}
                       </p>

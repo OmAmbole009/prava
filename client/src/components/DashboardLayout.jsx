@@ -162,22 +162,22 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                 className="relative flex h-full w-full max-w-lg flex-col border-l border-white/[0.08] bg-[#070A12] shadow-2xl"
             >
                 {/* Neon Top Rail */}
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-400 via-cyan-400 to-indigo-500 shadow-[0_0_12px_#38BDF8]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-sky-600" />
 
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex size-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+                        <div className="flex size-9 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                             <Bot className="size-5" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
                                 <h3 className="text-sm font-bold text-white tracking-tight">PRAVA // QUICK COPILOT</h3>
-                                <span className="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[8px] font-mono font-medium text-cyan-400 border border-cyan-500/25">
+                                <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-400 border border-sky-500/25">
                                     LEDGER-GROUNDED
                                 </span>
                             </div>
-                            <p className="text-[10px] font-mono text-slate-400">
+                            <p className="text-[11px] text-slate-400">
                                 Real-time answers based on invoices, vendors & GST.
                             </p>
                         </div>
@@ -194,7 +194,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                 <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
                     {messages.length === 0 ? (
                         <div className="flex h-full flex-col items-center justify-center text-center p-4">
-                            <div className="flex size-12 items-center justify-center rounded-2xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.2)]">
+                            <div className="flex size-12 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                                 <Sparkles className="size-6" />
                             </div>
                             <h4 className="mt-3 text-sm font-bold text-white">Ask anything about invoices & records</h4>
@@ -211,7 +211,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                                     <button
                                         key={idx}
                                         onClick={() => handleSend(p)}
-                                        className="text-left rounded-xl border border-white/[0.08] bg-[#0B0F19] p-2.5 text-xs text-slate-300 hover:border-cyan-500/40 hover:text-white transition shadow-sm"
+                                        className="text-left rounded-xl border border-white/[0.08] bg-[#0B0F19] p-2.5 text-xs text-slate-300 hover:border-sky-500/40 hover:text-white transition shadow-sm"
                                     >
                                         {p} →
                                     </button>
@@ -222,14 +222,14 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                         messages.map((msg) => (
                             <div key={msg.id} className={`flex gap-2.5 text-xs ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                                 {msg.role === "assistant" && (
-                                    <div className="flex size-6 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                                    <div className="flex size-6 shrink-0 items-center justify-center rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400">
                                         <Bot className="size-3.5" />
                                     </div>
                                 )}
                                 <div
                                     className={`max-w-[85%] rounded-2xl p-3.5 ${
                                         msg.role === "user"
-                                            ? "rounded-tr-none bg-sky-600 text-white shadow-[0_0_12px_rgba(2,132,199,0.3)]"
+                                            ? "rounded-tr-none bg-sky-600 text-white"
                                             : "rounded-tl-none border border-white/[0.08] bg-[#0B0F19] text-slate-200 shadow-md"
                                     }`}
                                 >
@@ -240,7 +240,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                                     {/* Sources */}
                                     {msg.sources && msg.sources.length > 0 && (
                                         <div className="mt-2.5 pt-2 border-t border-white/[0.06] flex flex-wrap gap-1">
-                                            <span className="text-[9px] font-mono text-slate-400 uppercase font-semibold">Sources:</span>
+                                            <span className="text-[11px] text-slate-400 font-semibold">Sources:</span>
                                             {msg.sources.map((s, idx) => (
                                                 <button
                                                     key={idx}
@@ -248,7 +248,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                                                         onClose();
                                                         setLocation(`/documents`);
                                                     }}
-                                                    className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[9px] font-mono text-cyan-400 hover:border-cyan-500/40"
+                                                    className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] text-sky-400 hover:border-sky-500/40"
                                                 >
                                                     <FileText className="size-2.5" />
                                                     {s.title}
@@ -267,7 +267,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                                                         onClose();
                                                         setLocation(act.path);
                                                     }}
-                                                    className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 text-[10px] font-semibold text-cyan-300 hover:bg-cyan-500/25 transition shadow-sm"
+                                                    className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25 transition shadow-sm"
                                                 >
                                                     {act.label}
                                                     <ArrowRight className="size-3" />
@@ -286,7 +286,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                     )}
                     {askMutation.isPending && (
                         <div className="flex gap-2 text-xs items-center text-slate-400 bg-[#0B0F19] rounded-xl p-3 border border-white/[0.08]">
-                            <Loader2 className="size-3.5 animate-spin text-cyan-400" />
+                            <Loader2 className="size-3.5 animate-spin text-slate-400" />
                             <span>Checking invoices and double-entry books…</span>
                         </div>
                     )}
@@ -299,7 +299,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                             e.preventDefault();
                             handleSend();
                         }}
-                        className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B0F19] px-3 py-1.5 focus-within:border-cyan-500/40 shadow-inner"
+                        className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0B0F19] px-3 py-1.5 focus-within:border-sky-500/40 shadow-inner"
                     >
                         <input
                             type="text"
@@ -311,7 +311,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                         <button
                             type="submit"
                             disabled={!input.trim() || askMutation.isPending}
-                            className="inline-flex size-7 items-center justify-center rounded-lg bg-cyan-500 text-black hover:bg-cyan-400 disabled:opacity-40 transition"
+                            className="inline-flex size-7 items-center justify-center rounded-lg bg-sky-500 text-black hover:bg-sky-400 disabled:opacity-40 transition"
                         >
                             <Send className="size-3.5" />
                         </button>
@@ -496,7 +496,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
     if (billingGateLoading || (requiresPlanSelection && location !== "/billing" && location !== "/onboarding")) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-[#030712] text-xs text-slate-400">
-                <Loader2 className="mr-2 size-4 animate-spin text-cyan-400" />
+                <Loader2 className="mr-2 size-4 animate-spin text-slate-400" />
                 Opening plan selection…
             </div>
         );
@@ -535,7 +535,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                 onClick={toggleSidebar}
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:text-white hover:border-cyan-500/40 transition shadow-xs"
+                                className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:text-white hover:border-sky-500/40 transition shadow-xs"
                                 aria-label="Toggle navigation"
                             >
                                 <PanelLeft className="size-4" />
@@ -551,11 +551,11 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                         <PravaLogoIcon size="sm" />
                                         <div className="flex flex-col">
                                             <div className="flex items-baseline gap-1 leading-none">
-                                                <span className="font-serif text-sm font-bold tracking-tight text-white">
+                                                <span className="text-sm font-bold tracking-tight text-white">
                                                     Prava
                                                 </span>
                                             </div>
-                                            <span className="text-[10px] text-slate-400 leading-tight mt-0.5">
+                                            <span className="text-[11px] text-slate-400 leading-tight mt-0.5">
                                                 Financial Compliance
                                             </span>
                                         </div>
@@ -604,7 +604,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                 <div key={group.category} className="space-y-1">
                                     {!isCollapsed && group.category && (
                                         <div className="flex items-center justify-between px-3 py-1">
-                                            <span className="text-[9px] font-mono tracking-wider font-semibold text-slate-400 uppercase">
+                                            <span className="text-[11px] font-semibold text-slate-400">
                                                 {group.category}
                                             </span>
                                         </div>
@@ -641,7 +641,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                             <span
                                                                 className={`rounded-full px-2 py-0.5 text-[8px] font-mono font-medium lowercase ${
                                                                     isActive
-                                                                        ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                                                                        ? "bg-sky-500/20 text-sky-300 border border-sky-500/30"
                                                                         : "bg-white/[0.04] text-slate-400 border border-white/[0.06]"
                                                                 }`}
                                                             >
@@ -661,12 +661,12 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         {user?.role === "admin" && (
                             <div className="pt-3 border-t border-white/[0.08]">
                                 {!isCollapsed ? (
-                                    <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3 space-y-2">
+                                    <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 space-y-2">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">
+                                            <span className="text-[11px] font-semibold text-sky-400">
                                                 Platform Administration
                                             </span>
-                                            <span className="text-[9px] bg-blue-500/20 text-blue-300 font-mono px-1.5 py-0.5 rounded border border-blue-500/30">
+                                            <span className="text-[11px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded border border-sky-500/30">
                                                 Superadmin
                                             </span>
                                         </div>
@@ -676,7 +676,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                         <Button
                                             size="sm"
                                             onClick={() => setLocation("/admin")}
-                                            className="w-full h-7 bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white gap-1.5"
+                                            className="w-full h-7 bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white gap-1.5"
                                         >
                                             <ShieldCheck className="size-3.5" />
                                             Open Admin Console
@@ -687,7 +687,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                         <SidebarMenuButton
                                             onClick={() => setLocation("/admin")}
                                             tooltip="Open Admin Console"
-                                            className="h-9 rounded-xl px-3 bg-blue-500/10 text-blue-400 border border-blue-500/30"
+                                            className="h-9 rounded-xl px-3 bg-sky-500/10 text-sky-400 border border-sky-500/30"
                                         >
                                             <ShieldCheck className="size-4" />
                                         </SidebarMenuButton>
@@ -724,7 +724,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                     {user?.name || "Business Owner"}
                                                 </p>
                                             </div>
-                                            <p className="text-[10px] text-slate-400 font-normal truncate mt-0.5 font-mono">
+                                            <p className="text-[11px] text-slate-400 font-normal truncate mt-0.5">
                                                 {user?.email || "verified"}
                                             </p>
                                         </div>
@@ -733,7 +733,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-56 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-white shadow-2xl backdrop-blur-xl">
                                 <div className="px-3 py-2 border-b border-white/[0.06]">
-                                    <p className="text-[10px] font-mono font-medium text-slate-400 uppercase">Entity Identity</p>
+                                    <p className="text-[11px] font-medium text-slate-400">Entity Identity</p>
                                     <p className="text-xs font-medium text-white truncate">{user?.name}</p>
                                 </div>
                                 {accountItems.map((item) => (
@@ -783,7 +783,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                     <div className="flex items-center gap-3">
                         <SidebarTrigger
                             aria-label="Toggle navigation"
-                            className="size-8 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:border-slate-700 hover:text-white md:hidden focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="size-8 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:border-slate-700 hover:text-white md:hidden focus-visible:ring-2 focus-visible:ring-sky-500"
                         />
                         <div className="flex items-center gap-1.5">
                             <span className="text-xs text-slate-400 font-medium hidden sm:inline">
@@ -814,7 +814,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                         : "bg-slate-500"
                                 }`}
                             />
-                            <span className="text-[10px] font-medium text-slate-300">
+                            <span className="text-[11px] font-medium text-slate-300">
                                 {pendingDocumentCount > 0
                                     ? `${pendingDocumentCount} Pending Review`
                                     : hasLedgerActivity
@@ -827,9 +827,9 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         {user?.role === "admin" && (
                             <button
                                 onClick={() => setLocation("/admin")}
-                                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 hover:text-white transition"
+                                className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 hover:text-white transition"
                             >
-                                <ShieldCheck className="size-3.5 text-blue-400" />
+                                <ShieldCheck className="size-3.5 text-slate-400" />
                                 <span>Platform Admin</span>
                             </button>
                         )}
@@ -846,11 +846,11 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         {/* Global AI Copilot Trigger */}
                         <button
                             onClick={() => setQuickCopilotOpen(true)}
-                            className="flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0B0F19] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-500/40 hover:text-white"
+                            className="flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#0B0F19] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/40 hover:text-white"
                         >
-                            <Sparkles className="size-3.5 text-blue-400" />
+                            <Sparkles className="size-3.5 text-slate-400" />
                             <span className="tracking-tight">Ask Prava…</span>
-                            <kbd className="hidden sm:inline rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[9px] text-slate-400">
+                            <kbd className="hidden sm:inline rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[11px] text-slate-400">
                                 ⌘K
                             </kbd>
                         </button>

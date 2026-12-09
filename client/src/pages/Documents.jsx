@@ -325,19 +325,19 @@ export default function Documents() {
         {/* EXECUTIVE HEADER & ACTIONS                                */}
         {/* ========================================================= */}
         <div className="relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#07090E] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
-          <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
+          <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+              <div className="flex size-8 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                 <FileCheck className="size-4.5" />
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 Document & Invoice Intelligence Vault
               </h1>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono font-bold uppercase text-emerald-400 border border-emerald-500/20">
+              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-400 border border-emerald-500/20">
                 GST Verified
               </span>
-              <span className="rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[10px] font-mono font-bold text-blue-400 border border-blue-500/25 flex items-center gap-1.5">
+              <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-400 border border-sky-500/25 flex items-center gap-1.5">
                 <span className={`size-1.5 rounded-full ${ocrReady ? "bg-emerald-400 animate-pulse" : ocrStatus ? "bg-rose-400" : "bg-slate-400"}`} />
                 {ocrStatus?.label || (ocrReady ? "AI Vision Online" : ocrStatus ? "Gemini OCR Unavailable" : "Checking OCR…")}
               </span>
@@ -350,14 +350,14 @@ export default function Documents() {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={exportCsvRegister}
-              className="inline-flex items-center rounded-full border border-white/[0.1] bg-[#0B0E14] px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:border-blue-500/40 transition gap-1.5"
+              className="inline-flex items-center rounded-full border border-white/[0.1] bg-[#0B0E14] px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:border-sky-500/40 transition gap-1.5"
             >
               <Download className="size-3.5 text-emerald-400" />
               Export Register (CSV)
             </button>
             <button
               onClick={() => setLocation("/ca-suite")}
-              className="inline-flex items-center rounded-full bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs px-4 py-2 gap-1.5 shadow-[0_0_15px_rgba(59,130,246,0.25)] transition"
+              className="inline-flex items-center rounded-full bg-sky-600 hover:bg-sky-500 text-white font-medium text-xs px-4 py-2 gap-1.5 transition"
             >
               <Layers className="size-3.5" />
               Autonomous CA Suite
@@ -381,7 +381,7 @@ export default function Documents() {
                   </p>
                 )}
                 {ocrStatus.keyConfigured && (
-                  <p className="font-mono text-[10px] text-slate-500">
+                  <p className=" text-[11px] text-slate-500">
                     key {ocrStatus.keyFingerprint} · model {ocrStatus.model}
                   </p>
                 )}
@@ -404,23 +404,23 @@ export default function Documents() {
         {/* 4 EXECUTIVE KPI CARDS                                     */}
         {/* ========================================================= */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-blue-500/30">
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/35 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
+            <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-xs font-medium">Total Invoices Ingested</span>
-              <FileText className="size-4 text-blue-400" />
+              <FileText className="size-4 text-slate-400" />
             </div>
             <div className="text-xl sm:text-2xl font-bold font-mono text-white">
               {rawDocs.length}
             </div>
-            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
               <span className="text-emerald-400 font-semibold">{totalVerifiedCount} Verified & Linked</span>
               <span>100% Traceability</span>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-blue-500/30">
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/35 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
+            <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-xs font-medium">Gross Invoiced Volume</span>
               <TrendingUp className="size-4 text-emerald-400" />
@@ -428,29 +428,29 @@ export default function Documents() {
             <div className="text-xl sm:text-2xl font-bold font-mono text-white">
               {fmt(totalGrossVolumeMinor)}
             </div>
-            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
               <span>Balanced Double-Entry</span>
               <span className="text-emerald-400 font-semibold">Active Ledger</span>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-blue-500/30">
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/35 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
+            <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-xs font-medium">Claimable ITC (GSTR-2B)</span>
-              <ShieldCheck className="size-4 text-blue-400" />
+              <ShieldCheck className="size-4 text-slate-400" />
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-blue-400">
+            <div className="text-xl sm:text-2xl font-bold font-mono text-sky-400">
               {fmt(totalItcClaimableMinor)}
             </div>
-            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
               <span>Purchase GST Recoverable</span>
-              <span className="text-blue-400 font-semibold">Matched</span>
+              <span className="text-sky-400 font-semibold">Matched</span>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-blue-500/30">
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/35 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
+            <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-xs font-medium">Reconciled Documents</span>
               <CheckCircle2 className="size-4 text-emerald-400" />
@@ -458,7 +458,7 @@ export default function Documents() {
             <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-400">
               {reconciledCount}/{rawDocs.length}
             </div>
-            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
               <span>Taxable + Taxes + Round-off = Total</span>
               <span className="text-slate-400 font-semibold">Per document checks</span>
             </div>
@@ -474,16 +474,16 @@ export default function Documents() {
           onDrop={onDrop}
           className={`relative overflow-hidden rounded-2xl border-2 transition-all p-6 sm:p-8 backdrop-blur-xl ${
             isDragging
-              ? "border-blue-500 bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.25)]"
-              : "border-dashed border-white/[0.12] bg-[#07090E] hover:border-blue-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+              ? "border-sky-500 bg-sky-500/10"
+              : "border-dashed border-white/[0.12] bg-[#07090E] hover:border-sky-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
           }`}
         >
-          <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-blue-400/35 to-transparent" />
+          <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-center md:text-left">
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-500/10 text-blue-400 cursor-pointer shadow-inner hover:scale-105 transition"
+                className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400 cursor-pointer shadow-inner hover:scale-105 transition"
               >
                 {upload.isPending ? (
                   <Loader2 className="size-7 animate-spin" />
@@ -499,9 +499,9 @@ export default function Documents() {
                   Supports Indian GST Tax Invoices, Purchase Bills, Debit/Credit Notes, and Bank Statements. Automatically extracts supplier and buyer GSTINs, dates, line items, and computes CGST, SGST, IGST tax breakdown.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-400">
-                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 font-mono text-[10px]">PDF (Vector & Scanned)</span>
-                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 font-mono text-[10px]">PNG / JPEG</span>
-                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 font-mono text-[10px]">Up to 15 MB</span>
+                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-[11px]">PDF (Vector & Scanned)</span>
+                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-[11px]">PNG / JPEG</span>
+                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-[11px]">Up to 15 MB</span>
                 </div>
               </div>
             </div>
@@ -515,7 +515,7 @@ export default function Documents() {
                   id="doc-type"
                   value={uploadDocType}
                   onChange={(e) => setUploadDocType(e.target.value)}
-                  className="rounded-full border border-white/[0.1] bg-[#0B0E14] px-3.5 py-2 text-xs font-semibold text-white shadow-sm outline-none cursor-pointer focus:ring-1 focus:ring-blue-500"
+                  className="rounded-full border border-white/[0.1] bg-[#0B0E14] px-3.5 py-2 text-xs font-semibold text-white shadow-sm outline-none cursor-pointer focus:ring-1 focus:ring-sky-500"
                 >
                   <option value="auto">Detect automatically</option>
                   <option value="invoice">Tax / Commercial Invoice</option>
@@ -544,7 +544,7 @@ export default function Documents() {
               <Button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={upload.isPending}
-                className="w-full sm:w-auto text-xs h-10 px-5 bg-blue-600 hover:bg-blue-500 text-white font-semibold gap-2 shadow-[0_0_15px_rgba(59,130,246,0.3)] rounded-full transition"
+                className="w-full sm:w-auto text-xs h-10 px-5 bg-sky-600 hover:bg-sky-500 text-white font-semibold gap-2 rounded-full transition"
               >
                 {upload.isPending ? (
                   <>
@@ -573,7 +573,7 @@ export default function Documents() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by vendor, buyer, GSTIN, invoice number, or file name…"
-              className="w-full rounded-full border border-white/[0.08] bg-[#0B0E14] pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 shadow-sm outline-none focus:border-blue-500/50"
+              className="w-full rounded-full border border-white/[0.08] bg-[#0B0E14] pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 shadow-sm outline-none focus:border-sky-500/50"
             />
           </div>
 
@@ -637,14 +637,14 @@ export default function Documents() {
         <div className="rounded-2xl border border-white/[0.08] bg-[#07090E] shadow-[0_4px_24px_rgba(0,0,0,0.6)] overflow-hidden">
           {docsQuery.isLoading ? (
             <div className="flex items-center justify-center py-20 text-xs text-slate-400">
-              <Loader2 className="mr-2 size-5 animate-spin text-blue-400" />
+              <Loader2 className="mr-2 size-5 animate-spin text-slate-400" />
               Loading verified source documents from vault…
             </div>
           ) : filteredDocs.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-[#0B0E14] text-slate-400 uppercase text-[10px] tracking-wider">
+                  <tr className="border-b border-white/[0.08] bg-[#0B0E14] text-slate-400 text-[11px]">
                     <th className="py-3 px-4 font-semibold">Document & Parties</th>
                     <th className="py-3 px-4 font-semibold">Invoice No & Date</th>
                     <th className="py-3 px-4 font-semibold">Direction</th>
@@ -671,14 +671,14 @@ export default function Documents() {
                         {/* Party & Document Name */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 font-bold text-xs border border-blue-500/20">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 font-bold text-xs border border-sky-500/20">
                               {ext?.vendorName ? ext.vendorName.charAt(0).toUpperCase() : "D"}
                             </div>
                             <div className="min-w-0">
                               <p className="font-bold text-foreground truncate max-w-[220px]">
                                 {ext?.vendorName || doc.originalName}
                               </p>
-                              <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                                 {ext?.gstin ? (
                                   <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                                     {ext.gstin}
@@ -702,7 +702,7 @@ export default function Documents() {
                             <span className="font-mono font-bold text-foreground">
                               {ext?.invoiceNumber ? `#${ext.invoiceNumber}` : "Pending Review"}
                             </span>
-                            <p className="text-[10px] text-muted-foreground font-mono">
+                            <p className="text-[11px] text-muted-foreground">
                               {ext?.invoiceDate
                                 ? new Date(ext.invoiceDate).toLocaleDateString("en-IN", {
                                     day: "2-digit",
@@ -720,7 +720,7 @@ export default function Documents() {
                             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold font-mono uppercase ${
                               isSales
                                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                                : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
+                                : "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20"
                             }`}
                           >
                             {isSales ? (
@@ -746,9 +746,9 @@ export default function Documents() {
                             {taxMinor > 0 ? fmt(taxMinor) : "₹0.00"}
                           </div>
                           {ext?.igstMinor ? (
-                            <span className="text-[9px] font-mono text-cyan-500 uppercase">IGST</span>
+                            <span className="text-[11px] text-sky-500">IGST</span>
                           ) : ext?.cgstMinor ? (
-                            <span className="text-[9px] font-mono text-emerald-500 uppercase">CGST+SGST</span>
+                            <span className="text-[11px] text-emerald-500">CGST+SGST</span>
                           ) : null}
                         </td>
 
@@ -781,7 +781,7 @@ export default function Documents() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-xs h-7 px-2 font-semibold text-blue-400 hover:bg-blue-500/10"
+                              className="text-xs h-7 px-2 font-semibold text-sky-400 hover:bg-sky-500/10"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setLocation(`/documents/${doc.id}`);

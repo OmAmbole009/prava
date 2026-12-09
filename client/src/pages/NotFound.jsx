@@ -17,13 +17,13 @@ export default function NotFound() {
                 <div className="flex justify-center mb-6">
                     <PravaMark size="lg" />
                 </div>
-                <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] shadow-2xl backdrop-blur-xl">
-                    <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+                <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-2xl backdrop-blur-xl bg-white/[0.03]">
+                    <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
 
                     <div className="border-b border-white/[0.06] bg-white/[0.01] px-7 py-8 sm:px-10">
                         <div className="flex items-center justify-center gap-2">
-                            <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 text-cyan-400 bg-cyan-500/10">
-                                <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+                            <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
+                                <span className="size-1.5 rounded-full bg-sky-400" />
                                 ROUTE NOT FOUND // 404
                             </span>
                         </div>

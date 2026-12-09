@@ -10,7 +10,7 @@ export default function NextActionCard({ approvalStatus, label, tone, nextAction
   return (
     <div className="rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-white/[0.08] dark:bg-[#0A0F16]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Next required action</p>
+        <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">Next required action</p>
         <ApprovalStatusBadge status={approvalStatus} label={label} tone={tone} />
       </div>
 

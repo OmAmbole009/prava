@@ -61,7 +61,7 @@ export default function AdminIntegrations() {
         return (<AdminLayout title="Integration Gateway">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-7">
           <AlertCircle className="size-5 text-red-500 dark:text-red-400"/>
-          <h1 className="font-['Playfair_Display',Georgia,serif] mt-3 text-lg font-bold text-slate-900 dark:text-white">Integration readiness is unavailable.</h1>
+          <h1 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">Integration readiness is unavailable.</h1>
           <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">{settings.error?.message ?? "Administrative access is required."}</p>
         </div>
       </AdminLayout>);
@@ -72,7 +72,7 @@ export default function AdminIntegrations() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="prava-tag">Integration Architecture</span>
-              <h1 className="font-['Playfair_Display',Georgia,serif] mt-3 text-3xl sm:text-4xl font-normal tracking-tight text-slate-900 dark:text-white">
+              <h1 className="mt-3 text-3xl sm:text-4xl font-normal tracking-tight text-slate-900 dark:text-white">
                 Connect only what <em className="italic font-normal">can be verified</em>.
               </h1>
               <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600 dark:text-slate-400">

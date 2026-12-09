@@ -27,14 +27,14 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 
 const inputClass =
-  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-cyan-500/60 focus:outline-none";
+  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none";
 
 function Field({ label, children, hint }) {
   return (
     <label className="block space-y-1">
       <span className="text-[11px] font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[10px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
     </label>
   );
 }
@@ -203,10 +203,10 @@ export default function AdminCaManagement() {
           ["Registered CAs", cas.length, "text-white"],
           ["Active", activeCount, "text-emerald-300"],
           ["Verification pending", pendingVerification, "text-amber-300"],
-          ["Active assignments", assignmentCount, "text-cyan-300"],
+          ["Active assignments", assignmentCount, "text-sky-300"],
         ].map(([label, value, tone]) => (
           <div key={label} className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{label}</p>
+            <p className="text-[11px] text-slate-400">{label}</p>
             <p className={`mt-1.5 font-mono text-2xl font-bold ${tone}`}>{value}</p>
           </div>
         ))}
@@ -218,7 +218,7 @@ export default function AdminCaManagement() {
             <ShieldCheck className="size-4" />
             {pendingVerification} professional profile{pendingVerification === 1 ? "" : "s"} awaiting manual verification
           </p>
-          <p className="mt-1 text-[10px] leading-4 text-amber-100/70">
+          <p className="mt-1 text-[11px] leading-4 text-amber-100/70">
             These accounts cannot sign in to the CA portal until an administrator records the certificate-of-practice
             check. Prava has no ICAI integration and never claims automatic verification.
           </p>
@@ -250,7 +250,7 @@ export default function AdminCaManagement() {
               <option value="pending">Pending</option>
             </select>
           </div>
-          <Button size="sm" onClick={() => setCreateOpen(true)} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+          <Button size="sm" onClick={() => setCreateOpen(true)} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
             <Plus className="mr-1.5 size-3.5" />
             Add Chartered Accountant
           </Button>
@@ -279,7 +279,7 @@ export default function AdminCaManagement() {
               <li key={ca.userId} className="p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex min-w-0 gap-3">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-xs font-bold text-cyan-300">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-xs font-bold text-sky-300">
                       {(ca.fullName || "CA").slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0">
@@ -298,21 +298,21 @@ export default function AdminCaManagement() {
                       <p className="mt-0.5 text-[11px] text-slate-400">
                         {ca.email}{ca.phone ? ` · ${ca.phone}` : ""}
                       </p>
-                      <p className="mt-1 font-mono text-[10px] text-slate-500">
+                      <p className="mt-1 text-[11px] text-slate-500">
                         {ca.membershipNumber} · {ca.firmName || "Independent practice"} · {ca.specialization}
                       </p>
                       {ca.verifiedAt ? (
-                        <p className="mt-0.5 text-[10px] text-emerald-300/80">
+                        <p className="mt-0.5 text-[11px] text-emerald-300/80">
                           Verified {new Date(ca.verifiedAt).toLocaleDateString("en-IN")}
                           {ca.verificationNote ? ` — ${ca.verificationNote}` : ""}
                         </p>
                       ) : null}
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {(ca.assignedBusinesses ?? []).length === 0 ? (
-                          <span className="text-[10px] italic text-slate-500">No assigned businesses</span>
+                          <span className="text-[11px] italic text-slate-500">No assigned businesses</span>
                         ) : (
                           ca.assignedBusinesses.map((assignment) => (
-                            <span key={assignment.businessId} className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-[10px] text-slate-300">
+                            <span key={assignment.businessId} className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-[11px] text-slate-300">
                               {assignment.businessName}
                               <button
                                 type="button"
@@ -327,7 +327,7 @@ export default function AdminCaManagement() {
                           ))
                         )}
                       </div>
-                      <p className="mt-2 font-mono text-[10px] text-slate-500">
+                      <p className="mt-2 text-[11px] text-slate-500">
                         {ca.workload?.reviews ?? 0} reviews recorded · {ca.workload?.approvals ?? 0} approvals
                       </p>
                     </div>
@@ -493,7 +493,7 @@ export default function AdminCaManagement() {
             </Field>
             <DialogFooter className="pt-2">
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setCreateOpen(false)}>Cancel</Button>
-              <Button type="submit" size="sm" disabled={grant.isPending || createForm.fullName.trim().length < 2 || !createForm.email.includes("@") || createForm.membershipNumber.trim().length < 3 || createForm.initialPassword.length < 8} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={grant.isPending || createForm.fullName.trim().length < 2 || !createForm.email.includes("@") || createForm.membershipNumber.trim().length < 3 || createForm.initialPassword.length < 8} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {grant.isPending ? "Creating…" : "Create CA account"}
               </Button>
             </DialogFooter>
@@ -540,7 +540,7 @@ export default function AdminCaManagement() {
             </Field>
             <DialogFooter>
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setEditTarget(null)}>Cancel</Button>
-              <Button type="submit" size="sm" disabled={updateDetails.isPending} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={updateDetails.isPending} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {updateDetails.isPending ? "Saving…" : "Save changes"}
               </Button>
             </DialogFooter>
@@ -620,7 +620,7 @@ export default function AdminCaManagement() {
             </Field>
             <DialogFooter>
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setAssignTarget(null)}>Cancel</Button>
-              <Button type="submit" size="sm" disabled={assign.isPending || !assignBusiness} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={assign.isPending || !assignBusiness} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {assign.isPending ? "Assigning…" : "Assign business"}
               </Button>
             </DialogFooter>
@@ -649,7 +649,7 @@ export default function AdminCaManagement() {
             </Field>
             <DialogFooter>
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setResetTarget(null)}>Cancel</Button>
-              <Button type="submit" size="sm" disabled={resetPassword.isPending || newPassword.length < 8} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={resetPassword.isPending || newPassword.length < 8} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {resetPassword.isPending ? "Updating…" : "Update password"}
               </Button>
             </DialogFooter>

@@ -45,9 +45,9 @@ export default function InvitationAcceptance() {
           <div className="flex justify-center mb-6">
             <PravaMark size="lg" />
           </div>
-          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl">
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
-            <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 shadow-sm">
+          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl bg-white/[0.03]">
+            <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
+            <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400 shadow-sm">
               <ShieldCheck className="size-5" />
             </div>
             <h1 className="mt-5 text-xl sm:text-2xl font-medium tracking-tight text-white">
@@ -75,11 +75,11 @@ export default function InvitationAcceptance() {
         <div className="flex justify-center mb-6">
           <PravaMark size="lg" />
         </div>
-        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl">
-          <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl bg-white/[0.03]">
+          <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
           {accept.isSuccess ? (
             <>
-              <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/15 text-cyan-400 shadow-sm">
+              <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/15 text-sky-400 shadow-sm">
                 <CheckCircle2 className="size-5" />
               </div>
               <h1 className="mt-5 text-xl font-medium text-white">Invitation Accepted</h1>
@@ -88,7 +88,7 @@ export default function InvitationAcceptance() {
           ) : (
             <>
               <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white shadow-sm">
-                <Loader2 className="size-5 animate-spin text-cyan-400" />
+                <Loader2 className="size-5 animate-spin text-slate-400" />
               </div>
               <h1 className="mt-5 text-xl font-medium text-white">Verifying Invitation</h1>
               <p className="mt-2 text-xs text-slate-400">Checking credentials against your signed-in identity…</p>

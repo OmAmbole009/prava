@@ -68,12 +68,12 @@ export default function CaTasks() {
               aria-pressed={status === key}
               className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                 status === key
-                  ? "border-cyan-500/40 bg-cyan-500/15 text-cyan-200"
+                  ? "border-sky-500/40 bg-sky-500/15 text-sky-200"
                   : "border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700 hover:text-slate-200"
               }`}
             >
               {label}
-              <span className="ml-1.5 font-mono text-[10px] text-slate-500">{counts[key] ?? 0}</span>
+              <span className="ml-1.5 text-[11px] text-slate-500">{counts[key] ?? 0}</span>
             </button>
           ))}
         </div>
@@ -96,7 +96,7 @@ export default function CaTasks() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
                   <th className="px-2 py-2 font-semibold">Task</th>
                   <th className="px-2 py-2 font-semibold">Business</th>
                   <th className="px-2 py-2 font-semibold">Period</th>
@@ -111,13 +111,13 @@ export default function CaTasks() {
                 {items.map((task) => (
                   <tr key={task.taskId} className="hover:bg-white/[0.02]">
                     <td className="px-2 py-3">
-                      <Link href={`/ca/tasks/${task.taskId}`} className="font-medium text-slate-100 hover:text-cyan-300">
+                      <Link href={`/ca/tasks/${task.taskId}`} className="font-medium text-slate-100 hover:text-sky-300">
                         {task.title}
                       </Link>
-                      <p className="text-[10px] text-slate-500">{task.type?.replaceAll("_", " ")}</p>
+                      <p className="text-[11px] text-slate-500">{task.type?.replaceAll("_", " ")}</p>
                     </td>
                     <td className="px-2 py-3 text-slate-300">{task.businessName || "—"}</td>
-                    <td className="px-2 py-3 font-mono text-[10px] text-slate-400">
+                    <td className="px-2 py-3 text-[11px] text-slate-400">
                       {formatDate(task.periodStart)} → {formatDate(task.periodEnd)}
                     </td>
                     <td className="px-2 py-3">
@@ -125,22 +125,22 @@ export default function CaTasks() {
                         {task.approvalStatusLabel || task.approvalStatus}
                       </StatusBadge>
                       {task.invalidationReason ? (
-                        <p className="mt-1 max-w-[200px] text-[10px] text-amber-300/80">{task.invalidationReason}</p>
+                        <p className="mt-1 max-w-[200px] text-[11px] text-amber-300/80">{task.invalidationReason}</p>
                       ) : null}
                     </td>
                     <td className="px-2 py-3">
                       {task.lastDecision ? (
                         <StatusBadge tone={decisionTone(task.lastDecision)}>{task.lastDecision.replaceAll("_", " ")}</StatusBadge>
                       ) : (
-                        <span className="text-[10px] text-slate-500">Not reviewed</span>
+                        <span className="text-[11px] text-slate-500">Not reviewed</span>
                       )}
                     </td>
-                    <td className="px-2 py-3 font-mono text-[11px] text-slate-300">{task.waitingDays}d</td>
-                    <td className="px-2 py-3 font-mono text-[11px] text-slate-400">v{task.version}</td>
+                    <td className="px-2 py-3 text-[11px] text-slate-300">{task.waitingDays}d</td>
+                    <td className="px-2 py-3 text-[11px] text-slate-400">v{task.version}</td>
                     <td className="px-2 py-3 text-right">
                       <Link
                         href={`/ca/tasks/${task.taskId}`}
-                        className="inline-flex items-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20"
+                        className="inline-flex items-center rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-200 hover:bg-sky-500/20"
                       >
                         Review
                       </Link>

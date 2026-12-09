@@ -77,7 +77,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
       <DialogContent className="max-w-xl border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0F1620] dark:text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
-            <ShieldCheck className="size-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <ShieldCheck className="size-4 text-slate-400 dark:text-slate-400" aria-hidden="true" />
             Record professional decision
           </DialogTitle>
           <DialogDescription className="text-[11px] text-slate-600 dark:text-slate-400">

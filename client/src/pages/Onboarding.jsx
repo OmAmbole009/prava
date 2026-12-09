@@ -183,7 +183,7 @@ export default function Onboarding() {
     if (loading || businessesQuery.isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-[#030712] text-xs text-slate-400">
-                <Loader2 className="size-5 animate-spin text-cyan-400" />
+                <Loader2 className="size-5 animate-spin text-slate-400" />
             </div>
         );
     }
@@ -193,7 +193,7 @@ export default function Onboarding() {
             <div className="relative flex min-h-screen items-center justify-center bg-[#030712] p-4 text-white overflow-hidden">
                 <ElectricHorizonBackground variant="hero" />
                 <div className="relative z-10 flex max-w-md w-full flex-col items-center gap-6 rounded-2xl border border-white/[0.08] bg-[#0B0F19] p-8 text-center shadow-2xl backdrop-blur-xl">
-                    <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
+                    <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
                     <PravaMark size="lg" />
                     <div>
                         <h1 className="text-xl font-medium tracking-tight text-white">
@@ -221,21 +221,21 @@ export default function Onboarding() {
                         <PravaMark />
                     </button>
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
-                            <ShieldCheck className="size-4 text-cyan-400" />
+                        <div className="flex items-center gap-2 text-xs font-mono text-sky-400">
+                            <ShieldCheck className="size-4 text-slate-400" />
                             ISOLATED WORKSPACE CONTEXT
                         </div>
                         <ThemeToggle />
                     </div>
                 </header>
 
-                <main className="relative mt-8 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] shadow-2xl lg:grid-cols-[0.75fr_1.25fr]">
-                    <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+                <main className="relative mt-8 grid overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-2xl lg:grid-cols-[0.75fr_1.25fr] bg-white/[0.03]">
+                    <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
 
                     {/* Left Summary Sidebar */}
                     <aside className="border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#070A12] p-7 sm:p-10">
-                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 text-cyan-400 bg-cyan-500/10">
-                            <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
+                            <span className="size-1.5 rounded-full bg-sky-400" />
                             SETUP TELEMETRY
                         </span>
                         <h1 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-white">
@@ -253,9 +253,9 @@ export default function Onboarding() {
                                 <div key={s.number} className="flex items-start gap-3">
                                     <span className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-medium border ${
                                         step === s.number
-                                            ? "border-cyan-500/50 bg-cyan-500/20 text-cyan-300"
+                                            ? "border-sky-500/50 bg-sky-500/20 text-sky-300"
                                             : step > s.number
-                                                ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-400"
+                                                ? "border-sky-500/40 bg-sky-500/10 text-sky-400"
                                                 : "border-white/[0.08] bg-white/[0.02] text-slate-400"
                                     }`}>
                                         {step > s.number ? <Check className="size-3.5" /> : s.number}
@@ -280,8 +280,8 @@ export default function Onboarding() {
                             <div className="mx-auto max-w-lg space-y-6">
                                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                                     <div>
-                                        <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                                            <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                                        <span className=" text-[11px] text-emerald-400 flex items-center gap-1.5">
+                                            <span className="size-1.5 rounded-full bg-emerald-400" />
                                             ACTIVE & VERIFIED WORKSPACE
                                         </span>
                                         <h2 className="text-xl font-semibold text-white mt-1">
@@ -297,7 +297,7 @@ export default function Onboarding() {
                                         type="button"
                                         variant="outline"
                                         onClick={() => setIsEditing(true)}
-                                        className="h-8 rounded-full border-cyan-500/30 bg-cyan-500/10 px-3 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20"
+                                        className="h-8 rounded-full border-sky-500/30 bg-sky-500/10 px-3 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
                                     >
                                         <Edit3 className="mr-1.5 size-3" />
                                         Edit Profile
@@ -316,11 +316,11 @@ export default function Onboarding() {
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Tax Identifier / GSTIN</span>
-                                        <span className="font-mono font-medium text-cyan-400">{existingBusiness?.gstin || form.gstin || "Not Registered"}</span>
+                                        <span className="font-mono font-medium text-sky-400">{existingBusiness?.gstin || form.gstin || "Not Registered"}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Registration Status</span>
-                                        <span className="font-mono uppercase text-slate-300">{existingBusiness?.gstStatus || form.gstStatus}</span>
+                                        <span className="font-mono text-slate-300">{existingBusiness?.gstStatus || form.gstStatus}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Tax System</span>
@@ -380,7 +380,7 @@ export default function Onboarding() {
                         ) : (
                             <form onSubmit={submit} className="mx-auto max-w-lg space-y-6">
                                 <div className="flex items-center justify-between">
-                                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                    <span className=" text-[11px] text-slate-400">
                                         Stage {step} of 2 // {isEditing ? "Editing Saved Profile" : "Configuration"}
                                     </span>
                                     {isCompleted && isEditing && (
@@ -410,7 +410,7 @@ export default function Onboarding() {
                                                     value={form.name}
                                                     onChange={(e) => update("name", e.target.value)}
                                                     placeholder="e.g. Prava Innovations Pvt Ltd"
-                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     autoFocus
                                                 />
                                             </div>
@@ -423,7 +423,7 @@ export default function Onboarding() {
                                                     value={form.legalName}
                                                     onChange={(e) => update("legalName", e.target.value)}
                                                     placeholder="Registered legal corporate name"
-                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-sky-400"
                                                 />
                                             </div>
 
@@ -433,7 +433,7 @@ export default function Onboarding() {
                                                     <select
                                                         value={form.businessType}
                                                         onChange={(e) => update("businessType", e.target.value)}
-                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-cyan-400"
+                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-sky-400"
                                                     >
                                                         <option value="Private Limited Company">Private Limited Company</option>
                                                         <option value="Public Limited Company">Public Limited Company</option>
@@ -451,7 +451,7 @@ export default function Onboarding() {
                                                         value={form.industry}
                                                         onChange={(e) => update("industry", e.target.value)}
                                                         placeholder="e.g. Technology & SaaS"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
                                             </div>
@@ -462,7 +462,7 @@ export default function Onboarding() {
                                                     value={form.addressLine1}
                                                     onChange={(e) => update("addressLine1", e.target.value)}
                                                     placeholder="Street address, building, suite"
-                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                    className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-sky-400"
                                                 />
                                             </div>
 
@@ -473,7 +473,7 @@ export default function Onboarding() {
                                                         value={form.city}
                                                         onChange={(e) => update("city", e.target.value)}
                                                         placeholder="e.g. Mumbai"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 
@@ -483,7 +483,7 @@ export default function Onboarding() {
                                                         value={form.state}
                                                         onChange={(e) => update("state", e.target.value)}
                                                         placeholder="e.g. Maharashtra"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 
@@ -493,7 +493,7 @@ export default function Onboarding() {
                                                         value={form.postalCode}
                                                         onChange={(e) => update("postalCode", e.target.value)}
                                                         placeholder="e.g. 400069"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
                                             </div>
@@ -506,7 +506,7 @@ export default function Onboarding() {
                                                         type="email"
                                                         onChange={(e) => update("email", e.target.value)}
                                                         placeholder="contact@company.in"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 
@@ -516,7 +516,7 @@ export default function Onboarding() {
                                                         value={form.phone}
                                                         onChange={(e) => update("phone", e.target.value)}
                                                         placeholder="+91..."
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
                                             </div>
@@ -578,7 +578,7 @@ export default function Onboarding() {
                                                                         : "Custom fiscal calendar"
                                                             );
                                                         }}
-                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-cyan-400"
+                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-sky-400"
                                                     >
                                                         {countryOptions.map((c) => (
                                                             <option key={c.code} value={c.code}>
@@ -594,7 +594,7 @@ export default function Onboarding() {
                                                         value={form.taxSystem}
                                                         onChange={(e) => update("taxSystem", e.target.value)}
                                                         placeholder="e.g. GST, VAT"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
                                             </div>
@@ -608,7 +608,7 @@ export default function Onboarding() {
                                                         value={form.gstin}
                                                         onChange={(e) => update("gstin", e.target.value)}
                                                         placeholder="e.g. 27AAAAA0000A1Z5"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white uppercase font-mono focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white uppercase font-mono focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 
@@ -617,7 +617,7 @@ export default function Onboarding() {
                                                     <select
                                                         value={form.gstStatus}
                                                         onChange={(e) => update("gstStatus", e.target.value)}
-                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-cyan-400"
+                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-sky-400"
                                                     >
                                                         <option value="not_registered">Not Registered</option>
                                                         <option value="registered">Registered</option>
@@ -632,7 +632,7 @@ export default function Onboarding() {
                                                     <select
                                                         value={form.currency}
                                                         onChange={(e) => update("currency", e.target.value)}
-                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-cyan-400"
+                                                        className="h-10 w-full rounded-xl border border-white/[0.08] bg-[#0E1424] px-3 text-xs text-white outline-none cursor-pointer focus:ring-1 focus:ring-sky-400"
                                                     >
                                                         {currencyCodes.map((cur) => (
                                                             <option key={cur} value={cur}>
@@ -647,7 +647,7 @@ export default function Onboarding() {
                                                     <Input
                                                         value={form.financialYear}
                                                         onChange={(e) => update("financialYear", e.target.value)}
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
                                             </div>

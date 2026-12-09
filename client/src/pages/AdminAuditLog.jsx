@@ -124,7 +124,7 @@ export default function AdminAuditLog() {
                 setAction(event.target.value);
                 setOffset(0);
               }}
-              className="h-9 rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white focus:border-blue-500/60 focus:outline-none sm:w-60"
+              className="h-9 rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white focus:border-sky-500/60 focus:outline-none sm:w-60"
               aria-label="Filter by action"
             >
               {ACTIONS.map(([value, label]) => (
@@ -140,7 +140,7 @@ export default function AdminAuditLog() {
 
         <div className="flex items-start gap-2 border-b border-slate-800/70 bg-[#06090F] px-4 py-2.5">
           <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-400" />
-          <p className="text-[10px] leading-4 text-slate-500">
+          <p className="text-[11px] leading-4 text-slate-500">
             Audit events are written by the server on each governed operation. No application API can update or delete
             them; the table is read-only for every role, including administrators.
           </p>
@@ -170,7 +170,7 @@ export default function AdminAuditLog() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
                   <th className="px-4 py-2.5 font-semibold">Timestamp</th>
                   <th className="px-3 py-2.5 font-semibold">Administrator</th>
                   <th className="px-3 py-2.5 font-semibold">Action</th>
@@ -185,26 +185,26 @@ export default function AdminAuditLog() {
                   const key = event.id ?? `${event.action}-${event.createdAt}`;
                   return (
                     <tr key={key} className="hover:bg-white/[0.02]">
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-[10px] text-slate-400">
+                      <td className="whitespace-nowrap px-4 py-3 text-[11px] text-slate-400">
                         {event.createdAt ? new Date(event.createdAt).toLocaleString("en-IN") : "—"}
                       </td>
                       <td className="px-3 py-3">
                         <p className="text-slate-200">{entry.actorName || "Administrator"}</p>
-                        <p className="text-[10px] text-slate-500">{entry.actorEmail || "—"}</p>
+                        <p className="text-[11px] text-slate-500">{entry.actorEmail || "—"}</p>
                       </td>
                       <td className={`px-3 py-3 font-mono text-[10px] font-semibold ${actionTone(event.action ?? "")}`}>
                         {String(event.action || "").replaceAll("_", " ")}
                       </td>
                       <td className="px-3 py-3">
                         <p className="text-slate-300">{String(event.entityType || "").replaceAll("_", " ")}</p>
-                        <p className="font-mono text-[10px] text-slate-500">#{event.entityId ?? "—"}</p>
+                        <p className=" text-[11px] text-slate-500">#{event.entityId ?? "—"}</p>
                       </td>
-                      <td className="max-w-[260px] px-3 py-3 text-[10px] text-slate-400">{metadataSummary(event)}</td>
+                      <td className="max-w-[260px] px-3 py-3 text-[11px] text-slate-400">{metadataSummary(event)}</td>
                       <td className="px-4 py-3 text-right">
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 text-[10px] text-slate-400 hover:bg-slate-800"
+                          className="h-7 text-[11px] text-slate-400 hover:bg-slate-800"
                           onClick={() => setExpanded(expanded === key ? null : key)}
                         >
                           {expanded === key ? "Hide" : "View"}
@@ -217,8 +217,8 @@ export default function AdminAuditLog() {
             </table>
             {expanded ? (
               <div className="border-t border-slate-800/70 bg-[#06090F] p-4">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">Event metadata</p>
-                <pre className="max-h-64 overflow-auto rounded-lg border border-slate-800 bg-black/40 p-3 font-mono text-[10px] leading-5 text-slate-300">
+                <p className="mb-1.5 text-[11px] text-slate-500">Event metadata</p>
+                <pre className="max-h-64 overflow-auto rounded-lg border border-slate-800 bg-black/40 p-3 text-[11px] leading-5 text-slate-300">
                   {(() => {
                     const entry = events.find((row) => (row.event?.id ?? `${row.event?.action}-${row.event?.createdAt}`) === expanded);
                     if (!entry?.event?.metadata) return "No metadata recorded.";

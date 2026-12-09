@@ -96,7 +96,7 @@ export default function AdminSecurity() {
         return (<AdminLayout title="Security Operations & Audit Trail">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-7">
           <AlertCircle className="size-5 text-red-500"/>
-          <h1 className="font-serif mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
+          <h1 className="mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
           <p className="mt-2 text-xs text-muted-foreground">
             {overview.error?.message ?? "This console is available only to authorized administrators."}
           </p>
@@ -105,14 +105,14 @@ export default function AdminSecurity() {
     return (<AdminLayout title="Security Operations & Audit Trail" subtitle="Platform threat defense, cryptographic telemetry, and immutable audit logs.">
       <div className="mx-auto max-w-6xl py-2 space-y-7">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-card/90 via-card/50 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-primary"/>
                 Access & Governance
               </span>
-              <h1 className="font-serif mt-4 text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+              <h1 className="mt-4 text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
                 Invite deliberately. Rotate securely. <span className="italic font-normal text-muted-foreground">Audit privileged actions</span>.
               </h1>
               <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">
@@ -288,7 +288,7 @@ export default function AdminSecurity() {
               Loading audit history…
             </div>) : audit.error ? (<p className="mt-6 text-xs text-destructive">{audit.error.message}</p>) : (<div className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-xs">
-                <thead className="border-b border-border/60 text-[11px] uppercase tracking-wider text-muted-foreground">
+                <thead className="border-b border-border/60 text-[11px] text-muted-foreground">
                   <tr>
                     <th className="px-3 py-3 font-semibold">Action</th>
                     <th className="px-3 py-3 font-semibold">Actor</th>
@@ -376,7 +376,7 @@ export default function AdminSecurity() {
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-xs">
-                <thead className="border-b border-border/60 text-[11px] uppercase tracking-wider text-muted-foreground">
+                <thead className="border-b border-border/60 text-[11px] text-muted-foreground">
                   <tr>
                     <th className="px-3 py-2.5 font-semibold">User</th>
                     <th className="px-3 py-2.5 font-semibold">Role</th>
@@ -389,9 +389,9 @@ export default function AdminSecurity() {
                     <tr key={u.id} className="border-b border-border/40 last:border-none">
                       <td className="px-3 py-2.5">
                         <div className="font-medium text-foreground">{u.name || "User"}</div>
-                        <div className="font-mono text-[11px] text-muted-foreground">{u.email || u.phone || `#${u.id}`}</div>
+                        <div className=" text-[11px] text-muted-foreground">{u.email || u.phone || `#${u.id}`}</div>
                       </td>
-                      <td className="px-3 py-2.5 font-mono uppercase text-muted-foreground">{u.role}</td>
+                      <td className="px-3 py-2.5 font-mono text-muted-foreground">{u.role}</td>
                       <td className="px-3 py-2.5 font-mono text-muted-foreground">{u.status}</td>
                       <td className="px-3 py-2.5 text-right space-x-1.5">
                         <Button

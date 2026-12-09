@@ -81,11 +81,11 @@ export default function Tasks() {
         <DashboardLayout>
             <div className="relative mx-auto max-w-5xl space-y-6 py-2">
                 {/* Header Banner */}
-                <AnimatedSection className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-6 shadow-xl">
-                    <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent pointer-events-none" />
+                <AnimatedSection className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-xl bg-white/[0.03]">
+                    <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                     <div className="flex items-center gap-2">
-                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 text-cyan-400 bg-cyan-500/10">
-                            <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
+                            <span className="size-1.5 rounded-full bg-sky-400" />
                             ACCOUNTABLE WORKFLOW ENGINE
                         </span>
                     </div>
@@ -100,10 +100,10 @@ export default function Tasks() {
                 {business ? (
                     <>
                         {/* Initialize Workflow Panel */}
-                        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-6 shadow-md">
-                            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent pointer-events-none" />
+                        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-md bg-white/[0.03]">
+                            <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                             <div className="space-y-1">
-                                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                                <span className="text-[11px] text-slate-400">
                                     Launch Preparation
                                 </span>
                                 <h2 className="text-sm font-medium text-white">Choose a workflow type</h2>
@@ -121,7 +121,7 @@ export default function Tasks() {
                                             onClick={() => setWorkflowType(type)}
                                             className={`rounded-xl border p-4 text-left transition-all ${
                                                 active
-                                                    ? "border-cyan-500/50 bg-[#0E1424] text-white shadow-md"
+                                                    ? "border-sky-500/50 bg-[#0E1424] text-white shadow-md"
                                                     : "border-white/[0.06] bg-[#0B0F19]/60 text-slate-400 hover:border-white/[0.14] hover:bg-[#0E1424]"
                                             }`}
                                         >
@@ -129,7 +129,7 @@ export default function Tasks() {
                                                 <span
                                                     className={`flex size-9 shrink-0 items-center justify-center rounded-lg border transition ${
                                                         active
-                                                            ? "border-cyan-500/40 bg-cyan-500/20 text-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.2)]"
+                                                            ? "border-sky-500/40 bg-sky-500/20 text-sky-300"
                                                             : "border-white/[0.06] bg-white/[0.03] text-slate-400"
                                                     }`}
                                                 >
@@ -156,7 +156,7 @@ export default function Tasks() {
                                 </div>
 
                                 <div className="flex flex-col gap-1">
-                                    <Label htmlFor="workflow-period" className="text-[10px] font-mono text-slate-400">
+                                    <Label htmlFor="workflow-period" className="text-[11px] text-slate-400">
                                         Period
                                     </Label>
                                     <Input
@@ -164,7 +164,7 @@ export default function Tasks() {
                                         type="month"
                                         value={period}
                                         onChange={(e) => setPeriod(e.target.value)}
-                                        className="h-9 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
+                                        className="h-9 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-sky-400"
                                     />
                                 </div>
 
@@ -181,14 +181,14 @@ export default function Tasks() {
                         </div>
 
                         {/* Existing Tasks List */}
-                        <FadeInView className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] p-6 shadow-md space-y-4">
-                            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent pointer-events-none" />
+                        <FadeInView className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-md space-y-4 bg-white/[0.03]">
+                            <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                             <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                                 <div>
                                     <h3 className="text-sm font-medium text-white">Active Workflows in Progress</h3>
                                     <p className="text-xs text-slate-400">Current task checklists and review statuses</p>
                                 </div>
-                                <ClipboardCheck className="size-4 text-cyan-400" />
+                                <ClipboardCheck className="size-4 text-slate-400" />
                             </div>
 
                             {approvals.data && (
@@ -200,7 +200,7 @@ export default function Tasks() {
                                         { label: "Approved", value: (approvalCounts.approved || 0) + (approvalCounts.authorized_for_execution || 0) },
                                     ].map((stat) => (
                                         <div key={stat.label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
-                                            <p className="text-[10px] uppercase tracking-wide text-slate-400">{stat.label}</p>
+                                            <p className="text-[11px] tracking-wide text-slate-400">{stat.label}</p>
                                             <p className="mt-0.5 text-lg font-semibold text-white">{stat.value}</p>
                                         </div>
                                     ))}
@@ -215,10 +215,10 @@ export default function Tasks() {
                                         <AnimatedRow key={task.id}>
                                             <button
                                                 onClick={() => setLocation(`/tasks/${task.id}`)}
-                                                className="flex w-full items-center justify-between rounded-xl border border-white/[0.06] bg-[#0B0F19] p-4 text-left transition hover:border-cyan-500/30 hover:bg-[#0E1424] text-xs group"
+                                                className="flex w-full items-center justify-between rounded-xl border border-white/[0.06] bg-[#0B0F19] p-4 text-left transition hover:border-sky-500/30 hover:bg-[#0E1424] text-xs group"
                                             >
                                                 <div className="flex items-center gap-3.5 min-w-0">
-                                                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] text-slate-400 group-hover:text-cyan-400 transition">
+                                                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] text-slate-400 group-hover:text-sky-400 transition">
                                                         {task.type === "cash_reconciliation" ? (
                                                             <Landmark className="size-4" />
                                                         ) : (
@@ -235,12 +235,12 @@ export default function Tasks() {
                                                                     tone={approvalByTask.get(task.id).tone}
                                                                 />
                                                             ) : (
-                                                                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                                                                <span className=" text-[11px] text-slate-400">
                                                                     Review status unavailable
                                                                 </span>
                                                             )}
                                                             {approvalByTask.get(task.id)?.nextAction && (
-                                                                <span className="text-[10px] text-slate-400">
+                                                                <span className="text-[11px] text-slate-400">
                                                                     {approvalByTask.get(task.id).nextAction.label}
                                                                 </span>
                                                             )}
@@ -253,7 +253,7 @@ export default function Tasks() {
                                     ))
                                 ) : (
                                     <div className="p-8 text-center text-xs text-slate-400">
-                                        <CheckCircle2 className="mx-auto size-6 text-cyan-400 mb-2 opacity-80" />
+                                        <CheckCircle2 className="mx-auto size-6 text-sky-400 mb-2 opacity-80" />
                                         No active workflows yet. Select a preparation path above to initialize one.
                                     </div>
                                 )}

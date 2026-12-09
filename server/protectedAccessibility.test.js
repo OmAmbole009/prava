@@ -71,7 +71,8 @@ describe("protected Prava route accessibility contracts", () => {
 
   it("keeps updated workspace flows responsive across mobile and desktop layout breakpoints", () => {
     expect(dashboard).toContain("sm:flex-row");
-    expect(dashboard).toContain("md:grid-cols-3");
+    expect(dashboard).toContain("md:grid-cols-2");
+    expect(dashboard).toContain("lg:grid-cols-4");
     expect(tasks).toContain("md:grid-cols-2");
     expect(tasks).toContain("sm:grid-cols-[1fr_12rem_auto]");
     expect(taskDetail).toContain("lg:grid-cols-[0.8fr_1.2fr]");

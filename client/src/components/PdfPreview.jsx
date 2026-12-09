@@ -85,14 +85,14 @@ export default function PdfPreview({ url, fileName }) {
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-blue-500/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
           >
             <ExternalLink className="size-3" /> Open original
           </a>
           <a
             href={url}
             download={fileName}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-blue-500/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
           >
             Download
           </a>
@@ -104,7 +104,7 @@ export default function PdfPreview({ url, fileName }) {
   if (status === "loading") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-xs text-slate-400">
-        <Loader2 className="size-5 animate-spin text-blue-400" />
+        <Loader2 className="size-5 animate-spin text-slate-400" />
         Rendering {fileName || "document"}…
       </div>
     );
@@ -126,7 +126,7 @@ export default function PdfPreview({ url, fileName }) {
             />
           </div>
         ))}
-        <p className="pb-2 text-center font-mono text-[10px] uppercase tracking-wider text-slate-500">
+        <p className="pb-2 text-center text-[11px] text-slate-500">
           {pages.length} page{pages.length === 1 ? "" : "s"}
         </p>
       </div>

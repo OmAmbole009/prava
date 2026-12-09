@@ -103,7 +103,7 @@ export default function CaApprovalQueue() {
             { label: "Approved / authorized", value: (counts.approved || 0) + (counts.authorized_for_execution || 0), tone: "text-emerald-600 dark:text-emerald-400" },
           ].map(stat => (
             <div key={stat.label}>
-              <dt className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</dt>
+              <dt className="text-[11px] tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</dt>
               <dd className={`prava-mono mt-0.5 text-xl font-bold ${stat.tone}`}>{stat.value}</dd>
             </div>
           ))}
@@ -144,19 +144,19 @@ export default function CaApprovalQueue() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
                       {item.businessName || `Business #${item.businessId}`}
                     </span>
                     <ApprovalStatusBadge status={item.approvalStatus} label={item.approvalStatusLabel} tone={item.tone} />
                   </div>
                   <p className="mt-1.5 truncate text-sm font-semibold text-slate-900 dark:text-white">{item.title}</p>
-                  <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                     {String(item.type).replaceAll("_", " ")}
                     {item.periodStart ? ` · ${new Date(item.periodStart).toLocaleDateString(undefined, { year: "numeric", month: "short" })}` : ""}
                     {item.evidenceReference ? ` · evidence ${item.evidenceReference}` : ""}
                   </p>
                   {item.invalidationReason && (
-                    <p className="mt-1 flex items-start gap-1 text-[10px] text-red-600 dark:text-red-400">
+                    <p className="mt-1 flex items-start gap-1 text-[11px] text-red-600 dark:text-red-400">
                       <ShieldAlert className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
                       {item.invalidationReason}
                     </p>
@@ -165,7 +165,7 @@ export default function CaApprovalQueue() {
 
                 <div className="flex shrink-0 items-center gap-2">
                   {item.waitingDays > 0 && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                       <Clock3 className="size-3" aria-hidden="true" />
                       {item.waitingDays}d since update
                     </span>
@@ -217,7 +217,7 @@ export default function CaApprovalQueue() {
                   label={evidence.data.approvalStatusLabel}
                   tone={evidence.data.tone}
                 />
-                <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                <span className=" text-[11px] text-slate-500 dark:text-slate-400">
                   Evidence {evidence.data.evidenceReference || "—"}
                 </span>
               </div>
@@ -238,7 +238,7 @@ export default function CaApprovalQueue() {
               />
 
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
                   Decision history
                 </p>
                 <div className="mt-2">

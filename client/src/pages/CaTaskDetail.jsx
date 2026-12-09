@@ -69,7 +69,7 @@ function ExtractionFields({ extraction }) {
     <dl className="grid gap-2 sm:grid-cols-2">
       {rows.map(([label, value]) => (
         <div key={label} className="rounded-lg border border-slate-800/70 bg-[#06090F] px-2.5 py-2">
-          <dt className="text-[9px] font-mono uppercase tracking-wider text-slate-500">{label}</dt>
+          <dt className="text-[11px] text-slate-500">{label}</dt>
           <dd className={`mt-0.5 break-words text-[11px] ${value === "—" ? "text-amber-300" : "text-slate-200"}`}>{value}</dd>
         </div>
       ))}
@@ -169,7 +169,7 @@ function RequestInformationDialog({ open, onOpenChange, task }) {
               type="submit"
               size="sm"
               disabled={mutation.isPending || title.trim().length < 5 || description.trim().length < 10}
-              className="bg-cyan-600 text-xs text-white hover:bg-cyan-500"
+              className="bg-sky-600 text-xs text-white hover:bg-sky-500"
             >
               {mutation.isPending ? "Sending…" : "Send request"}
             </Button>
@@ -266,11 +266,11 @@ export default function CaTaskDetail() {
     <CaLayout>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <Link href="/ca/tasks" className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200">
+          <Link href="/ca/tasks" className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
             <ArrowLeft className="size-3.5" />
             Back to review tasks
           </Link>
-          <h1 className="mt-2 font-serif text-2xl font-normal tracking-tight text-white">{task.title}</h1>
+          <h1 className="mt-2 text-2xl font-normal tracking-tight text-white">{task.title}</h1>
           <p className="mt-1 text-xs text-slate-400">
             {task.businessName || `Business #${task.businessId}`} · {task.type?.replaceAll("_", " ")} ·{" "}
             {formatDate(task.periodStart)} → {formatDate(task.periodEnd)}
@@ -280,7 +280,7 @@ export default function CaTaskDetail() {
             <StatusBadge tone={task.requiresProfessionalReview ? "amber" : "neutral"}>
               {task.requiresProfessionalReview ? "professional review required" : "review optional"}
             </StatusBadge>
-            <span className="font-mono text-[10px] text-slate-500">task v{task.version} · evidence {data.evidenceReference}</span>
+            <span className=" text-[11px] text-slate-500">task v{task.version} · evidence {data.evidenceReference}</span>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -297,7 +297,7 @@ export default function CaTaskDetail() {
             size="sm"
             disabled={!data.canDecide}
             onClick={() => setDecisionOpen(true)}
-            className="bg-cyan-600 text-xs font-semibold text-white hover:bg-cyan-500 disabled:opacity-50"
+            className="bg-sky-600 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50"
           >
             <ShieldCheck className="mr-1.5 size-3.5" />
             Record decision
@@ -349,12 +349,12 @@ export default function CaTaskDetail() {
                         aria-pressed={selectedDoc?.id === doc.id}
                         className={`w-full rounded-lg border px-2.5 py-2 text-left transition ${
                           selectedDoc?.id === doc.id
-                            ? "border-cyan-500/40 bg-cyan-500/10"
+                            ? "border-sky-500/40 bg-sky-500/10"
                             : "border-slate-800 bg-slate-900/30 hover:border-slate-700"
                         }`}
                       >
                         <p className="truncate text-[11px] font-medium text-slate-100">{doc.originalName}</p>
-                        <p className="mt-0.5 text-[10px] text-slate-500">
+                        <p className="mt-0.5 text-[11px] text-slate-500">
                           {doc.documentType?.replaceAll("_", " ")} · {doc.status?.replaceAll("_", " ")}
                         </p>
                       </button>
@@ -383,7 +383,7 @@ export default function CaTaskDetail() {
                     )}
                   </div>
                   <div>
-                    <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    <p className="mb-2 text-[11px] text-slate-500">
                       Extracted information
                       {selectedDoc?.extraction?.confidenceBps
                         ? ` · ${(selectedDoc.extraction.confidenceBps / 100).toFixed(0)}% confidence`
@@ -410,11 +410,11 @@ export default function CaTaskDetail() {
                   ["Net tax position", preparation.netTaxPositionMinor],
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-xl border border-slate-800/70 bg-[#06090F] p-3">
-                    <p className="text-[9px] font-mono uppercase tracking-wider text-slate-500">{label}</p>
+                    <p className="text-[11px] text-slate-500">{label}</p>
                     <p className="mt-1 font-mono text-sm font-semibold text-white">{inr(value)}</p>
                   </div>
                 ))}
-                <p className="sm:col-span-3 text-[10px] text-slate-500">
+                <p className="sm:col-span-3 text-[11px] text-slate-500">
                   Preparation status: <span className="text-slate-300">{preparation.status?.replaceAll("_", " ")}</span> ·
                   {" "}{preparation.documentsRequiringReview} document(s) flagged for review.
                 </p>
@@ -433,7 +433,7 @@ export default function CaTaskDetail() {
                   <li key={requirement.id} className="flex items-start justify-between gap-2 rounded-lg border border-slate-800/70 bg-slate-900/30 px-2.5 py-2">
                     <div className="min-w-0">
                       <p className="text-[11px] font-medium text-slate-200">{requirement.label}</p>
-                      {requirement.note ? <p className="mt-0.5 text-[10px] text-slate-500">{requirement.note}</p> : null}
+                      {requirement.note ? <p className="mt-0.5 text-[11px] text-slate-500">{requirement.note}</p> : null}
                     </div>
                     <StatusBadge tone={requirementTone(requirement.status)}>{requirement.status?.replaceAll("_", " ")}</StatusBadge>
                   </li>
@@ -446,7 +446,7 @@ export default function CaTaskDetail() {
             <dl className="space-y-2 text-[11px]">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-slate-500">Evidence reference</dt>
-                <dd className="font-mono text-[10px] text-slate-200">{data.evidenceReference}</dd>
+                <dd className=" text-[11px] text-slate-200">{data.evidenceReference}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-slate-500">Current approval valid</dt>
@@ -455,9 +455,9 @@ export default function CaTaskDetail() {
                 </dd>
               </div>
               {data.validityReason ? (
-                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-2 text-[10px] text-amber-200">{data.validityReason}</p>
+                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-2 text-[11px] text-amber-200">{data.validityReason}</p>
               ) : null}
-              <p className="text-[10px] leading-4 text-slate-500">
+              <p className="text-[11px] leading-4 text-slate-500">
                 A decision binds exactly the evidence shown above. If a document or preparation changes afterwards, the
                 approval is invalidated and must be recorded again.
               </p>
@@ -473,11 +473,11 @@ export default function CaTaskDetail() {
                   <li key={entry.id} className="rounded-lg border border-slate-800/70 bg-slate-900/30 p-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <StatusBadge tone={decisionTone(entry.decision)}>{entry.decision.replaceAll("_", " ")}</StatusBadge>
-                      <span className="font-mono text-[9px] text-slate-500">{formatDateTime(entry.createdAt)}</span>
+                      <span className=" text-[11px] text-slate-500">{formatDateTime(entry.createdAt)}</span>
                     </div>
                     <p className="mt-1 text-[11px] font-semibold text-slate-100">{entry.observationTitle}</p>
-                    <p className="mt-0.5 whitespace-pre-wrap text-[10px] leading-4 text-slate-400">{entry.detailedNotes}</p>
-                    <p className="mt-1 text-[9px] text-slate-500">
+                    <p className="mt-0.5 whitespace-pre-wrap text-[11px] leading-4 text-slate-400">{entry.detailedNotes}</p>
+                    <p className="mt-1 text-[11px] text-slate-500">
                       {entry.caName || "Chartered Accountant"}
                       {entry.membershipNumber ? ` · ${entry.membershipNumber}` : ""}
                       {entry.certificateReference ? ` · ${entry.certificateReference}` : ""}

@@ -26,7 +26,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
     <div className="rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-white/[0.08] dark:bg-[#0A0F16]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-300">
             <UserRoundCheck className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -37,7 +37,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
             </p>
           </div>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
           <BadgeCheck className="size-3" aria-hidden="true" />
           Active assignment
         </span>
@@ -62,7 +62,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
         </dl>
       )}
 
-      <p className="mt-3 text-[10px] leading-4 text-slate-500 dark:text-slate-400">
+      <p className="mt-3 text-[11px] leading-4 text-slate-500 dark:text-slate-400">
         Prava records membership details after a documented manual check. This is not an ICAI verification claim.
       </p>
     </div>

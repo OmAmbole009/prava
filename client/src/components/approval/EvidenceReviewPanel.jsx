@@ -4,7 +4,7 @@ import { formatMinorAmount } from "@shared/locale";
 function Field({ label, children }) {
   return (
     <div>
-      <dt className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</dt>
+      <dt className="text-[11px] tracking-wide text-slate-500 dark:text-slate-400">{label}</dt>
       <dd className="mt-0.5 text-[11px] font-medium text-slate-900 dark:text-white">{children}</dd>
     </div>
   );
@@ -44,7 +44,7 @@ export default function EvidenceReviewPanel({ documents = [], preparation = null
 
       {preparation && (
         <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-white/[0.06] dark:bg-[#080B0F]">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
             Prepared working · {preparation.status?.replaceAll("_", " ") ?? "draft"}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -60,7 +60,7 @@ export default function EvidenceReviewPanel({ documents = [], preparation = null
       )}
 
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
           Source documents ({documents.length})
         </p>
         {documents.length === 0 ? (
@@ -79,7 +79,7 @@ export default function EvidenceReviewPanel({ documents = [], preparation = null
                       <FileText className="mt-0.5 size-4 shrink-0 text-slate-600 dark:text-slate-300" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">{doc.originalName}</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           {String(doc.documentType).replaceAll("_", " ")} · {String(doc.status).replaceAll("_", " ")}
                         </p>
                       </div>
@@ -109,7 +109,7 @@ export default function EvidenceReviewPanel({ documents = [], preparation = null
                       </Field>
                     </dl>
                   ) : (
-                    <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
                       Stored as source evidence. No structured extraction is recorded for this file.
                     </p>
                   )}

@@ -188,7 +188,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                 You're all caught up! No urgent tasks or overdue obligations require your attention today.
               </div>
               <div className="space-y-2">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Proactive Next Actions</p>
+                <p className="text-[11px] text-slate-400">Proactive Next Actions</p>
                 <div
                   onClick={() => {
                     onClose();
@@ -197,10 +197,10 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                   className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] p-3 hover:border-sky-500/30 hover:bg-white/[0.04] cursor-pointer transition"
                 >
                   <div className="flex items-center gap-3">
-                    <Receipt className="size-4 text-sky-400" />
+                    <Receipt className="size-4 text-slate-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Check GSTR-2B ITC Matching</div>
-                      <div className="text-[10px] text-slate-400">Verify purchase bills match GSTN records before filing</div>
+                      <div className="text-[11px] text-slate-400">Verify purchase bills match GSTN records before filing</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -216,7 +216,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <Landmark className="size-4 text-emerald-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Run Bank Statement OCR</div>
-                      <div className="text-[10px] text-slate-400">Reconcile deposits and payments with ledger entries</div>
+                      <div className="text-[11px] text-slate-400">Reconcile deposits and payments with ledger entries</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -232,7 +232,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <Scale className="size-4 text-amber-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Run Section 43B(h) MSME Audit</div>
-                      <div className="text-[10px] text-slate-400">Check vendor payment timers (15/45 days)</div>
+                      <div className="text-[11px] text-slate-400">Check vendor payment timers (15/45 days)</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -253,7 +253,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <h4 className="text-xs font-bold text-foreground">{item.action || item.title}</h4>
                     <p className="mt-0.5 text-[11px] text-muted-foreground leading-relaxed">{item.why || item.plainEnglish}</p>
                     {item.amountLabel && (
-                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
                         {item.amountLabel}
                       </span>
                     )}
@@ -300,7 +300,7 @@ function PlainStatCard({
       onClick={onClick}
     >
       <div className="relative z-10 flex items-center justify-between">
-        <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-400">
+        <span className="text-[11px] font-semibold text-slate-400">
           {label}
         </span>
         <div className="flex items-center gap-1.5">
@@ -325,7 +325,7 @@ function PlainStatCard({
               e.stopPropagation();
               onExplain();
             }}
-            className="flex items-center gap-1 text-[10px] font-medium text-sky-400 hover:text-sky-300 transition"
+            className="flex items-center gap-1 text-[11px] font-medium text-sky-400 hover:text-sky-300 transition"
           >
             How calculated? <HelpCircle className="size-3" />
           </button>
@@ -428,7 +428,7 @@ function WorkspaceOverview({ business }) {
             What should I do today?
           </button>
           <button onClick={() => setLocation("/documents")} className="brandgenie-pill-ghost">
-            <FileUp className="size-3.5 text-sky-400" />
+            <FileUp className="size-3.5 text-slate-400" />
             <span>Upload invoices</span>
           </button>
         </div>
@@ -446,7 +446,7 @@ function WorkspaceOverview({ business }) {
               <span className="font-mono text-3xl font-bold text-white tracking-tight">
                 {intelData?.healthScore ?? 75}
               </span>
-              <span className="text-[10px] font-medium text-slate-400">/ 100</span>
+              <span className="text-[11px] font-medium text-slate-400">/ 100</span>
               <span
                 className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-[9px] font-mono font-bold uppercase border shadow-sm ${
                   (intelData?.healthScore ?? 75) >= 80
@@ -462,10 +462,10 @@ function WorkspaceOverview({ business }) {
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] text-slate-400">
                   Business Health Standing
                 </span>
-                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
+                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-semibold text-sky-300">
                   {intelData?.healthGradeLabel ?? "Good Standing"}
                 </span>
               </div>
@@ -487,7 +487,7 @@ function WorkspaceOverview({ business }) {
               className="rounded-full border border-white/[0.12] bg-white/[0.04] text-white hover:border-sky-500/40 hover:bg-sky-500/10 text-xs font-medium backdrop-blur-md"
             >
               {showScoreDetails ? "Hide Breakdown" : "See How Score is Calculated"}
-              {showScoreDetails ? <ChevronUp className="ml-1.5 size-3.5 text-sky-400" /> : <ChevronDown className="ml-1.5 size-3.5 text-sky-400" />}
+              {showScoreDetails ? <ChevronUp className="ml-1.5 size-3.5 text-slate-400" /> : <ChevronDown className="ml-1.5 size-3.5 text-slate-400" />}
             </Button>
           </div>
         </div>
@@ -501,7 +501,7 @@ function WorkspaceOverview({ business }) {
               exit={{ height: 0, opacity: 0 }}
               className="mt-6 border-t border-white/[0.08] pt-5 overflow-hidden"
             >
-              <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-mono text-slate-400">
                 Verifiable Score Components (7 Factors)
               </h4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -514,12 +514,12 @@ function WorkspaceOverview({ business }) {
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          c.score >= 80 ? "bg-emerald-400 shadow-[0_0_8px_#34D399]" : c.score >= 50 ? "bg-amber-400" : "bg-rose-400"
+                          c.score >= 80 ? "bg-emerald-400" : c.score >= 50 ? "bg-amber-400" : "bg-rose-400"
                         }`}
                         style={{ width: `${c.score}%` }}
                       />
                     </div>
-                    <p className="mt-2 text-[10px] text-slate-400">{c.reason}</p>
+                    <p className="mt-2 text-[11px] text-slate-400">{c.reason}</p>
                   </div>
                 ))}
               </div>
@@ -546,7 +546,7 @@ function WorkspaceOverview({ business }) {
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400">
                 <ShieldAlert className="size-4 text-rose-400" /> Needs Action ({criticalFindings.length})
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">Immediate obligations</span>
+              <span className="text-[11px] text-slate-400">Immediate obligations</span>
             </div>
 
             <div className="mt-3.5 space-y-3">
@@ -568,7 +568,7 @@ function WorkspaceOverview({ business }) {
                           {finding.plainEnglish}
                         </p>
                         {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 font-mono text-[10px] font-medium text-rose-400">
+                          <span className="mt-2 inline-block rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[11px] font-medium text-rose-400">
                             {finding.amountLabel}
                           </span>
                         )}
@@ -594,7 +594,7 @@ function WorkspaceOverview({ business }) {
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
                 <AlertTriangle className="size-4 text-amber-400" /> Worth Reviewing ({warningFindings.length})
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">Avoid future surprises</span>
+              <span className="text-[11px] text-slate-400">Avoid future surprises</span>
             </div>
 
             <div className="mt-3.5 space-y-3">
@@ -616,7 +616,7 @@ function WorkspaceOverview({ business }) {
                           {finding.plainEnglish}
                         </p>
                         {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-400">
+                          <span className="mt-2 inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-medium text-amber-400">
                             {finding.amountLabel}
                           </span>
                         )}
@@ -843,7 +843,7 @@ function WorkspaceOverview({ business }) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-white">Dedicated Chartered Accountant</span>
-                    <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-300">
+                    <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-medium text-sky-300">
                       {assignedCa.membershipNumber}
                     </span>
                   </div>

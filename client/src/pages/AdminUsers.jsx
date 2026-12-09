@@ -32,13 +32,13 @@ import { api } from "@/lib/api";
 const PAGE_SIZE = 25;
 
 const inputClass =
-  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-blue-500/60 focus:outline-none";
+  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none";
 
 const ROLE_LABEL = { user: "Business user", ca: "Chartered Accountant", admin: "Platform administrator" };
 
 function RoleBadge({ role }) {
-  const tone = role === "admin" ? "border-blue-500/30 bg-blue-500/10 text-blue-300"
-    : role === "ca" ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
+  const tone = role === "admin" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+    : role === "ca" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
       : "border-slate-700 bg-slate-800/60 text-slate-300";
   return <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${tone}`}>{ROLE_LABEL[role] ?? role}</span>;
 }
@@ -60,7 +60,7 @@ function Field({ label, children, hint }) {
     <label className="block space-y-1">
       <span className="text-[11px] font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[10px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
     </label>
   );
 }
@@ -219,7 +219,7 @@ export default function AdminUsers() {
             }}
             className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4 text-left transition hover:border-slate-700"
           >
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{label}</p>
+            <p className="text-[11px] text-slate-400">{label}</p>
             <p className="mt-1.5 font-mono text-2xl font-bold text-white">{value ?? 0}</p>
           </button>
         ))}
@@ -269,7 +269,7 @@ export default function AdminUsers() {
               <option value="suspended">Suspended</option>
             </select>
           </div>
-          <Button size="sm" onClick={() => setCreateOpen(true)} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+          <Button size="sm" onClick={() => setCreateOpen(true)} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
             <Plus className="mr-1.5 size-3.5" />
             Create user
           </Button>
@@ -296,7 +296,7 @@ export default function AdminUsers() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
                   <th className="px-4 py-2.5 font-semibold">User</th>
                   <th className="px-3 py-2.5 font-semibold">Role</th>
                   <th className="px-3 py-2.5 font-semibold">Account</th>
@@ -315,8 +315,8 @@ export default function AdminUsers() {
                         onClick={() => setDetailId(user.id)}
                         className="text-left"
                       >
-                        <p className="font-medium text-slate-100 hover:text-blue-300">{user.name || "Unnamed account"}</p>
-                        <p className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-500">
+                        <p className="font-medium text-slate-100 hover:text-sky-300">{user.name || "Unnamed account"}</p>
+                        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500">
                           <Mail className="size-3" aria-hidden="true" />
                           {user.email || "No email"}
                           {user.phone ? (
@@ -342,10 +342,10 @@ export default function AdminUsers() {
                       <AccountBadge status={user.accountStatus} />
                     </td>
                     <td className="px-3 py-3 font-mono text-slate-300">{user.businessCount ?? 0}</td>
-                    <td className="px-3 py-3 font-mono text-[10px] text-slate-500">
+                    <td className="px-3 py-3 text-[11px] text-slate-500">
                       {user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-IN") : "—"}
                     </td>
-                    <td className="px-3 py-3 font-mono text-[10px] text-slate-500">
+                    <td className="px-3 py-3 text-[11px] text-slate-500">
                       {user.lastSignedIn ? new Date(user.lastSignedIn).toLocaleDateString("en-IN") : "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -427,7 +427,7 @@ export default function AdminUsers() {
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-sm text-white">
-              <UserCog className="size-4 text-blue-400" />
+              <UserCog className="size-4 text-slate-400" />
               Create a platform account
             </DialogTitle>
             <DialogDescription className="text-[11px] text-slate-400">
@@ -537,8 +537,8 @@ export default function AdminUsers() {
             </div>
 
             {createForm.role === "ca" ? (
-              <div className="space-y-3 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.05] p-3">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-200">
+              <div className="space-y-3 rounded-xl border border-sky-500/20 bg-sky-500/[0.05] p-3">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-200">
                   <ShieldCheck className="size-3.5" />
                   Professional details
                 </p>
@@ -580,7 +580,7 @@ export default function AdminUsers() {
                     />
                   </Field>
                 </div>
-                <p className="text-[10px] leading-4 text-cyan-100/70">
+                <p className="text-[11px] leading-4 text-sky-100/70">
                   The CA account is created with verification pending. Assign businesses and record verification from CA
                   Management. Prava never claims automated ICAI verification.
                 </p>
@@ -601,7 +601,7 @@ export default function AdminUsers() {
                   || createForm.password.length < 10
                   || (createForm.role === "ca" && createForm.membershipNumber.trim().length < 3)
                 }
-                className="bg-blue-600 text-xs text-white hover:bg-blue-500"
+                className="bg-sky-600 text-xs text-white hover:bg-sky-500"
               >
                 {createUser.isPending ? "Creating…" : "Create account"}
               </Button>
@@ -628,7 +628,7 @@ export default function AdminUsers() {
                   <div>
                     <p className="text-sm font-semibold text-white">{detail.user.name || "Unnamed account"}</p>
                     <p className="text-[11px] text-slate-400">{detail.user.email || "No email"}</p>
-                    <p className="mt-0.5 font-mono text-[10px] text-slate-500">{detail.user.phone || "No phone"}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">{detail.user.phone || "No phone"}</p>
                   </div>
                   <div className="flex flex-col items-end gap-1.5">
                     <RoleBadge role={detail.user.role} />
@@ -667,7 +667,7 @@ export default function AdminUsers() {
               </div>
 
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
                   <Building2 className="size-3.5" />
                   Workspace memberships
                 </h3>
@@ -678,7 +678,7 @@ export default function AdminUsers() {
                     {detail.memberships.map((membership) => (
                       <li key={`${membership.businessId}-${membership.role}`} className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-[11px]">
                         <span className="text-slate-200">{membership.businessName}</span>
-                        <span className="font-mono text-[10px] text-slate-500">{membership.role}</span>
+                        <span className=" text-[11px] text-slate-500">{membership.role}</span>
                       </li>
                     ))}
                   </ul>
@@ -687,7 +687,7 @@ export default function AdminUsers() {
 
               {detail.caProfile ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
                     <ShieldCheck className="size-3.5" />
                     Professional profile
                   </h3>
@@ -699,19 +699,19 @@ export default function AdminUsers() {
                       ["Assigned businesses", detail.caProfile.assignedBusinessIds?.length ?? 0],
                     ].map(([label, value]) => (
                       <div key={label}>
-                        <dt className="text-[9px] font-mono uppercase tracking-wider text-slate-500">{label}</dt>
+                        <dt className="text-[11px] text-slate-500">{label}</dt>
                         <dd className="mt-0.5 text-[11px] text-slate-200">{value}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-1.5 text-[10px] text-slate-500">
+                  <p className="mt-1.5 text-[11px] text-slate-500">
                     Professional verification and CA status are managed from CA Management.
                   </p>
                 </div>
               ) : null}
 
               <div>
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recent audit entries</h3>
+                <h3 className="mb-2 text-[11px] font-semibold text-slate-400">Recent audit entries</h3>
                 {(detail.audit ?? []).length === 0 ? (
                   <p className="text-[11px] text-slate-500">No administrative audit entry references this account.</p>
                 ) : (
@@ -719,7 +719,7 @@ export default function AdminUsers() {
                     {detail.audit.map((entry) => (
                       <li key={`${typeof entry.event?.id === "number" ? entry.event.id : entry.event?._id ?? Math.random()}`} className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2">
                         <p className="text-[11px] text-slate-200">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[11px] text-slate-500">
                           {entry.actorName || "Administrator"} · {new Date(entry.event?.createdAt).toLocaleString("en-IN")}
                         </p>
                       </li>
@@ -785,7 +785,7 @@ export default function AdminUsers() {
               />
             </Field>
             {detail?.user?.role === "ca" ? (
-              <p className="rounded-lg border border-slate-800 bg-[#06090F] p-2 text-[10px] text-slate-400">
+              <p className="rounded-lg border border-slate-800 bg-[#06090F] p-2 text-[11px] text-slate-400">
                 This account holds professional access. Edit firm, membership and specialisation in CA Management.
               </p>
             ) : (
@@ -804,7 +804,7 @@ export default function AdminUsers() {
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setEditOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" disabled={updateUser.isPending} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={updateUser.isPending} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {updateUser.isPending ? "Saving…" : "Save changes"}
               </Button>
             </DialogFooter>

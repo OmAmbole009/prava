@@ -30,7 +30,7 @@ import { api } from "@/lib/api";
 
 const PAGE_SIZE = 25;
 const inputClass =
-  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-blue-500/60 focus:outline-none";
+  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none";
 
 const STATUS_TONES = {
   active: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
@@ -51,7 +51,7 @@ function Field({ label, children, hint }) {
     <label className="block space-y-1">
       <span className="text-[11px] font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[10px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
     </label>
   );
 }
@@ -243,11 +243,11 @@ export default function AdminBusinesses() {
               setOffset(0);
             }}
             className={`rounded-2xl border p-4 text-left transition ${
-              status === key ? "border-blue-500/40 bg-blue-500/[0.07]" : "border-slate-800/80 bg-[#0B0F19] hover:border-slate-700"
+              status === key ? "border-sky-500/40 bg-sky-500/[0.07]" : "border-slate-800/80 bg-[#0B0F19] hover:border-slate-700"
             }`}
             aria-pressed={status === key}
           >
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{label}</p>
+            <p className="text-[11px] text-slate-400">{label}</p>
             <p className={`mt-1.5 font-mono text-2xl font-bold ${tone}`}>{value ?? 0}</p>
           </button>
         ))}
@@ -300,7 +300,7 @@ export default function AdminBusinesses() {
               ))}
             </select>
           </div>
-          <Button size="sm" onClick={() => { setForm(emptyBusiness); setCreateOpen(true); }} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+          <Button size="sm" onClick={() => { setForm(emptyBusiness); setCreateOpen(true); }} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
             <Plus className="mr-1.5 size-3.5" />
             Create business
           </Button>
@@ -327,7 +327,7 @@ export default function AdminBusinesses() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
                   <th className="px-4 py-2.5 font-semibold">Business</th>
                   <th className="px-3 py-2.5 font-semibold">GSTIN / PAN</th>
                   <th className="px-3 py-2.5 font-semibold">Owner</th>
@@ -342,29 +342,29 @@ export default function AdminBusinesses() {
                   <tr key={biz.id} className="hover:bg-white/[0.02]">
                     <td className="px-4 py-3">
                       <button type="button" onClick={() => setDetailId(biz.id)} className="text-left">
-                        <p className="font-medium text-slate-100 hover:text-blue-300">{biz.name}</p>
-                        <p className="mt-0.5 text-[10px] text-slate-500">{biz.businessType} · {biz.industry}</p>
+                        <p className="font-medium text-slate-100 hover:text-sky-300">{biz.name}</p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">{biz.businessType} · {biz.industry}</p>
                       </button>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-mono text-[10px] text-slate-300">{biz.gstin || "No GSTIN"}</p>
-                      <p className="font-mono text-[10px] text-slate-500">{biz.pan || "No PAN"}</p>
+                      <p className=" text-[11px] text-slate-300">{biz.gstin || "No GSTIN"}</p>
+                      <p className=" text-[11px] text-slate-500">{biz.pan || "No PAN"}</p>
                     </td>
                     <td className="px-3 py-3">
                       <p className="text-slate-200">{biz.ownerName || "—"}</p>
-                      <p className="text-[10px] text-slate-500">{biz.ownerEmail || "—"}</p>
+                      <p className="text-[11px] text-slate-500">{biz.ownerEmail || "—"}</p>
                     </td>
                     <td className="px-3 py-3">
                       {biz.assignedCas?.length ? (
                         <div className="flex flex-wrap gap-1">
                           {biz.assignedCas.map((ca) => (
-                            <span key={ca.userId} className="rounded border border-slate-700 bg-slate-800/60 px-1.5 py-0.5 text-[10px] text-slate-300">
+                            <span key={ca.userId} className="rounded border border-slate-700 bg-slate-800/60 px-1.5 py-0.5 text-[11px] text-slate-300">
                               {ca.fullName}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[10px] italic text-slate-500">Unassigned</span>
+                        <span className="text-[11px] italic text-slate-500">Unassigned</span>
                       )}
                     </td>
                     <td className="px-3 py-3 font-mono text-slate-300">{biz.documentCount ?? 0}</td>
@@ -381,7 +381,7 @@ export default function AdminBusinesses() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 text-[11px] text-cyan-300 hover:bg-cyan-500/10"
+                          className="h-7 text-[11px] text-sky-300 hover:bg-sky-500/10"
                           onClick={() => {
                             setAssignTo(biz);
                             setAssignCa("");
@@ -508,7 +508,7 @@ export default function AdminBusinesses() {
             </Field>
             <DialogFooter>
               <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => setAssignTo(null)}>Cancel</Button>
-              <Button type="submit" size="sm" disabled={assign.isPending || !assignCa} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+              <Button type="submit" size="sm" disabled={assign.isPending || !assignCa} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
                 {assign.isPending ? "Assigning…" : "Confirm assignment"}
               </Button>
             </DialogFooter>
@@ -532,7 +532,7 @@ export default function AdminBusinesses() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={detail.business.status} />
-                <span className="font-mono text-[10px] text-slate-500">GSTIN {detail.business.gstin || "—"} · PAN {detail.business.pan || "—"}</span>
+                <span className=" text-[11px] text-slate-500">GSTIN {detail.business.gstin || "—"} · PAN {detail.business.pan || "—"}</span>
               </div>
 
               <dl className="grid gap-3 rounded-xl border border-slate-800 bg-[#06090F] p-3 sm:grid-cols-2">
@@ -547,7 +547,7 @@ export default function AdminBusinesses() {
                   ["Owner account", detail.owner?.accountStatus || "—"],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <dt className="text-[9px] font-mono uppercase tracking-wider text-slate-500">{label}</dt>
+                    <dt className="text-[11px] text-slate-500">{label}</dt>
                     <dd className="mt-0.5 break-words text-[11px] text-slate-200">{value}</dd>
                   </div>
                 ))}
@@ -560,15 +560,15 @@ export default function AdminBusinesses() {
                   ["Assigned CAs", detail.assignedCas?.length ?? 0, "professionals"],
                 ].map(([label, value, hint]) => (
                   <div key={label} className="rounded-xl border border-slate-800 bg-[#06090F] p-3">
-                    <p className="text-[9px] font-mono uppercase tracking-wider text-slate-500">{label}</p>
+                    <p className="text-[11px] text-slate-500">{label}</p>
                     <p className="mt-1 font-mono text-lg font-bold text-white">{value}</p>
-                    <p className="text-[10px] text-slate-500">{hint}</p>
+                    <p className="text-[11px] text-slate-500">{hint}</p>
                   </div>
                 ))}
               </div>
 
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
                   <Scale className="size-3.5" />
                   Assigned Chartered Accountants
                 </h3>
@@ -577,7 +577,7 @@ export default function AdminBusinesses() {
                     <p className="text-[11px] text-slate-500">No professional is assigned to this workspace.</p>
                     <Button
                       size="sm"
-                      className="h-7 bg-blue-600 text-[11px] text-white hover:bg-blue-500"
+                      className="h-7 bg-sky-600 text-[11px] text-white hover:bg-sky-500"
                       onClick={() => {
                         setAssignTo(detail.business);
                         setAssignCa("");
@@ -593,7 +593,7 @@ export default function AdminBusinesses() {
                       <li key={ca.userId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2">
                         <div>
                           <p className="text-[11px] font-medium text-slate-100">{ca.fullName}</p>
-                          <p className="text-[10px] text-slate-500">
+                          <p className="text-[11px] text-slate-500">
                             {ca.membershipNumber} · {ca.verified ? "verified" : "verification pending"} · {ca.status}
                           </p>
                         </div>
@@ -613,7 +613,7 @@ export default function AdminBusinesses() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workspace members</h3>
+                <h3 className="mb-2 text-[11px] font-semibold text-slate-400">Workspace members</h3>
                 {(detail.members ?? []).length === 0 ? (
                   <p className="text-[11px] text-slate-500">No workspace membership recorded.</p>
                 ) : (
@@ -621,7 +621,7 @@ export default function AdminBusinesses() {
                     {detail.members.map((member) => (
                       <li key={`${member.id}-${member.role}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-[11px]">
                         <span className="text-slate-200">{member.name || member.email}</span>
-                        <span className="font-mono text-[10px] text-slate-500">{member.role}</span>
+                        <span className=" text-[11px] text-slate-500">{member.role}</span>
                       </li>
                     ))}
                   </ul>
@@ -629,7 +629,7 @@ export default function AdminBusinesses() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recent administrative activity</h3>
+                <h3 className="mb-2 text-[11px] font-semibold text-slate-400">Recent administrative activity</h3>
                 {(detail.recentAudit ?? []).length === 0 ? (
                   <p className="text-[11px] text-slate-500">No administrative action has been recorded for this business.</p>
                 ) : (
@@ -637,7 +637,7 @@ export default function AdminBusinesses() {
                     {detail.recentAudit.map((entry) => (
                       <li key={entry.event?.id} className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2">
                         <p className="text-[11px] text-slate-200">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[11px] text-slate-500">
                           {entry.actorName || "Administrator"} · {new Date(entry.event?.createdAt).toLocaleString("en-IN")}
                         </p>
                       </li>
@@ -722,7 +722,7 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
       <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-slate-800 bg-[#0B0F19] text-slate-200">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-sm text-white">
-            <Building2 className="size-4 text-blue-400" />
+            <Building2 className="size-4 text-slate-400" />
             {mode === "edit" ? "Edit business information" : "Create a business workspace"}
           </DialogTitle>
           <DialogDescription className="text-[11px] text-slate-400">
@@ -808,7 +808,7 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
 
           <DialogFooter className="pt-2">
             <Button type="button" variant="outline" size="sm" className="border-slate-700 text-xs" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" size="sm" disabled={pending || form.name.trim().length < 2 || !form.email.includes("@") || (mode === "create" && !form.ownerUserId)} className="bg-blue-600 text-xs text-white hover:bg-blue-500">
+            <Button type="submit" size="sm" disabled={pending || form.name.trim().length < 2 || !form.email.includes("@") || (mode === "create" && !form.ownerUserId)} className="bg-sky-600 text-xs text-white hover:bg-sky-500">
               {pending ? "Saving…" : mode === "edit" ? "Save changes" : "Create business"}
             </Button>
           </DialogFooter>

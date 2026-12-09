@@ -46,13 +46,13 @@ export default function ApprovalHistory({ history = [], emptyMessage }) {
                   {style.label}
                 </span>
                 {invalidated && (
-                  <span className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-400">
+                  <span className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-400">
                     <AlertTriangle className="size-3" aria-hidden="true" />
                     No longer valid
                   </span>
                 )}
               </div>
-              <time className="text-[10px] text-slate-500 dark:text-slate-400" dateTime={item.createdAt}>
+              <time className="text-[11px] text-slate-500 dark:text-slate-400" dateTime={item.createdAt}>
                 {item.createdAt ? new Date(item.createdAt).toLocaleString() : "Unknown time"}
               </time>
             </div>
@@ -60,7 +60,7 @@ export default function ApprovalHistory({ history = [], emptyMessage }) {
             <p className="mt-1.5 text-xs font-semibold text-slate-900 dark:text-white">{item.observationTitle}</p>
             <p className="mt-1 text-[11px] leading-5 text-slate-600 dark:text-slate-400">{item.detailedNotes}</p>
 
-            <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-200 pt-2 text-[10px] dark:border-white/[0.06]">
+            <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-200 pt-2 text-[11px] dark:border-white/[0.06]">
               <div>
                 <dt className="inline text-slate-500 dark:text-slate-400">Reviewer: </dt>
                 <dd className="inline text-slate-900 dark:text-white">

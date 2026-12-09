@@ -82,7 +82,7 @@ export default function AdminBilling() {
         return (<AdminLayout title="Billing & Plans">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-destructive/20 bg-destructive/10 p-7">
           <AlertCircle className="size-5 text-destructive"/>
-          <h1 className="font-serif mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
+          <h1 className="mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
           <p className="mt-2 text-xs text-muted-foreground">
             {overview.error?.message ?? "This console is available only to authorized administrators."}
           </p>
@@ -91,14 +91,14 @@ export default function AdminBilling() {
     return (<AdminLayout title="Billing & Plans" subtitle="Subscription tier configurations, enterprise quota gates, and active platform memberships.">
       <div className="mx-auto max-w-6xl py-2 space-y-7">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-card/90 via-card/50 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-primary"/>
                 Internal Administration
               </span>
-              <h1 className="font-serif mt-4 text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+              <h1 className="mt-4 text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
                 Plans and subscriptions, <span className="italic font-normal text-muted-foreground">with an audit trail</span>.
               </h1>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground">
@@ -199,7 +199,7 @@ export default function AdminBilling() {
                 </div>
 
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Feature Entitlements</p>
+                  <p className="text-[11px] text-muted-foreground">Feature Entitlements</p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {Object.entries(draft.features).map(([feature, enabled]) => (<button type="button" key={feature} onClick={() => setDraft({
                     ...draft,
@@ -321,18 +321,18 @@ export default function AdminBilling() {
               </div>)}
 
             <div className="mt-7 border-t border-border/60 pt-5">
-              <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+              <p className="text-[11px] text-muted-foreground">
                 Recent Audited Administrative Actions
               </p>
               <div className="mt-3 space-y-2">
                 {overview.data.auditEvents.length ? (overview.data.auditEvents.map((event) => (<div key={event.id} className="flex items-center justify-between gap-4 rounded-xl border border-border/40 bg-secondary/20 px-3.5 py-2.5 text-xs">
                       <span>
                         <span className="block font-medium text-foreground">{event.action.replaceAll("_", " ")}</span>
-                        <span className="text-[11px] font-mono text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {event.entityType} {event.entityId ? `#${event.entityId}` : ""}
                         </span>
                       </span>
-                      <time className="font-mono text-[11px] text-muted-foreground">
+                      <time className=" text-[11px] text-muted-foreground">
                         {new Date(event.createdAt).toLocaleString()}
                       </time>
                     </div>))) : (<p className="text-xs text-muted-foreground">No plan or subscription changes have been recorded.</p>)}

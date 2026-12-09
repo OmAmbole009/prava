@@ -18,11 +18,11 @@ function MetricCard({ icon: Icon, label, value, hint, tone = "text-white", href 
   const body = (
     <div className="group h-full rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4 transition hover:border-slate-700">
       <div className="flex items-start justify-between">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{label}</p>
+        <p className="text-[11px] text-slate-400">{label}</p>
         <Icon className="size-4 text-slate-600 transition group-hover:text-slate-400" aria-hidden="true" />
       </div>
       <p className={`mt-2 font-mono text-3xl font-bold tracking-tight ${tone}`}>{value ?? 0}</p>
-      {hint ? <p className="mt-1 text-[10px] text-slate-500">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-[11px] text-slate-500">{hint}</p> : null}
     </div>
   );
   return href ? <Link href={href}>{body}</Link> : body;
@@ -103,7 +103,7 @@ export default function AdminDashboard() {
                 <ShieldAlert className="size-4" />
                 Professional verification required
               </p>
-              <p className="mt-1 text-[10px] text-amber-100/70">
+              <p className="mt-1 text-[11px] text-amber-100/70">
                 These CA accounts cannot sign in until an administrator records the manual certificate-of-practice check.
               </p>
             </div>
@@ -117,7 +117,7 @@ export default function AdminDashboard() {
             {pendingCas.map((ca) => (
               <li key={ca.userId} className="rounded-xl border border-amber-500/20 bg-[#0B0F19]/70 px-3 py-2">
                 <p className="text-[11px] font-semibold text-slate-100">{ca.fullName}</p>
-                <p className="font-mono text-[10px] text-slate-500">{ca.membershipNumber}</p>
+                <p className=" text-[11px] text-slate-500">{ca.membershipNumber}</p>
               </li>
             ))}
           </ul>
@@ -127,8 +127,8 @@ export default function AdminDashboard() {
       <div className="grid gap-4 xl:grid-cols-3">
         <section className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] xl:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-800/70 px-4 py-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">Recent accounts</h2>
-            <Link href="/admin/users" className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-blue-300 hover:text-blue-200">
+            <h2 className="text-xs font-semibold text-slate-300">Recent accounts</h2>
+            <Link href="/admin/users" className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
               All users
               <ArrowUpRight className="size-3" />
             </Link>
@@ -141,20 +141,20 @@ export default function AdminDashboard() {
                 <li key={user.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-[11px] font-medium text-slate-100">{user.name || "Unnamed account"}</p>
-                    <p className="truncate text-[10px] text-slate-500">{user.email}</p>
+                    <p className="truncate text-[11px] text-slate-500">{user.email}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`rounded-full border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
-                      user.role === "admin" ? "border-blue-500/30 bg-blue-500/10 text-blue-300"
-                        : user.role === "ca" ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
+                      user.role === "admin" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+                        : user.role === "ca" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
                           : "border-slate-700 bg-slate-800/60 text-slate-300"
                     }`}>
                       {user.role}
                     </span>
                     {user.accountStatus === "suspended" ? (
-                      <span className="rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-red-300">suspended</span>
+                      <span className="rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-[11px] text-red-300">suspended</span>
                     ) : null}
-                    <span className="font-mono text-[10px] text-slate-500">{timeAgo(user.createdAt)}</span>
+                    <span className=" text-[11px] text-slate-500">{timeAgo(user.createdAt)}</span>
                   </div>
                 </li>
               ))}
@@ -164,8 +164,8 @@ export default function AdminDashboard() {
 
         <section className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]">
           <div className="flex items-center justify-between border-b border-slate-800/70 px-4 py-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">Recent businesses</h2>
-            <Link href="/admin/businesses" className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-blue-300 hover:text-blue-200">
+            <h2 className="text-xs font-semibold text-slate-300">Recent businesses</h2>
+            <Link href="/admin/businesses" className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
               All
               <ArrowUpRight className="size-3" />
             </Link>
@@ -177,8 +177,8 @@ export default function AdminDashboard() {
               {recentBusinesses.map((biz) => (
                 <li key={biz.id} className="px-4 py-2.5">
                   <p className="text-[11px] font-medium text-slate-100">{biz.name}</p>
-                  <p className="text-[10px] text-slate-500">
-                    {biz.ownerName || "No owner"} · <span className="font-mono uppercase">{biz.status}</span>
+                  <p className="text-[11px] text-slate-500">
+                    {biz.ownerName || "No owner"} · <span className="font-mono">{biz.status}</span>
                   </p>
                 </li>
               ))}
@@ -190,8 +190,8 @@ export default function AdminDashboard() {
       <div className="grid gap-4 xl:grid-cols-2">
         <section className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]">
           <div className="flex items-center justify-between border-b border-slate-800/70 px-4 py-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">Recent administrative actions</h2>
-            <Link href="/admin/audit" className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-blue-300 hover:text-blue-200">
+            <h2 className="text-xs font-semibold text-slate-300">Recent administrative actions</h2>
+            <Link href="/admin/audit" className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
               Audit log
               <ArrowUpRight className="size-3" />
             </Link>
@@ -202,8 +202,8 @@ export default function AdminDashboard() {
             <ul className="divide-y divide-slate-800/50">
               {recentActions.map((entry) => (
                 <li key={entry.event?.id} className="px-4 py-2.5">
-                  <p className="font-mono text-[10px] font-semibold text-blue-300">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className=" text-[11px] font-semibold text-sky-300">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
+                  <p className="text-[11px] text-slate-500">
                     {entry.actorName || "Administrator"} · {String(entry.event?.entityType || "").replaceAll("_", " ")} #{entry.event?.entityId} · {timeAgo(entry.event?.createdAt)}
                   </p>
                 </li>
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
 
         <section className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]">
           <div className="border-b border-slate-800/70 px-4 py-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">Platform document activity</h2>
+            <h2 className="text-xs font-semibold text-slate-300">Platform document activity</h2>
           </div>
           {activity.length === 0 ? (
             <p className="px-4 py-8 text-center text-[11px] text-slate-500">No document has been uploaded to any workspace yet.</p>
@@ -224,9 +224,9 @@ export default function AdminDashboard() {
                 <li key={item.documentId} className="flex items-center justify-between gap-2 px-4 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-[11px] text-slate-200">{item.name}</p>
-                    <p className="truncate text-[10px] text-slate-500">{item.businessName || `Business #${item.businessId}`}</p>
+                    <p className="truncate text-[11px] text-slate-500">{item.businessName || `Business #${item.businessId}`}</p>
                   </div>
-                  <span className="shrink-0 font-mono text-[9px] uppercase text-slate-400">{String(item.status || "").replaceAll("_", " ")}</span>
+                  <span className="shrink-0 text-[11px] text-slate-400">{String(item.status || "").replaceAll("_", " ")}</span>
                 </li>
               ))}
             </ul>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
       </div>
 
       <section className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800/80 bg-[#0B0F19] px-4 py-3">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">Administration</span>
+        <span className="text-[11px] text-slate-500">Administration</span>
         <Link href="/admin/users"><Button variant="outline" size="sm" className="h-7 border-slate-800 text-[11px] text-slate-300">Create user</Button></Link>
         <Link href="/admin/businesses"><Button variant="outline" size="sm" className="h-7 border-slate-800 text-[11px] text-slate-300">Create business</Button></Link>
         <Link href="/admin/cas"><Button variant="outline" size="sm" className="h-7 border-slate-800 text-[11px] text-slate-300">Add CA</Button></Link>

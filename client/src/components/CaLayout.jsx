@@ -83,7 +83,7 @@ export default function CaLayout({ children, title, subtitle }) {
     <div className="space-y-6">
       {caNavGroups.map((group) => (
         <div key={group.category} className="space-y-1">
-          <p className="px-3 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+          <p className="px-3 text-[11px] font-semibold text-slate-500">
             {group.category}
           </p>
           {group.items.map((item) => {
@@ -95,12 +95,12 @@ export default function CaLayout({ children, title, subtitle }) {
                 href={item.path}
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-cyan-500/15 text-cyan-100 ring-1 ring-inset ring-cyan-500/30"
+                    ? "bg-sky-500/15 text-sky-100 ring-1 ring-inset ring-sky-500/30"
                     : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
-                <Icon className={`size-4 ${active ? "text-cyan-400" : "text-slate-500"}`} />
+                <Icon className={`size-4 ${active ? "text-sky-400" : "text-slate-500"}`} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -117,8 +117,8 @@ export default function CaLayout({ children, title, subtitle }) {
           <Link href="/ca/dashboard" className="flex items-center gap-2.5">
             <PravaLogoIcon size="sm" />
             <div className="flex flex-col">
-              <span className="font-serif text-sm font-bold tracking-tight text-white">Prava</span>
-              <span className="mt-0.5 text-[9px] font-mono font-bold uppercase tracking-widest text-cyan-400">
+              <span className="text-sm font-bold tracking-tight text-white">Prava</span>
+              <span className="mt-0.5 text-[11px] font-bold text-sky-400">
                 CA Practice Desk
               </span>
             </div>
@@ -127,20 +127,20 @@ export default function CaLayout({ children, title, subtitle }) {
         <nav className="flex-1 overflow-y-auto px-3 py-4">{nav}</nav>
         <div className="space-y-2 border-t border-slate-800/70 p-3">
           <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-400">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-400">
               <ShieldCheck className="size-3.5" />
               Assignment-scoped access
             </p>
-            <p className="mt-1 text-[10px] leading-4 text-slate-400">
+            <p className="mt-1 text-[11px] leading-4 text-slate-400">
               You can only open businesses an administrator has assigned to you.
             </p>
           </div>
           <Link
             href="/dashboard"
-            className="flex items-center justify-between rounded-xl border border-slate-800 px-3 py-2 text-xs text-slate-300 transition hover:border-cyan-500/40 hover:text-white"
+            className="flex items-center justify-between rounded-xl border border-slate-800 px-3 py-2 text-xs text-slate-300 transition hover:border-sky-500/40 hover:text-white"
           >
             <span className="flex items-center gap-2">
-              <Building2 className="size-3.5 text-cyan-400" />
+              <Building2 className="size-3.5 text-slate-400" />
               Business workspace
             </span>
             <ArrowLeft className="size-3 rotate-180 text-slate-500" />
@@ -162,7 +162,7 @@ export default function CaLayout({ children, title, subtitle }) {
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded border border-cyan-500/20 bg-cyan-500/10 px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase text-cyan-400">
+                <span className="rounded border border-sky-500/20 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-bold text-sky-400">
                   CA PORTAL
                 </span>
                 {title ? <span className="hidden text-xs font-semibold text-slate-200 sm:inline">{title}</span> : null}
@@ -172,9 +172,9 @@ export default function CaLayout({ children, title, subtitle }) {
           <div className="flex items-center gap-3">
             <Link
               href="/ca/profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-cyan-500/40 hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-sky-500/40 hover:text-white md:inline-flex"
             >
-              <ShieldCheck className="size-3.5 text-cyan-400" />
+              <ShieldCheck className="size-3.5 text-slate-400" />
               Verification
             </Link>
             <DropdownMenu>
@@ -184,7 +184,7 @@ export default function CaLayout({ children, title, subtitle }) {
                   className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-1.5 pr-3 text-xs text-slate-300 transition hover:border-slate-700"
                 >
                   <Avatar className="size-7 rounded-lg border border-slate-700">
-                    <AvatarFallback className="bg-cyan-600 text-xs font-bold text-white">
+                    <AvatarFallback className="bg-sky-600 text-xs font-bold text-white">
                       {user?.name?.slice(0, 2).toUpperCase() || "CA"}
                     </AvatarFallback>
                   </Avatar>
@@ -192,17 +192,17 @@ export default function CaLayout({ children, title, subtitle }) {
                     <span className="block text-xs font-semibold leading-none text-white">
                       {user?.name || "Chartered Accountant"}
                     </span>
-                    <span className="mt-1 block font-mono text-[10px] leading-none text-slate-400">Professional</span>
+                    <span className="mt-1 block text-[11px] leading-none text-slate-400">Professional</span>
                   </span>
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 border-slate-800 bg-[#0B0F19] text-slate-200">
                 <div className="border-b border-slate-800 p-2">
                   <p className="text-xs font-semibold text-white">{user?.name || "Chartered Accountant"}</p>
-                  <p className="truncate font-mono text-[10px] text-slate-400">{user?.email}</p>
+                  <p className="truncate text-[11px] text-slate-400">{user?.email}</p>
                 </div>
                 <DropdownMenuItem onClick={() => setLocation("/ca/profile")} className="cursor-pointer text-xs">
-                  <UserCircle2 className="mr-2 size-4 text-cyan-400" />
+                  <UserCircle2 className="mr-2 size-4 text-slate-400" />
                   Professional profile
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => logout()} className="cursor-pointer text-xs text-red-400">

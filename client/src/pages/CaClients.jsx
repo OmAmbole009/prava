@@ -55,12 +55,12 @@ export default function CaClients() {
             onClick={() => setCompliance(item.key)}
             className={`rounded-2xl border p-4 text-left transition ${
               compliance === item.key
-                ? "border-cyan-500/40 bg-cyan-500/[0.07]"
+                ? "border-sky-500/40 bg-sky-500/[0.07]"
                 : "border-slate-800/80 bg-[#0A0F16] hover:border-slate-700"
             }`}
             aria-pressed={compliance === item.key}
           >
-            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{item.label}</p>
+            <p className="text-[11px] text-slate-400">{item.label}</p>
             <p className="mt-1.5 font-mono text-2xl font-bold text-white">{counts[item.key] ?? 0}</p>
           </button>
         ))}
@@ -129,13 +129,13 @@ export default function CaClients() {
             {clients.map((client) => (
               <article
                 key={client.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-800/80 bg-slate-900/25 p-4 transition hover:border-cyan-500/30"
+                className="flex flex-col justify-between rounded-xl border border-slate-800/80 bg-slate-900/25 p-4 transition hover:border-sky-500/30"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-semibold text-white">{client.name}</h3>
-                      <p className="mt-0.5 truncate text-[10px] text-slate-500">
+                      <p className="mt-0.5 truncate text-[11px] text-slate-500">
                         {client.legalName && client.legalName !== client.name ? client.legalName : client.industry}
                       </p>
                     </div>
@@ -144,7 +144,7 @@ export default function CaClients() {
                     </StatusBadge>
                   </div>
 
-                  <dl className="mt-3 grid grid-cols-2 gap-2 text-[10px]">
+                  <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">GSTIN</dt>
                       <dd className="mt-0.5 truncate font-mono text-slate-300">{client.gstin || "Not recorded"}</dd>
@@ -164,7 +164,7 @@ export default function CaClients() {
                   </dl>
 
                   {client.openRequirements > 0 ? (
-                    <p className="mt-2.5 flex items-start gap-1.5 text-[10px] text-amber-300/90">
+                    <p className="mt-2.5 flex items-start gap-1.5 text-[11px] text-amber-300/90">
                       <FileWarning className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                       {client.openRequirements} document requirement{client.openRequirements === 1 ? "" : "s"} still pending.
                     </p>
@@ -172,13 +172,13 @@ export default function CaClients() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-800/70 pt-3">
-                  <span className="inline-flex items-center gap-1 text-[10px] text-slate-500">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
                     <ShieldCheck className="size-3" aria-hidden="true" />
                     Assigned client
                   </span>
                   <Link
                     href={`/ca/clients/${client.id}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
                   >
                     Open profile
                     <ArrowRight className="size-3.5" />

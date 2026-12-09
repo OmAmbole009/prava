@@ -27,12 +27,12 @@ export const formatDateTime = (value) => {
 
 const TONES = {
   neutral: "border-slate-700 bg-slate-800/60 text-slate-300",
-  cyan: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
-  blue: "border-blue-500/30 bg-blue-500/10 text-blue-300",
+  cyan: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+  blue: "border-sky-500/30 bg-sky-500/10 text-sky-300",
   emerald: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   amber: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   red: "border-red-500/30 bg-red-500/10 text-red-300",
-  violet: "border-violet-500/30 bg-violet-500/10 text-violet-300",
+  violet: "border-sky-500/30 bg-sky-500/10 text-sky-300",
 };
 
 export function StatusBadge({ tone = "neutral", children, className = "" }) {
@@ -92,17 +92,17 @@ export function Panel({ title, description, actions, children, className = "", a
 
 export function StatCard({ label, value, hint, icon: Icon, tone = "cyan" }) {
   const accents = {
-    cyan: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    cyan: "text-sky-400 bg-sky-500/10 border-sky-500/20",
     emerald: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
     amber: "text-amber-400 bg-amber-500/10 border-amber-500/20",
     red: "text-red-400 bg-red-500/10 border-red-500/20",
-    blue: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-    violet: "text-violet-400 bg-violet-500/10 border-violet-500/20",
+    blue: "text-sky-400 bg-sky-500/10 border-sky-500/20",
+    violet: "text-sky-400 bg-sky-500/10 border-sky-500/20",
   };
   return (
     <div className="rounded-2xl border border-slate-800/80 bg-[#0A0F16] p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">{label}</p>
+        <p className="text-[11px] font-semibold text-slate-400">{label}</p>
         {Icon ? (
           <span className={`grid size-7 place-items-center rounded-lg border ${accents[tone] ?? accents.cyan}`}>
             <Icon className="size-3.5" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function LoadingBlock({ label = "Loading records…", rows = 1 }) {
         <div key={index} className="flex items-center justify-center rounded-xl border border-slate-800/60 bg-slate-900/30 py-8 text-xs text-slate-400">
           {index === 0 ? (
             <>
-              <Loader2 className="mr-2 size-4 animate-spin text-cyan-400" aria-hidden="true" />
+              <Loader2 className="mr-2 size-4 animate-spin text-slate-400" aria-hidden="true" />
               {label}
             </>
           ) : null}
@@ -166,10 +166,10 @@ export function Field({ label, children, hint }) {
     <label className="block space-y-1.5">
       <span className="text-[11px] font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[10px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
     </label>
   );
 }
 
 export const inputClass =
-  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-cyan-500/60 focus:outline-none";
+  "h-9 w-full rounded-lg border border-slate-800 bg-[#06090F] px-3 text-xs text-white placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none";
