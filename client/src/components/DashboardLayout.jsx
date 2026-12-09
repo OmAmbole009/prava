@@ -22,17 +22,13 @@ import {
     useSidebar,
 } from "@/components/ui/sidebar";
 import { startLogin } from "@/const";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { pageVariants } from "@/lib/animations";
-import { useCurrencyRates } from "@/hooks/useCurrencyRates";
-import { countryOptions, profileForCountry } from "@shared/locale";
 import {
     Bot,
     Building2,
-    ChevronDown,
     ClipboardCheck,
-    Coins,
     CreditCard,
     FileText,
     FilePenLine,
@@ -65,37 +61,25 @@ import { Streamdown } from "streamdown";
 // ─── Professional Enterprise Nav Groups ──────────────────────────────────────
 const navGroups = [
     {
-        category: "OVERVIEW & INTELLIGENCE",
+        category: "",
         items: [
-            { icon: LayoutDashboard, label: "Command Center", path: "/dashboard" },
-            { icon: Sparkles, label: "Ask Prava AI", path: "/assistant" },
+            { icon: LayoutDashboard, label: "Home", path: "/dashboard" },
+            { icon: WalletCards, label: "Money", path: "/money" },
+            { icon: FilePenLine, label: "Invoices", path: "/invoice-studio" },
+            { icon: FileText, label: "Documents", path: "/documents" },
+            { icon: Receipt, label: "Taxes", path: "/tax" },
+            { icon: Scale, label: "CA Suite", path: "/ca-suite" },
+            { icon: UserCheck, label: "Your CA", path: "/ca-review" },
         ],
     },
-    {
-        category: "FINANCE & DOCUMENTS",
-        items: [
-            { icon: WalletCards, label: "Money In & Out", path: "/money" },
-            { icon: FilePenLine, label: "Invoice Studio", path: "/invoice-studio" },
-            { icon: FileText, label: "Documents & Vault", path: "/documents" },
-            { icon: ClipboardCheck, label: "Action Items", path: "/tasks" },
-        ],
-    },
-    {
-        category: "TAXES & CA ADVISORY",
-        items: [
-            { icon: Receipt, label: "Taxes & Compliance", path: "/tax" },
-            { icon: Scale, label: "Autonomous CA Suite", path: "/ca-suite" },
-            { icon: UserCheck, label: "CA Review Desk", path: "/ca-review" },
-        ],
-    },
-    {
-        category: "WORKSPACE & SETTINGS",
-        items: [
-            { icon: Building2, label: "Business Profile", path: "/onboarding" },
-            { icon: ShieldCheck, label: "Account & Security", path: "/profile" },
-            { icon: CreditCard, label: "Billing & Plans", path: "/billing" },
-        ],
-    },
+];
+
+// Less-used pages live in the account menu instead of the sidebar.
+const accountItems = [
+    { icon: ClipboardCheck, label: "Action items", path: "/tasks" },
+    { icon: Building2, label: "Business profile", path: "/onboarding" },
+    { icon: ShieldCheck, label: "Account and security", path: "/profile" },
+    { icon: CreditCard, label: "Billing and plans", path: "/billing" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "prava-sidebar-width";
@@ -103,226 +87,6 @@ const DEFAULT_WIDTH = 290;
 const MIN_WIDTH = 240;
 const MAX_WIDTH = 420;
 
-// Popular fast-switch currencies
-const TOP_CURRENCIES = [
-    { code: "US", symbol: "$", label: "USD" },
-    { code: "IN", symbol: "₹", label: "INR" },
-    { code: "DE", symbol: "€", label: "EUR" },
-    { code: "GB", symbol: "£", label: "GBP" },
-    { code: "JP", symbol: "¥", label: "JPY" },
-    { code: "AE", symbol: "AED", label: "AED" },
-];
-
-// ─── Holographic Obsidian FX Matrix Component ─────────────────────────────
-function CurrencyMatrixWidget() {
-    const { state } = useSidebar();
-    const isCollapsed = state === "collapsed";
-    const queryClient = useQueryClient();
-    const businesses = useQuery({ queryKey: ["businesses", "list"], queryFn: () => api.businesses.list(), retry: false });
-    const business = businesses.data?.[0];
-    const { getRate, ratesError } = useCurrencyRates();
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [switchingTo, setSwitchingTo] = useState(null);
-
-    const updateProfile = useMutation({
-        mutationFn: (body) => api.businesses.updateProfile(body),
-        onSuccess: (updated) => {
-            setSwitchingTo(null);
-            toast.success(`Currency switched to ${updated?.currency} — dynamic FX conversion synced.`);
-            queryClient.invalidateQueries({ queryKey: ["businesses"] });
-            queryClient.invalidateQueries({ queryKey: ["finance"] });
-            queryClient.invalidateQueries({ queryKey: ["tasks"] });
-            queryClient.invalidateQueries({ queryKey: ["documents"] });
-        },
-        onError: (err) => {
-            setSwitchingTo(null);
-            toast.error(err.message);
-        },
-    });
-
-    if (!business) return null;
-    const currentProfile = profileForCountry(business.country);
-
-    const handleCountryChange = (newCode) => {
-        setSwitchingTo(newCode);
-        const p = profileForCountry(newCode);
-        updateProfile.mutate({
-            businessId: business.id,
-            country: p.code,
-            currency: p.currency,
-            locale: p.locale,
-            timezone: p.timezone,
-            taxSystem: p.taxSystem,
-        });
-    };
-
-    const currentRateVsUSD = getRate("USD", business.currency);
-
-    if (isCollapsed) {
-        return (
-            <div className="flex flex-col items-center gap-2">
-                <button
-                    onClick={() => setIsExpanded((prev) => !prev)}
-                    className="flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:border-cyan-500/40 hover:text-white transition shadow-sm"
-                    title={`Active Currency: ${business.currency}`}
-                >
-                    <Coins className="size-4 text-cyan-400" />
-                </button>
-            </div>
-        );
-    }
-
-    return (
-        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0F19] p-3 shadow-lg">
-            {/* Ambient Neon Accent Top Line */}
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-
-            {/* HUD Header */}
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                    <span className="relative flex size-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                        <span className="relative inline-flex size-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-                    </span>
-                    <span className="text-[9px] font-mono font-semibold tracking-wider text-slate-400 uppercase">
-                        FX MATRIX · LIVE
-                    </span>
-                </div>
-                <span className="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[8px] font-mono font-medium text-cyan-400 border border-cyan-500/25">
-                    {ratesError ? "EST. FEED" : "CORS 24H"}
-                </span>
-            </div>
-
-            {/* Active Currency Card */}
-            <div className="mt-2.5 flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0E1424] px-2.5 py-2">
-                <div className="flex items-center gap-2">
-                    <span className="text-lg">{currentProfile.flag}</span>
-                    <div>
-                        <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold text-white font-mono">{business.currency}</span>
-                            <span className="text-[10px] text-slate-400">({currentProfile.symbol})</span>
-                        </div>
-                        <p className="text-[9px] font-mono text-slate-400">
-                            {business.currency === "USD" ? "Base Currency" : `1 USD ≈ ${currentRateVsUSD.toFixed(2)} ${business.currency}`}
-                        </p>
-                    </div>
-                </div>
-
-                {/* Country Selector Dropdown */}
-                <select
-                    aria-label="Change workspace country and currency"
-                    value={business.country}
-                    disabled={updateProfile.isPending}
-                    onChange={(e) => handleCountryChange(e.target.value)}
-                    className="cursor-pointer rounded-lg border border-white/[0.08] bg-[#070A12] px-2 py-1 text-[10px] font-mono font-medium text-slate-200 outline-none hover:border-cyan-500/40 focus:border-cyan-400 transition [&>option]:bg-[#070A12] [&>option]:text-slate-200"
-                >
-                    {countryOptions.map((c) => (
-                        <option key={c.code} value={c.code}>
-                            {c.flag} {c.code} · {c.currency}
-                        </option>
-                    ))}
-                </select>
-            </div>
-
-            {/* Quick Currency Switch Pills */}
-            <div className="mt-2.5">
-                <div className="mb-1.5 flex items-center justify-between">
-                    <span className="text-[8px] font-mono uppercase tracking-wider font-semibold text-slate-400">
-                        INSTANT CONVERT
-                    </span>
-                    <button
-                        onClick={() => setIsExpanded((s) => !s)}
-                        className="flex items-center gap-1 text-[8px] font-mono font-medium text-slate-400 hover:text-cyan-400 transition"
-                    >
-                        <span>{isExpanded ? "Hide Feed" : "All 11 Feeds"}</span>
-                        <ChevronDown className={`size-2.5 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
-                    </button>
-                </div>
-
-                <div className="grid grid-cols-3 gap-1.5">
-                    {TOP_CURRENCIES.map((curr) => {
-                        const isActive = business.country === curr.code;
-                        const isPendingThis = switchingTo === curr.code;
-                        return (
-                            <motion.button
-                                key={curr.code}
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                disabled={updateProfile.isPending}
-                                onClick={() => handleCountryChange(curr.code)}
-                                className={`relative flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-mono font-medium transition-all ${
-                                    isActive
-                                        ? "border-cyan-500/60 bg-cyan-500/20 text-white shadow-[0_0_12px_rgba(34,211,238,0.2)]"
-                                        : "border-white/[0.06] bg-[#0E1424] text-slate-400 hover:border-white/[0.14] hover:text-white"
-                                }`}
-                            >
-                                {isPendingThis ? (
-                                    <span className="size-3 animate-spin rounded-full border border-cyan-400 border-t-transparent" />
-                                ) : (
-                                    <>
-                                        <span className="text-[9px] text-slate-400">{curr.symbol}</span>
-                                        <span>{curr.label}</span>
-                                    </>
-                                )}
-                            </motion.button>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* Expandable Full Exchange Rate Board */}
-            <AnimatePresence>
-                {isExpanded && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden"
-                    >
-                        <div className="mt-2.5 rounded-xl border border-white/[0.06] bg-[#070A12] p-2 space-y-1">
-                            <div className="flex items-center justify-between pb-1 border-b border-white/[0.06]">
-                                <span className="text-[8px] font-mono uppercase font-bold text-slate-400">
-                                    1 {business.currency} EQUALS
-                                </span>
-                                <span className="text-[8px] font-mono font-bold text-cyan-400">LIVE FEED</span>
-                            </div>
-                            <div className="max-h-36 overflow-y-auto space-y-1 pr-1">
-                                {countryOptions
-                                    .filter((c) => c.currency !== business.currency)
-                                    .map((target) => {
-                                        const rate = getRate(business.currency, target.currency);
-                                        return (
-                                            <div
-                                                key={target.code}
-                                                onClick={() => handleCountryChange(target.code)}
-                                                className="flex cursor-pointer items-center justify-between rounded px-1.5 py-0.5 hover:bg-white/[0.06] transition"
-                                            >
-                                                <div className="flex items-center gap-1.5">
-                                                    <span className="text-xs">{target.flag}</span>
-                                                    <span className="text-[9px] font-mono font-bold text-slate-300">
-                                                        {target.currency}
-                                                    </span>
-                                                </div>
-                                                <span className="text-[9px] font-mono font-bold text-cyan-400">
-                                                    {rate < 0.01
-                                                        ? rate.toFixed(5)
-                                                        : rate < 1
-                                                        ? rate.toFixed(3)
-                                                        : rate < 100
-                                                        ? rate.toFixed(2)
-                                                        : rate.toFixed(1)}
-                                                </span>
-                                            </div>
-                                        );
-                                    })}
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
-}
 
 // ─── Global Quick Copilot Slide-Over Drawer ──────────────────────────────────
 function QuickCopilotDrawer({ isOpen, onClose }) {
@@ -688,7 +452,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
         }
     }, [location, requiresPlanSelection, setLocation]);
 
-    const allItems = navGroups.flatMap((g) => g.items);
+    const allItems = [...navGroups.flatMap((g) => g.items), ...accountItems, { label: "Ask Prava", path: "/assistant" }];
     const activeMenuItem = allItems.find((item) => item.path === location);
 
     // Keyboard listener for Cmd+K / Ctrl+K
@@ -823,19 +587,12 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                 tooltip={item.label}
                                                 className={`relative h-9 rounded-xl px-3 transition-colors duration-180 ${
                                                     isActive
-                                                        ? "bg-gradient-to-r from-cyan-500/20 via-sky-500/10 to-transparent text-white border border-cyan-500/40 font-medium shadow-[0_0_15px_rgba(34,211,238,0.15)]"
+                                                        ? "bg-white/[0.08] text-white font-medium border border-white/10"
                                                         : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                                                 }`}
                                             >
-                                                {isActive && (
-                                                    <motion.div
-                                                        layoutId="sidebar-active-pill"
-                                                        transition={{ type: "spring", stiffness: 480, damping: 26 }}
-                                                        className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 rounded-r bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
-                                                    />
-                                                )}
-                                                <Icon className={`size-3.5 shrink-0 ${isActive ? "text-cyan-400" : "text-slate-400"}`} />
-                                                <span className="flex-1 truncate text-xs">{item.label}</span>
+                                                <Icon className={`size-3.5 shrink-0 ${isActive ? "text-white" : "text-slate-400"}`} />
+                                                <span className="flex-1 truncate text-[13px]">{item.label}</span>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>
                                     );
@@ -845,7 +602,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                             // High-Tech Grouped Menu for Standard/Admin Users
                             navGroups.map((group) => (
                                 <div key={group.category} className="space-y-1">
-                                    {!isCollapsed && (
+                                    {!isCollapsed && group.category && (
                                         <div className="flex items-center justify-between px-3 py-1">
                                             <span className="text-[9px] font-mono tracking-wider font-semibold text-slate-400 uppercase">
                                                 {group.category}
@@ -865,25 +622,18 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                         tooltip={item.label}
                                                         className={`relative h-9 rounded-xl px-3 transition-colors duration-180 ${
                                                             isActive
-                                                                ? "bg-gradient-to-r from-sky-500/20 via-cyan-500/10 to-transparent text-white border border-cyan-500/40 font-medium shadow-[0_0_15px_rgba(34,211,238,0.15)]"
+                                                                ? "bg-white/[0.08] text-white font-medium border border-white/10"
                                                                 : "text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
                                                         }`}
                                                     >
-                                                        {isActive && (
-                                                            <motion.div
-                                                                layoutId="sidebar-active-pill"
-                                                                transition={{ type: "spring", stiffness: 480, damping: 26 }}
-                                                                className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 rounded-r bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
-                                                            />
-                                                        )}
 
                                                         <Icon
                                                             className={`size-3.5 shrink-0 ${
-                                                                isActive ? "text-cyan-400" : "text-slate-400 group-hover:text-white"
+                                                                isActive ? "text-white" : "text-slate-400 group-hover:text-white"
                                                             }`}
                                                         />
 
-                                                        <span className="relative z-10 flex-1 truncate text-xs tracking-tight">
+                                                        <span className="relative z-10 flex-1 truncate text-[13px] tracking-tight">
                                                             {item.label}
                                                         </span>
 
@@ -953,9 +703,6 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                             isCollapsed ? "p-1.5 flex flex-col items-center gap-2" : "p-3 gap-3"
                         }`}
                     >
-                        {/* Live Currency Matrix Widget */}
-                        <CurrencyMatrixWidget />
-
                         {/* Cryptographic User Identity */}
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -976,9 +723,6 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                 <p className="text-xs font-medium text-white truncate leading-tight">
                                                     {user?.name || "Business Owner"}
                                                 </p>
-                                                <span className="rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-1.5 py-0.2 text-[8px] font-mono font-medium">
-                                                    PRO
-                                                </span>
                                             </div>
                                             <p className="text-[10px] text-slate-400 font-normal truncate mt-0.5 font-mono">
                                                 {user?.email || "verified"}
@@ -992,10 +736,12 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                     <p className="text-[10px] font-mono font-medium text-slate-400 uppercase">Entity Identity</p>
                                     <p className="text-xs font-medium text-white truncate">{user?.name}</p>
                                 </div>
-                                <DropdownMenuItem onClick={() => setLocation("/profile")} className="cursor-pointer text-slate-300 hover:bg-white/[0.04] hover:text-white text-xs font-medium py-2">
-                                    <ShieldCheck className="mr-2 size-3.5 text-cyan-400" />
-                                    <span>Account & Security</span>
-                                </DropdownMenuItem>
+                                {accountItems.map((item) => (
+                                    <DropdownMenuItem key={item.path} onClick={() => setLocation(item.path)} className="cursor-pointer text-slate-300 hover:bg-white/[0.04] hover:text-white text-xs font-medium py-2">
+                                        <item.icon className="mr-2 size-3.5 text-slate-400" />
+                                        <span>{item.label}</span>
+                                    </DropdownMenuItem>
+                                ))}
                                 <DropdownMenuItem
                                     onClick={() => {
                                         void logout()
@@ -1037,7 +783,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                     <div className="flex items-center gap-3">
                         <SidebarTrigger
                             aria-label="Toggle navigation"
-                            className="size-8 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:border-slate-700 hover:text-white shadow-xs focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="size-8 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-slate-400 hover:border-slate-700 hover:text-white md:hidden focus-visible:ring-2 focus-visible:ring-blue-500"
                         />
                         <div className="flex items-center gap-1.5">
                             <span className="text-xs text-slate-400 font-medium hidden sm:inline">

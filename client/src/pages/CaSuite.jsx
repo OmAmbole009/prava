@@ -9,34 +9,20 @@ import { api } from "@/lib/api";
 import { ArrowRight, Bot, Building2, Calculator, Calendar, Check, Coins, Copy, Download, FileCheck, FileCode, FileSpreadsheet, FileText, GraduationCap, Layers, Scale, Search, ShieldAlert, ShieldCheck, Sparkles, Wallet, } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-const caSections = [
-    { label: "Overview & AI", items: [
-        { value: "overview", label: "Overview", icon: Layers },
-        { value: "ca-copilot", label: "AI CA Co-Pilot", icon: Bot },
-    ] },
-    { label: "GST & Direct Tax", items: [
-        { value: "gstn-filing", label: "GSTN JSON", icon: FileCode },
-        { value: "gstr-2b", label: "GSTR-2B ITC", icon: FileCheck },
-        { value: "advance-tax", label: "Advance Tax", icon: Calculator },
-        { value: "tds-hub", label: "TDS Hub", icon: Coins },
-        { value: "founder-tax", label: "Founder Tax", icon: Wallet },
-    ] },
-    { label: "Audit & Ledgers", items: [
-        { value: "invoice-auditor", label: "Invoice Auditor", icon: Search },
-        { value: "msme-43bh", label: "MSME 43B(h)", icon: ShieldAlert },
-        { value: "books-cleanup", label: "Books Cleanup", icon: Sparkles },
-        { value: "audit-prep", label: "Audit Prep", icon: FileCheck },
-    ] },
-    { label: "Statutory & Defense", items: [
-        { value: "schedule-3", label: "Schedule III", icon: Building2 },
-        { value: "tax-audit", label: "Tax Audit 3CD", icon: FileSpreadsheet },
-        { value: "roc-compliance", label: "ROC & MCA", icon: Building2 },
-        { value: "notice-defense", label: "Notice Defense", icon: Scale },
-    ] },
+const caTabs = [
+    { value: "overview", label: "Overview" },
+    { value: "gstn-filing", label: "GST return" },
+    { value: "gstr-2b", label: "Input credit" },
+    { value: "invoice-auditor", label: "Check an invoice" },
+    { value: "msme-43bh", label: "MSME dues" },
+    { value: "advance-tax", label: "Advance tax" },
+    { value: "tds-hub", label: "TDS" },
+    { value: "schedule-3", label: "Financial statements" },
+    { value: "tax-audit", label: "Tax audit" },
+    { value: "notice-defense", label: "Notice reply" },
 ];
 export default function CaSuite() {
     const formatInr = (val) => val != null && !isNaN(Number(val)) ? Number(val).toLocaleString("en-IN") : "0";
-    // Active tab state
     const [activeTab, setActiveTab] = useState("overview");
     // Advance Tax interactive inputs
     const [grossRevenue, setGrossRevenue] = useState(0);
@@ -45,9 +31,6 @@ export default function CaSuite() {
     const [otherIncome, setOtherIncome] = useState(0);
     const [tdsDeducted, setTdsDeducted] = useState(0);
     const [entityType, setEntityType] = useState("company");
-    // Founder Tax Optimization inputs
-    const [founderRemuneration, setFounderRemuneration] = useState(0);
-    const [npsContributionPct, setNpsContributionPct] = useState(14); // 14% Sec 80CCD(2)
     // Notice Defense state
     const [noticeType, setNoticeType] = useState("gst_asmt_10");
     const [noticeRef, setNoticeRef] = useState("GST/2026/ASMT10/8821");
@@ -75,7 +58,6 @@ export default function CaSuite() {
     const dynamicReturnPeriodLabel = `${currentMonthNum}/${now.getFullYear()} (${currentMonthLabel})`;
     const dynamicDueDateLabel = `20th ${nextMonthLabel}`;
     // AI CA Co-Pilot (RAG) state
-    const [copilotQuery, setCopilotQuery] = useState("Can I claim ITC on MacBooks and software subscriptions?");
     // Active Business & Summary
     const businessesQuery = useQuery({ queryKey: ["businesses", "list"], queryFn: () => api.businesses.list() });
     const activeBiz = businessesQuery.data?.[0];
@@ -125,10 +107,8 @@ export default function CaSuite() {
     const gstnFilingQuery = useQuery({ queryKey: ["caEngine", "gstnFilingJson", activeBiz?.id, activeBiz?.gstin], queryFn: () => api.caEngine.gstnFilingJson({ businessId: activeBiz?.id, gstin: activeBiz?.gstin || undefined }), enabled: !!activeBiz?.id });
     const schedule3Query = useQuery({ queryKey: ["caEngine", "schedule3Financials", activeBiz?.id], queryFn: () => api.caEngine.schedule3Financials({ businessId: activeBiz?.id }), enabled: !!activeBiz?.id });
     const form3CdQuery = useQuery({ queryKey: ["caEngine", "form3CdTaxAudit"], queryFn: () => api.caEngine.form3CdTaxAudit() });
-    const auditWorkspaceQuery = useQuery({ queryKey: ["caEngine", "auditWorkspace", activeBiz?.id], queryFn: () => api.caEngine.auditWorkspace({ businessId: activeBiz?.id }), enabled: !!activeBiz?.id && activeTab === "audit-prep" });
-    const booksCleanupQuery = useQuery({ queryKey: ["caEngine", "booksCleanup", activeBiz?.id], queryFn: () => api.caEngine.booksCleanup({ businessId: activeBiz?.id }), enabled: !!activeBiz?.id && activeTab === "books-cleanup" });
-    const rocComplianceQuery = useQuery({ queryKey: ["caEngine", "rocCompliance", activeBiz?.id], queryFn: () => api.caEngine.rocCompliance({ businessId: activeBiz?.id }), enabled: !!activeBiz?.id && activeTab === "roc-compliance" });
     // Mutations
+    const nextInstallment = advanceTaxQuery.data?.installments?.find((i) => i.status !== "paid");
     const noticeMutation = useMutation({
       mutationFn: (body) => api.caEngine.draftNoticeDefense(body),
       onSuccess: () => {
@@ -154,15 +134,6 @@ export default function CaSuite() {
       },
       onError: (err) => {
         toast.error(err.message || "Failed to audit invoice");
-      },
-    });
-    const copilotMutation = useMutation({
-      mutationFn: (body) => api.caEngine.askCopilot(body),
-      onSuccess: () => {
-        toast.success("Statutory CA legal opinion retrieved from RAG knowledge base!");
-      },
-      onError: (err) => {
-        toast.error(err.message || "Failed to retrieve CA opinion");
       },
     });
     const handleGenerateNotice = () => {
@@ -205,13 +176,6 @@ export default function CaSuite() {
             msmeStatus: auditMsmeStatus,
             hasWrittenContract: auditHasContract,
         });
-    };
-    const handleAskCopilot = (question) => {
-        const q = question || copilotQuery;
-        if (!q.trim())
-            return;
-        setCopilotQuery(q);
-        copilotMutation.mutate({ query: q.trim(), businessId: activeBiz?.id });
     };
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
@@ -396,35 +360,6 @@ export default function CaSuite() {
         downloadTextFile(`Notice_Defense_${noticeRef || "Petition"}.txt`, text);
     };
 
-    const downloadAuditBinderCsv = () => {
-        const data = auditWorkspaceQuery.data;
-        if (!data) return;
-        const rows = [
-            ["STATUTORY AUDIT EVIDENCE INDEX", `"${data.legalName || data.businessName}"`],
-            ["Entity Type", data.entityType],
-            ["Audit Readiness", `${data.readinessScorePct}% (${data.readinessStatus})`],
-            ["Generated", new Date().toISOString()],
-            [],
-            ["AUDIT CHECKLIST SCHEDULE"],
-            ["Category", "Mandatory Item", "Required", "Audit Status", "Evidence Source"],
-            ...(data.checklist || []).map(c => [
-                `"${c.category}"`,
-                `"${c.item}"`,
-                c.required ? "Mandatory" : "Optional",
-                `"${c.status}"`,
-                `"${c.evidenceSource}"`,
-            ]),
-            [],
-            ["EVIDENCE BINDER INDEX"],
-            ["Binder Index", "Section", "Vouchers/Documents Indexed"],
-            ...(data.evidenceIndex || []).map(e => [
-                e.binderIndex,
-                `"${e.section}"`,
-                e.documentsIndexed,
-            ]),
-        ];
-        downloadTextFile(`Audit_Evidence_Binder_${new Date().toISOString().slice(0, 10)}.csv`, rows.map(r => r.join(",")).join("\n"));
-    };
 
     const downloadDrc06NoticeTxt = () => {
         const d = gstNoticeDefenseMutation.data;
@@ -465,13 +400,6 @@ export default function CaSuite() {
     const gstnData = gstnFilingQuery.data;
     const schedule3Data = schedule3Query.data;
     const form3CdData = form3CdQuery.data;
-    // Compute Founder Remuneration Tax Comparison
-    const corporateTaxSaved = founderRemuneration > 0 ? Math.round(founderRemuneration * 0.2288) : 0; // 22% + 4% cess
-    const npsTaxFreeAmount = founderRemuneration > 0 ? Math.round((founderRemuneration * npsContributionPct) / 100) : 0;
-    const taxableFounderSalary = Math.max(0, founderRemuneration - npsTaxFreeAmount - 75000);
-    const netFounderPersonalTax = founderRemuneration > 0 ? Math.round(taxableFounderSalary * 0.18) : 0;
-    const netTaxOptimizationBenefit = founderRemuneration > 0 ? Math.max(0, corporateTaxSaved - netFounderPersonalTax) : 0;
-    const activeSection = caSections.find((section) => section.items.some((item) => item.value === activeTab)) ?? caSections[0];
     return (<DashboardLayout>
       <div className="space-y-8 relative z-10 max-w-6xl mx-auto pb-20">
         {/* ========================================================= */}
@@ -480,38 +408,23 @@ export default function CaSuite() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-2">
           <div className="space-y-2">
             <h1 className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Autonomous CA Replacement Suite
+              CA Suite
             </h1>
             <p className="text-sm text-muted-foreground">
               <span className="text-foreground font-medium">{activeBiz?.name || "Your Enterprise Workspace"}</span>
               {" · "}
-              {activeBiz?.gstin ? `GSTIN: ${activeBiz.gstin}` : (activeBiz?.taxSystem || "GST & Statutory Audit Active")}
+              {activeBiz?.gstin ? `GSTIN: ${activeBiz.gstin}` : (activeBiz?.taxSystem || "GST and audit tools")}
             </p>
           </div>
 
-          <Button onClick={() => {
-            setActiveTab("ca-copilot");
-            handleAskCopilot("Can I claim ITC on MacBooks and software subscriptions?");
-        }} className="self-start sm:self-auto h-10 rounded-full px-5 text-sm bg-blue-600 hover:bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.25)] text-white font-semibold gap-2">
-            <Bot className="size-4"/>
-            Ask AI CA Co-Pilot
-          </Button>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-6">
-          <div className="space-y-3">
-            <div className="flex gap-6 overflow-x-auto border-b border-white/[0.08]">
-              {caSections.map((section) => (<button key={section.label} type="button" aria-pressed={section === activeSection} onClick={() => setActiveTab(section.items[0].value)} className={`-mb-px shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 ${section === activeSection ? "border-sky-400 text-white" : "border-transparent text-slate-400 hover:text-white"}`}>
-                  {section.label}
-                </button>))}
-            </div>
-            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-2 rounded-none border-0 bg-transparent p-0">
-              {activeSection.items.map((item) => (<TabsTrigger key={item.value} value={item.value} className="h-9 gap-2 border border-white/[0.08] px-4">
-                  <item.icon className="size-3.5"/>
-                  {item.label}
-                </TabsTrigger>))}
-            </TabsList>
-          </div>
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-2 rounded-none border-0 bg-transparent p-0">
+            {caTabs.map((item) => (<TabsTrigger key={item.value} value={item.value} className="h-9 border border-white/[0.08] px-4">
+                {item.label}
+              </TabsTrigger>))}
+          </TabsList>
 
           <div className="min-w-0">
 
@@ -522,169 +435,62 @@ export default function CaSuite() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card onClick={() => setActiveTab("gstn-filing")} className="border-border bg-card/90 hover:bg-accent/40 cursor-pointer transition gap-3 p-5 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
-              <span className="text-xs font-medium">Q2 Net GST Payable</span>
-              <FileCheck className="size-4 text-emerald-500"/>
+              <span className="text-xs font-medium">GST to pay</span>
+              <FileCheck className="size-4"/>
             </div>
             <div className="text-2xl font-bold font-mono text-foreground">
               ₹{formatInr(gstnData?.netCashPayable?.totalCashPayable ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>After ₹{formatInr(gstnData?.itcDetails?.netItcAvailable?.total ?? 0)} Matched ITC</span>
-              <span className="text-blue-400 font-bold hover:underline">Get JSON →</span>
+              <span className="text-blue-400 font-bold hover:underline">Open return →</span>
             </div>
           </Card>
 
           <Card onClick={() => setActiveTab("msme-43bh")} className="border-border bg-card/90 hover:bg-accent/40 cursor-pointer transition gap-3 p-5 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
-              <span className="text-xs font-medium">MSME 43B(h) Payables</span>
-              <ShieldAlert className="size-4 text-rose-500"/>
+              <span className="text-xs font-medium">Overdue MSME dues</span>
+              <ShieldAlert className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-rose-500">
+            <div className="text-2xl font-bold font-mono text-foreground">
               ₹{formatInr(msmeData?.totalDisallowanceAmount ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>{msmeData?.overdueInvoicesCount ?? 0} Invoices Overdue</span>
-              <span className="text-blue-400 font-bold hover:underline">Audit →</span>
+              <span className="text-blue-400 font-bold hover:underline">Check dues →</span>
             </div>
           </Card>
 
           <Card onClick={() => setActiveTab("advance-tax")} className="border-border bg-card/90 hover:bg-accent/40 cursor-pointer transition gap-3 p-5 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
-              <span className="text-xs font-medium">Advance Tax Q2 (Sep 15)</span>
-              <Calculator className="size-4 text-amber-500"/>
+              <span className="text-xs font-medium">Next advance tax</span>
+              <Calculator className="size-4"/>
             </div>
             <div className="text-2xl font-bold font-mono text-foreground">
-              ₹{formatInr(advanceTaxData?.installments?.[1]?.quarterInstallment ?? advanceTaxData?.installments?.[1]?.cumulativeAmount ?? 0)}
+              ₹{formatInr(nextInstallment?.quarterInstallment ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>45% Cumulative Due</span>
-              <span className="text-blue-400 font-bold hover:underline">Challan 280 →</span>
+              <span>{nextInstallment ? `Due ${nextInstallment.dueDate}` : "Nothing due this year"}</span>
+              <span className="text-blue-400 font-bold hover:underline">See schedule →</span>
             </div>
           </Card>
 
           <Card onClick={() => setActiveTab("schedule-3")} className="border-border bg-card/90 hover:bg-accent/40 cursor-pointer transition gap-3 p-5 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground mb-1">
-              <span className="text-xs font-medium">Schedule III Profit (PAT)</span>
-              <Building2 className="size-4 text-sky-500"/>
+              <span className="text-xs font-medium">Profit after tax</span>
+              <Building2 className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-500">
+            <div className="text-2xl font-bold font-mono text-foreground">
               ₹{formatInr(schedule3Data?.statementOfProfitAndLoss?.profitAfterTax ?? schedule3Data?.profitAndLoss?.profitAfterTax ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>Balance Sheet Balanced</span>
-              <span className="text-blue-400 font-bold hover:underline">View MCA →</span>
+              <span>From your books</span>
+              <span className="text-blue-400 font-bold hover:underline">View statements →</span>
             </div>
           </Card>
         </div>
 
-            <div className="grid items-start gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2 space-y-6">
-                {/* Audit Health Summary */}
-                <Card className="border-border bg-card/95 shadow-md">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-bold flex items-center gap-2">
-                      <ShieldCheck className="size-4 text-emerald-500"/>
-                      Statutory Compliance & Audit Health Indicators
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-5">
-                    {(() => {
-                      const advCoverage = advanceTaxData?.isAdvanceTaxApplicable
-                        ? (advanceTaxData.installments?.some(i => i.status === "paid") ? 100 : 75)
-                        : 100;
-                      const advCoverageLabel = advanceTaxData?.isAdvanceTaxApplicable
-                        ? `${advCoverage}% (Assessed)`
-                        : "100% (Within Exemption Limit)";
-
-                      const totalBooks = gstr2bQuery.data?.totalBooksItc || 0;
-                      const total2B = gstr2bQuery.data?.total2BItc || 0;
-                      const itcMatchRate = totalBooks > 0 ? Math.min(100, Math.round((total2B / totalBooks) * 1000) / 10) : 100;
-                      const itcMatchLabel = totalBooks > 0
-                        ? `${itcMatchRate}% Reconciled`
-                        : "100% (Fully Reconciled)";
-
-                      const overdueCount = msmeQuery.data?.overdueInvoicesCount || 0;
-                      const msmeSafety = overdueCount > 0 ? Math.max(0, 100 - (overdueCount * 15)) : 100;
-                      const msmeSafetyLabel = overdueCount > 0
-                        ? `${msmeSafety}% (${overdueCount} Overdue Flagged)`
-                        : "100% (All Invoices Compliant)";
-
-                      return (
-                        <>
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-foreground">Direct Tax Advance Tax Coverage</span>
-                              <span className="font-mono font-bold text-emerald-500">{advCoverageLabel}</span>
-                            </div>
-                            <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                              <div className="bg-emerald-500 h-full transition-all duration-500" style={{ width: `${advCoverage}%` }}/>
-                            </div>
-                          </div>
-
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-foreground">GSTR-2B ITC Match Rate</span>
-                              <span className="font-mono font-bold text-emerald-500">{itcMatchLabel}</span>
-                            </div>
-                            <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                              <div className="bg-emerald-500 h-full transition-all duration-500" style={{ width: `${itcMatchRate}%` }}/>
-                            </div>
-                          </div>
-
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-foreground">Section 43B(h) MSME Payables Safety</span>
-                              <span className={`font-mono font-bold ${overdueCount > 0 ? "text-amber-500" : "text-emerald-500"}`}>{msmeSafetyLabel}</span>
-                            </div>
-                            <div className="w-full bg-secondary h-2 rounded-full overflow-hidden">
-                              <div className={`${overdueCount > 0 ? "bg-amber-500" : "bg-emerald-500"} h-full transition-all duration-500`} style={{ width: `${msmeSafety}%` }}/>
-                            </div>
-                          </div>
-                        </>
-                      );
-                    })()}
-                  </CardContent>
-                </Card>
-
-                <Card className="gap-4 border-border bg-card/95 shadow-md">
-                  <CardHeader>
-                    <CardTitle className="text-sm font-bold">Quick tools</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      <button type="button" onClick={() => setActiveTab("gstn-filing")} className="flex items-start gap-3 rounded-xl border border-white/[0.08] p-4 text-left hover:bg-accent/40 transition">
-                        <FileCode className="mt-0.5 size-5 shrink-0 text-emerald-500"/>
-                        <span>
-                          <span className="block text-sm font-semibold text-foreground">GSTR-3B & 1 Filing Return</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">Outward liability, 17(5) reversals and GSTN Portal JSON.</span>
-                        </span>
-                      </button>
-                      <button type="button" onClick={() => setActiveTab("invoice-auditor")} className="flex items-start gap-3 rounded-xl border border-white/[0.08] p-4 text-left hover:bg-accent/40 transition">
-                        <Search className="mt-0.5 size-5 shrink-0 text-blue-400"/>
-                        <span>
-                          <span className="block text-sm font-semibold text-foreground">AI Vendor Invoice Auditor</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">Blocked ITC, MSME due dates and TDS checks.</span>
-                        </span>
-                      </button>
-                      <button type="button" onClick={() => setActiveTab("schedule-3")} className="flex items-start gap-3 rounded-xl border border-white/[0.08] p-4 text-left hover:bg-accent/40 transition">
-                        <Building2 className="mt-0.5 size-5 shrink-0 text-sky-500"/>
-                        <span>
-                          <span className="block text-sm font-semibold text-foreground">Schedule III Financials</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">Balance sheet, profit and loss, and ratios.</span>
-                        </span>
-                      </button>
-                      <button type="button" onClick={() => setActiveTab("ca-copilot")} className="flex items-start gap-3 rounded-xl border border-white/[0.08] p-4 text-left hover:bg-accent/40 transition">
-                        <Bot className="mt-0.5 size-5 shrink-0 text-amber-500"/>
-                        <span>
-                          <span className="block text-sm font-semibold text-foreground">RAG-Powered AI CA Desk</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">Tax questions answered with citations.</span>
-                        </span>
-                      </button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
+            <div>
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader>
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -718,8 +524,7 @@ export default function CaSuite() {
           {/* TAB 1: OFFICIAL GSTN FILING JSON GENERATOR                */}
           {/* ========================================================= */}
           <TabsContent value="gstn-filing" className="space-y-6">
-            <div className="grid gap-6 lg:grid-cols-3">
-              {/* Left Column: Filing Summary */}
+            <div className="max-w-xl">
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -809,44 +614,11 @@ export default function CaSuite() {
             }
         }} className="w-full text-xs h-10 bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1.5 shadow-md">
                     <Download className="size-4"/>
-                    Download Official GSTN Schema JSON
+                    Download file for GST portal
                   </Button>
                 </CardContent>
               </Card>
 
-              {/* Right 2 Columns: Live Schema Code View */}
-              <div className="lg:col-span-2">
-                <Card className="border-border bg-card/95 shadow-md">
-                  <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
-                    <div>
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
-                        <FileCode className="size-4 text-emerald-500"/>
-                        GST Portal Schema JSON Payload (Ready to Upload)
-                      </CardTitle>
-                      <CardDescription className="text-[11px]">
-                        Strictly conforms to GSTN API Schema v1.0 specifications
-                      </CardDescription>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="outline" size="sm" onClick={() => copyToClipboard(gstnData?.jsonString || "")} className="text-xs h-7 gap-1">
-                        <Copy className="size-3"/> Copy JSON
-                      </Button>
-                      <Button size="sm" onClick={() => {
-            if (gstnData?.jsonString && gstnData?.filename) {
-                downloadJsonFile(gstnData.filename, gstnData.jsonString);
-            }
-        }} className="text-xs h-7 bg-emerald-600 hover:bg-emerald-700 text-white gap-1">
-                        <Download className="size-3"/> Download .JSON
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-4">
-                    <pre className="p-4 rounded-xl bg-black/80 text-emerald-400 font-mono text-[11px] leading-relaxed overflow-x-auto max-h-[500px] border border-white/10">
-                      {gstnData?.jsonString || "Generating schema JSON..."}
-                    </pre>
-                  </CardContent>
-                </Card>
-              </div>
             </div>
           </TabsContent>
 
@@ -1303,126 +1075,6 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
           </TabsContent>
 
           {/* ========================================================= */}
-          {/* TAB 4: AI CA CO-PILOT WITH RAG STATUTORY CITATIONS        */}
-          {/* ========================================================= */}
-          <TabsContent value="ca-copilot" className="space-y-6">
-            <div className="grid gap-6 lg:grid-cols-3">
-              {/* Left Column: Ask Question */}
-              <Card className="border-border bg-card/95 shadow-md">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Bot className="size-4 text-blue-400"/>
-                    AI CA Legal Consultation Desk
-                  </CardTitle>
-                  <CardDescription className="text-xs">
-                    Trained on Income Tax Act 1961, CGST Act 2017 & judicial case law.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3 text-xs">
-                  <div className="space-y-1">
-                    <Label className="text-xs">Ask Any Tax / Compliance Question:</Label>
-                    <textarea value={copilotQuery} onChange={(e) => setCopilotQuery(e.target.value)} rows={4} className="w-full text-xs p-2.5 rounded-xl border border-input bg-background leading-relaxed resize-none focus:ring-2 focus:ring-blue-500/20" placeholder="e.g. Can I claim ITC on MacBooks purchased for developers?"/>
-                  </div>
-
-                  <Button onClick={() => handleAskCopilot()} disabled={copilotMutation.isPending || !copilotQuery.trim()} className="w-full text-xs h-9 font-bold bg-blue-600 hover:bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.25)] text-white shadow-sm">
-                    <Sparkles className="size-3.5 mr-1"/>
-                    Consult Autonomous CA
-                  </Button>
-
-                  <div className="space-y-1.5 pt-2 border-t border-border">
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Frequent CA Scenarios:</Label>
-                    <div className="space-y-1">
-                      {[
-            "Can I claim ITC on MacBooks and software subscriptions?",
-            "Can we pay ₹25,000 cash to a contractor?",
-            "What happens if an MSME vendor is paid after 45 days?",
-            "Founder salary vs dividend: which saves more tax?",
-            "How to defend a GST ASMT-10 notice for ITC mismatch?",
-        ].map((prompt, idx) => (<button key={idx} type="button" onClick={() => handleAskCopilot(prompt)} className="w-full text-left p-2 rounded-lg bg-muted/40 hover:bg-accent/60 text-[11px] text-foreground transition flex items-center justify-between">
-                          <span className="truncate">{prompt}</span>
-                          <ArrowRight className="size-3 text-muted-foreground shrink-0 ml-1"/>
-                        </button>))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Right 2 Columns: Formal Legal Opinion */}
-              <div className="lg:col-span-2">
-                <Card className="border-border bg-card/95 shadow-md">
-                  <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
-                    <div>
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
-                        <GraduationCap className="size-4 text-blue-400"/>
-                        Formal Statutory Legal Opinion
-                      </CardTitle>
-                      <CardDescription className="text-[11px]">
-                        Retrieval-Augmented Generation over Indian Tax Statues & Notifications
-                      </CardDescription>
-                    </div>
-                    {copilotMutation.data && (<Button variant="outline" size="sm" onClick={() => copyToClipboard(JSON.stringify(copilotMutation.data, null, 2))} className="text-xs h-7 gap-1">
-                        <Copy className="size-3"/> Copy Opinion
-                      </Button>)}
-                  </CardHeader>
-                  <CardContent className="p-5 space-y-4 text-xs leading-relaxed">
-                    {copilotMutation.data ? (<div className="space-y-4">
-                        {/* Risk Indicator */}
-                        <div className="flex items-center justify-between p-3 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                          <div>
-                            <span className="text-[10px] uppercase font-bold text-muted-foreground">Statutory Risk Rating</span>
-                            <h4 className="font-bold text-sm text-foreground">{copilotMutation.data.riskAssessment}</h4>
-                          </div>
-                          <span className="text-[10px] font-mono text-muted-foreground">
-                            {new Date(copilotMutation.data.certifiedTimestamp).toLocaleDateString()}
-                          </span>
-                        </div>
-
-                        {/* Direct Answer */}
-                        <div className="p-4 rounded-xl bg-background border border-border space-y-1">
-                          <h5 className="font-bold text-foreground text-xs uppercase tracking-wider text-blue-400">
-                            Chartered Accountant Executive Verdict:
-                          </h5>
-                          <p className="text-xs text-foreground font-serif leading-relaxed whitespace-pre-wrap">
-                            {copilotMutation.data.answer}
-                          </p>
-                        </div>
-
-                        {/* Citations */}
-                        <div className="space-y-1.5">
-                          <h5 className="font-bold text-foreground text-xs uppercase tracking-wider">
-                            Statutory & Judicial Citations:
-                          </h5>
-                          <ul className="list-disc list-inside font-mono text-[11px] text-muted-foreground space-y-0.5">
-                            {copilotMutation.data.legalCitations?.map((cit, i) => (<li key={i} className="leading-snug">{cit}</li>))}
-                          </ul>
-                        </div>
-
-                        {/* Action Steps */}
-                        <div className="space-y-1.5">
-                          <h5 className="font-bold text-foreground text-xs uppercase tracking-wider">
-                            Mandatory Implementation Checklist:
-                          </h5>
-                          <div className="space-y-1">
-                            {copilotMutation.data.actionItems?.map((step, i) => (<div key={i} className="flex items-start gap-2 p-2 rounded-lg bg-muted/40 font-mono text-[11px]">
-                                <Check className="size-3.5 text-emerald-500 shrink-0 mt-0.5"/>
-                                <span>{step}</span>
-                              </div>))}
-                          </div>
-                        </div>
-                      </div>) : (<div className="text-center py-12 text-muted-foreground">
-                        <Bot className="size-10 mx-auto text-muted-foreground/30 mb-2 animate-pulse"/>
-                        <p className="text-xs font-semibold">Ask any tax question or select a frequent scenario.</p>
-                        <p className="text-[11px] text-muted-foreground/70 mt-1">
-                          Retrieves legal sections from Income Tax Act, CGST Act, and MSMED Act.
-                        </p>
-                      </div>)}
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
-
-          {/* ========================================================= */}
           {/* TAB 5: ADVANCE TAX (PRESERVED & ENHANCED)                 */}
           {/* ========================================================= */}
           <TabsContent value="advance-tax" className="space-y-5">
@@ -1539,11 +1191,11 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-foreground">{inst.quarter} Installment</span>
                               <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${inst.status === "paid"
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                ? "bg-secondary text-muted-foreground"
                 : inst.status === "due_soon"
                     ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 animate-pulse"
                     : "bg-secondary text-muted-foreground"}`}>
-                                {inst.status === "paid" ? "PAID" : inst.status === "due_soon" ? "DUE NOW" : "UPCOMING"}
+                                {inst.status === "paid" ? "Date passed" : inst.status === "due_soon" ? "Due soon" : "Upcoming"}
                               </span>
                             </div>
                             <p className="text-[11px] text-muted-foreground">Due Date: {inst.dueDate}</p>
@@ -1685,7 +1337,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-foreground">{row.vendorName}</span>
                             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${row.matchStatus === "matched" || row.matchStatus === "perfect_match"
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                ? "bg-secondary text-muted-foreground"
                 : "bg-rose-500/15 text-rose-600 dark:text-rose-400"}`}>
                               {row.matchStatus === "matched" || row.matchStatus === "perfect_match" ? "2B MATCHED" : "MISSING IN 2B"}
                             </span>
@@ -1806,7 +1458,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                           <span className="font-bold text-foreground">{cl.clause}</span>
                           <span className="text-muted-foreground font-semibold">— {cl.title}</span>
                           <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${cl.status === "Clean" || cl.status === "Compliant"
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                ? "bg-secondary text-muted-foreground"
                 : "bg-amber-500/15 text-amber-600 dark:text-amber-400"}`}>
                             {cl.status}
                           </span>
@@ -1820,81 +1472,6 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-
-          {/* ========================================================= */}
-          {/* TAB 10: FOUNDER TAX STRATEGY                              */}
-          {/* ========================================================= */}
-          <TabsContent value="founder-tax" className="space-y-5">
-            <div className="grid gap-5 lg:grid-cols-3">
-              <Card className="border-border bg-card/95 shadow-md">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Wallet className="size-4 text-blue-400"/>
-                    Remuneration Architecture
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 text-xs">
-                  <div className="space-y-1">
-                    <div className="flex justify-between">
-                      <Label>Founder Annual Salary (₹)</Label>
-                      <span className="font-mono font-bold">₹{formatInr(founderRemuneration)}</span>
-                    </div>
-                    <Input type="number" value={founderRemuneration} onChange={(e) => setFounderRemuneration(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex justify-between">
-                      <Label>Employer NPS u/s 80CCD(2)</Label>
-                      <span className="font-mono">{npsContributionPct}% (Tax Free)</span>
-                    </div>
-                    <Input type="number" value={npsContributionPct} onChange={(e) => setNpsContributionPct(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <div className="lg:col-span-2 space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl border border-border bg-card shadow-sm">
-                    <span className="text-[11px] text-muted-foreground">Company Tax Saved</span>
-                    <div className="text-base font-bold font-mono text-emerald-500 mt-0.5">
-                      ₹{formatInr(corporateTaxSaved)}
-                    </div>
-                    <span className="text-[10px] text-muted-foreground">22.88% deduction</span>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-border bg-card shadow-sm">
-                    <span className="text-[11px] text-muted-foreground">NPS Tax-Free Shield</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">
-                      ₹{formatInr(npsTaxFreeAmount)}
-                    </div>
-                    <span className="text-[10px] text-muted-foreground">Sec 80CCD(2)</span>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 shadow-sm col-span-2 sm:col-span-1">
-                    <span className="text-[11px] text-muted-foreground">Net Tax Optimization</span>
-                    <div className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
-                      ₹{formatInr(netTaxOptimizationBenefit)}
-                    </div>
-                    <span className="text-[10px] text-emerald-500 font-medium">vs Dividend Payout</span>
-                  </div>
-                </div>
-
-                <Card className="border-border bg-card/95 shadow-md">
-                  <CardHeader className="py-3 px-4 border-b border-border">
-                    <CardTitle className="text-xs font-bold">Why Dividends Cause Double Taxation</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-4 space-y-2 text-xs text-muted-foreground">
-                    <p>
-                      Dividends are paid from post-tax profit (company pays 22.88% tax first) and are then taxed AGAIN in your personal hands at up to 39% slab rate.
-                    </p>
-                    <p className="text-foreground font-semibold">
-                      Recommendation: Pay executive remuneration up to ₹24 Lakhs with 14% Employer NPS to maximize pre-tax corporate deductions.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
           </TabsContent>
 
           {/* ========================================================= */}
@@ -2059,9 +1636,6 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                             <Button size="sm" onClick={downloadNoticeDefenseTxt} className="text-xs h-7 bg-blue-600 hover:bg-blue-500 text-white gap-1 font-semibold shadow-sm">
                               <Download className="size-3"/> Download Petition (.txt)
                             </Button>
-                            <Button variant="outline" size="sm" onClick={() => copyToClipboard(JSON.stringify(noticeMutation.data, null, 2))} className="text-xs h-7 gap-1">
-                              <Copy className="size-3"/> Copy Text
-                            </Button>
                           </>
                         )}
                       </div>
@@ -2097,329 +1671,6 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                 )}
               </div>
             </div>
-          </TabsContent>
-
-          {/* ========================================================= */}
-          {/* TAB 12: STATUTORY AUDIT PREPARATION WORKSPACE             */}
-          {/* ========================================================= */}
-          <TabsContent value="audit-prep" className="space-y-5">
-            {(() => {
-              const auditData = auditWorkspaceQuery.data;
-              const readiness = auditData?.readinessScorePct ?? 86;
-              const status = auditData?.readinessStatus ?? "Audit Ready";
-              const checklist = auditData?.checklist ?? [];
-              const binders = auditData?.evidenceIndex ?? [];
-
-              return (
-                <div className="space-y-5">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border border-border/80 bg-card/90">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-bold text-foreground">
-                          Statutory Audit Preparation Workspace
-                        </h2>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
-                          {status}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Legal Entity: <span className="text-foreground font-semibold">{auditData?.legalName || activeBiz?.legalName || activeBiz?.name}</span> • Assessment Year: <span className="font-mono text-foreground">{auditData?.financialYear || "2024-25"}</span>
-                      </p>
-                    </div>
-                    <Button size="sm" onClick={downloadAuditBinderCsv} className="text-xs h-8 bg-emerald-600 hover:bg-emerald-500 text-white gap-1.5 font-semibold shadow-sm">
-                      <Download className="size-3.5"/> Export Evidence Binder (.csv)
-                    </Button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Audit Readiness Score</span>
-                      <div className="mt-2 flex items-baseline gap-2">
-                        <span className="text-3xl font-extrabold font-mono text-emerald-400">{readiness}%</span>
-                        <span className="text-xs font-semibold text-emerald-500">{status}</span>
-                      </div>
-                      <div className="w-full bg-muted rounded-full h-2 mt-3 overflow-hidden">
-                        <div className="bg-emerald-500 h-2 rounded-full transition-all duration-500" style={{ width: `${readiness}%` }}/>
-                      </div>
-                      <span className="text-[10px] text-muted-foreground mt-2 block">
-                        {checklist.filter(c => c.status === "ready").length} of {checklist.length} statutory disclosures ready
-                      </span>
-                    </Card>
-
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Indexed Source Evidence</span>
-                      <div className="mt-2 text-3xl font-extrabold font-mono text-foreground">
-                        {binders.reduce((acc, b) => acc + (b.documentsIndexed || 0), 0)} Vouchers
-                      </div>
-                      <span className="text-[10px] text-muted-foreground mt-2 block">
-                        Across {binders.length} indexed evidence binders (A-01 through D-01)
-                      </span>
-                    </Card>
-
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Auditor Certification Notice</span>
-                      <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
-                        {auditData?.auditorNotice || "Compiles mathematical source reconciliations to facilitate independent CA review."}
-                      </p>
-                    </Card>
-                  </div>
-
-                  {/* Evidence Binder Schedule */}
-                  <Card className="border-border bg-card/90">
-                    <CardHeader className="py-3 px-4 border-b border-border">
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
-                        <FileCheck className="size-4 text-emerald-400"/>
-                        Statutory Evidence Index & Audit Binders
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <div className="divide-y divide-border/60">
-                        {binders.map((b, idx) => (
-                          <div key={idx} className="p-3.5 flex items-center justify-between text-xs hover:bg-accent/30 transition">
-                            <div className="flex items-center gap-3">
-                              <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-muted text-foreground">
-                                {b.binderIndex}
-                              </span>
-                              <span className="font-semibold text-foreground">{b.section}</span>
-                            </div>
-                            <span className="font-mono text-muted-foreground">{b.documentsIndexed} Documents Indexed</span>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Mandatory Statutory Checklist */}
-                  <Card className="border-border bg-card/90">
-                    <CardHeader className="py-3 px-4 border-b border-border">
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
-                        <Check className="size-4 text-blue-400"/>
-                        Mandatory Statutory Compliance Checklist
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <div className="divide-y divide-border/60">
-                        {checklist.map((c) => (
-                          <div key={c.id} className="p-3.5 flex items-center justify-between text-xs hover:bg-accent/30 transition">
-                            <div className="space-y-0.5 max-w-[70%]">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[10px] uppercase font-mono font-bold text-blue-400">{c.category}</span>
-                                {c.required && (
-                                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
-                                    Mandatory
-                                  </span>
-                                )}
-                              </div>
-                              <p className="font-semibold text-foreground">{c.item}</p>
-                              <span className="text-[10px] text-muted-foreground">Source: {c.evidenceSource}</span>
-                            </div>
-                            <div>
-                              {c.status === "ready" ? (
-                                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                                  <Check className="size-3"/> Verified Ready
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-                                  Pending Upload
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              );
-            })()}
-          </TabsContent>
-
-          {/* ========================================================= */}
-          {/* TAB 13: ACCOUNTING BOOKS CLEANUP & SUSPENSE CLEARANCE     */}
-          {/* ========================================================= */}
-          <TabsContent value="books-cleanup" className="space-y-5">
-            {(() => {
-              const cleanup = booksCleanupQuery.data;
-              const findings = cleanup?.findings ?? [];
-              const pendingFindings = findings.filter(f => !clearedAnomalies[f.id]);
-              const healthStatus = pendingFindings.length === 0 ? "Prudently Balanced" : cleanup?.healthStatus ?? "Items Pending Review";
-
-              const handleClearAnomaly = (id) => {
-                setClearedAnomalies(prev => ({ ...prev, [id]: true }));
-                toast.success("Adjustment voucher marked approved & recorded in general ledger!");
-              };
-
-              return (
-                <div className="space-y-5">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border border-border/80 bg-card/90">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-bold text-foreground">
-                          Accounting Books Cleanup & Suspense Clearance
-                        </h2>
-                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold border ${
-                          healthStatus === "Prudently Balanced"
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                            : "bg-rose-500/10 text-rose-400 border-rose-500/20"
-                        }`}>
-                          {healthStatus}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Scans general ledgers, bank transactions, and purchase bills for duplicate invoices, suspense accounts, and negative cash balances.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Scanned General Entries</span>
-                      <div className="mt-2 text-3xl font-extrabold font-mono text-foreground">
-                        {cleanup?.scannedEntriesCount ?? 0}
-                      </div>
-                      <span className="text-[10px] text-muted-foreground mt-1 block">Full double-entry journal</span>
-                    </Card>
-
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Scanned Invoices & Bills</span>
-                      <div className="mt-2 text-3xl font-extrabold font-mono text-foreground">
-                        {cleanup?.scannedDocumentsCount ?? 0}
-                      </div>
-                      <span className="text-[10px] text-muted-foreground mt-1 block">OCR-extracted vouchers</span>
-                    </Card>
-
-                    <Card className="border-border bg-card/90 p-4">
-                      <span className="text-xs text-muted-foreground font-medium">Actionable Anomalies</span>
-                      <div className="mt-2 text-3xl font-extrabold font-mono text-amber-400">
-                        {pendingFindings.length}
-                      </div>
-                      <span className="text-[10px] text-muted-foreground mt-1 block">
-                        {pendingFindings.filter(f => f.severity === "critical").length} critical items flagged
-                      </span>
-                    </Card>
-                  </div>
-
-                  {/* Findings List */}
-                  <Card className="border-border bg-card/90">
-                    <CardHeader className="py-3 px-4 border-b border-border">
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
-                        <Sparkles className="size-4 text-amber-400"/>
-                        Ledger Anomaly Review & Adjustment Actions
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-4 space-y-3">
-                      {pendingFindings.length === 0 ? (
-                        <div className="text-center py-10 space-y-2">
-                          <Check className="size-8 mx-auto text-emerald-400"/>
-                          <p className="text-xs font-bold text-foreground">All Books Prudently Balanced</p>
-                          <p className="text-[11px] text-muted-foreground max-w-sm mx-auto">
-                            Zero duplicate invoices, zero unclassified suspense entries, and zero negative cash discrepancies detected in your accounts.
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="space-y-3">
-                          {pendingFindings.map((f) => (
-                            <div key={f.id} className="p-3.5 rounded-xl border border-border bg-background/60 space-y-2 text-xs">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                  <span className={`text-[9px] uppercase font-mono font-bold px-1.5 py-0.5 rounded border ${
-                                    f.severity === "critical"
-                                      ? "bg-rose-500/10 text-rose-400 border-rose-500/20"
-                                      : f.severity === "high"
-                                      ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
-                                      : "bg-blue-500/10 text-blue-400 border-blue-500/20"
-                                  }`}>
-                                    {f.severity}
-                                  </span>
-                                  <span className="font-bold text-foreground">{f.title}</span>
-                                </div>
-                                <Button
-                                  size="sm"
-                                  onClick={() => handleClearAnomaly(f.id)}
-                                  className="text-[11px] h-7 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold gap-1"
-                                >
-                                  <Check className="size-3"/> Approve Adjustment
-                                </Button>
-                              </div>
-                              <p className="text-[11px] text-muted-foreground">{f.description}</p>
-                              <div className="p-2 rounded bg-muted/40 text-[10px] font-mono text-foreground flex items-center gap-1.5">
-                                <span className="font-bold text-blue-400 shrink-0">Correction:</span>
-                                <span>{f.suggestedCorrection}</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              );
-            })()}
-          </TabsContent>
-
-          {/* ========================================================= */}
-          {/* TAB 14: ROC & CORPORATE STATUTORY COMPLIANCE              */}
-          {/* ========================================================= */}
-          <TabsContent value="roc-compliance" className="space-y-5">
-            {(() => {
-              const roc = rocComplianceQuery.data;
-              const isEligible = roc?.eligible ?? true;
-              const obligations = roc?.obligations ?? [];
-
-              if (!isEligible) {
-                return (
-                  <Card className="border-border bg-card/90 p-8 text-center space-y-3">
-                    <Building2 className="size-10 mx-auto text-muted-foreground/40"/>
-                    <h3 className="text-sm font-bold text-foreground">
-                      ROC Compliance Not Applicable ({roc?.entityType || "Sole Proprietorship"})
-                    </h3>
-                    <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-                      {roc?.message || "Registrar of Companies statutory filings apply strictly to incorporated corporate entities (Private Limited, Public Limited, and LLPs). Sole proprietorships and partnership firms are legally exempt under the Companies Act, 2013."}
-                    </p>
-                  </Card>
-                );
-              }
-
-              return (
-                <div className="space-y-5">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border border-border/80 bg-card/90">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-bold text-foreground">
-                          MCA & Registrar of Companies (ROC) Compliance
-                        </h2>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-semibold">
-                          Companies Act, 2013
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Corporate Entity: <span className="text-foreground font-semibold">{activeBiz?.name}</span> • CIN: <span className="font-mono text-foreground">{roc?.cin || activeBiz?.registrationNumber || "U72200MH2024PTC123456"}</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {obligations.map((ob, idx) => (
-                      <Card key={idx} className="border-border bg-card/90 p-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                            {ob.form}
-                          </span>
-                          <span className="text-[11px] font-mono text-muted-foreground">Due: {ob.deadline}</span>
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-foreground">{ob.title}</h4>
-                          <span className="text-[10px] text-muted-foreground">{ob.statutorySection}</span>
-                        </div>
-                        <div className="p-2 rounded bg-rose-500/5 border border-rose-500/15 text-[10px] font-mono text-rose-300">
-                          <strong>Default Penalty:</strong> {ob.penaltyRule}
-                        </div>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-              );
-            })()}
           </TabsContent>
           </div>
         </Tabs>
