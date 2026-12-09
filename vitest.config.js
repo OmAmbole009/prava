@@ -14,6 +14,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["server/**/*.test.js", "server/**/*.spec.js"],
+    include: ["server/**/*.test.js", "server/**/*.spec.js", "client/src/prava/**/*.test.js", "client/src/lib/**/*.test.js"],
   },
 });
