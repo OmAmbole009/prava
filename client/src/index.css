@@ -747,3 +747,9 @@ body, [data-slot="sidebar-inner"], header {
 }
 
 
+
+/* phones: 16px inputs stop iOS zooming on focus; wide tables scroll instead of stretching the page */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  #workspace-content table { display: block; overflow-x: auto; white-space: nowrap; }
+}

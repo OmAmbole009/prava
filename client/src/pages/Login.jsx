@@ -1,4 +1,5 @@
 import { PravaMark } from "@/components/PravaMark";
+import { ElectricHorizonBackground } from "@/components/ElectricHorizonBackground";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -637,60 +638,10 @@ export default function Login() {
       ? "login-otp"
       : mode;
 
-  const valueProps = [
-    {
-      icon: Layers,
-      title: "Automated Double-Entry Ledgers",
-      description: "Invoices and bank feeds reconciled continuously into clean accounting records.",
-    },
-    {
-      icon: FileCheck2,
-      title: "Deterministic Tax Positioning",
-      description: "Real-time GST liabilities and verified input tax credit before every filing.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Certified CA Verification",
-      description: "Chartered Accountant review and sign-off built directly into your workflow.",
-    },
-  ];
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#05070a] text-[#F3F4F6] font-['Inter',sans-serif] overflow-x-hidden selection:bg-white/20 selection:text-white">
-      {/* Subtle Ambient Lighting inspired by Landing Page */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-[18%] -left-[10%] h-[680px] w-[780px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(ellipse at 35% 35%, rgba(56, 189, 248, 0.085) 0%, rgba(30, 64, 175, 0.045) 42%, transparent 72%)",
-            filter: "blur(64px)",
-          }}
-        />
-        <div
-          className="absolute bottom-[-16%] left-[8%] h-[520px] w-[620px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(ellipse at 40% 60%, rgba(245, 158, 11, 0.055) 0%, rgba(217, 119, 6, 0.02) 45%, transparent 72%)",
-            filter: "blur(72px)",
-          }}
-        />
-        <div
-          className="absolute top-[18%] right-[-8%] h-[540px] w-[540px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.04) 0%, transparent 70%)",
-            filter: "blur(70px)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 90% 80% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.55) 100%)",
-          }}
-        />
-      </div>
+      <ElectricHorizonBackground variant="hero" />
 
       {/* Top Navbar */}
       <header className="relative z-10 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:px-10 backdrop-blur-xl">
@@ -735,36 +686,38 @@ export default function Login() {
             className="space-y-6 lg:space-y-9"
           >
             <div className="space-y-4">
-              <h1 className="font-['Playfair_Display',Georgia,serif] text-3xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.06] tracking-[-0.02em] text-white">
-                Your Business.{" "}
-                <span className="hidden sm:inline">
-                  <br />
-                </span>
-                <em className="italic font-normal text-white/95">In Control.</em>
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
+                Your books and GST,
+                <br />
+                checked by a real CA
               </h1>
 
-              <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-white/65 font-normal">
-                A unified financial operating system for automated bookkeeping, tax compliance, and certified Chartered Accountant verification.
+              <p className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                Upload your bills, see what you owe, and send it to your Chartered Accountant from one place.
               </p>
             </div>
 
-            {/* Subtle Value Propositions (Desktop / Tablet) */}
-            <div className="hidden lg:block max-w-md divide-y divide-white/[0.06] border-t border-white/[0.06]">
-              {valueProps.map((item) => (
-                <div key={item.title} className="flex items-start gap-3.5 py-4">
-                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-white/75">
-                    <item.icon className="size-4" />
+            {/* what the product looks like once you are in; sample figures, labelled as such */}
+            <div className="hidden max-w-md rounded-2xl border border-white/10 bg-[#0B0F19]/80 p-5 backdrop-blur-xl lg:block">
+              <div className="flex items-baseline justify-between">
+                <p className="text-sm font-medium text-white">December at a glance</p>
+                <p className="text-xs text-slate-500">Sample</p>
+              </div>
+              <dl className="mt-3 divide-y divide-white/[0.06] text-sm tabular-nums">
+                {[
+                  ["GST to pay", "₹61,420", "Due 20 Dec"],
+                  ["Customers owe you", "₹2,36,900", "3 invoices"],
+                  ["Bills read", "42", "2 need a look"],
+                ].map(([label, value, note]) => (
+                  <div key={label} className="flex items-center justify-between gap-4 py-3">
+                    <dt className="text-slate-400">
+                      {label}
+                      <span className="block text-xs text-slate-600">{note}</span>
+                    </dt>
+                    <dd className="text-lg font-medium text-white">{value}</dd>
                   </div>
-                  <div className="space-y-0.5">
-                    <h2 className="text-xs font-medium tracking-wide text-white/90">
-                      {item.title}
-                    </h2>
-                    <p className="text-xs leading-relaxed text-white/50">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </dl>
             </div>
           </motion.div>
 
@@ -824,7 +777,7 @@ export default function Login() {
 
               {/* Card Header */}
               <div className="mb-6 border-b border-white/[0.07] pb-5">
-                <h2 className="font-['Playfair_Display',Georgia,serif] text-2xl sm:text-[1.65rem] font-normal tracking-tight text-white">
+                <h2 className="text-2xl font-semibold tracking-tight text-white">
                   {cardTitle}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-white/55">

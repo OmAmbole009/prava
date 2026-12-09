@@ -585,7 +585,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                 isActive={isActive}
                                                 onClick={() => setLocation(item.path)}
                                                 tooltip={item.label}
-                                                className={`relative h-9 rounded-xl px-3 transition-colors duration-180 ${
+                                                className={`relative h-10 gap-3 rounded-lg px-3 transition-colors ${
                                                     isActive
                                                         ? "bg-white/[0.08] text-white font-medium border border-white/10"
                                                         : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
@@ -620,7 +620,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                         isActive={isActive}
                                                         onClick={() => setLocation(item.path)}
                                                         tooltip={item.label}
-                                                        className={`relative h-9 rounded-xl px-3 transition-colors duration-180 ${
+                                                        className={`relative h-10 gap-3 rounded-lg px-3 transition-colors ${
                                                             isActive
                                                                 ? "bg-white/[0.08] text-white font-medium border border-white/10"
                                                                 : "text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
@@ -628,12 +628,12 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                     >
 
                                                         <Icon
-                                                            className={`size-3.5 shrink-0 ${
-                                                                isActive ? "text-white" : "text-slate-400 group-hover:text-white"
+                                                            className={`size-[18px] shrink-0 ${
+                                                                isActive ? "text-sky-400" : "text-slate-400 group-hover:text-white"
                                                             }`}
                                                         />
 
-                                                        <span className="relative z-10 flex-1 truncate text-[13px] tracking-tight">
+                                                        <span className="relative z-10 flex-1 truncate text-sm">
                                                             {item.label}
                                                         </span>
 
@@ -865,7 +865,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                     <motion.main
                         key={location}
                         id="workspace-content"
-                        className="relative z-10 flex-1 p-4 sm:p-6"
+                        className="relative z-10 flex-1 p-4 pb-24 sm:p-6 md:pb-6"
                         tabIndex={-1}
                         variants={pageVariants}
                         initial="initial"
@@ -876,6 +876,30 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         {children}
                     </motion.main>
                 </AnimatePresence>
+
+                <nav
+                    aria-label="Main"
+                    className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/[0.08] bg-[#070A12]/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+                >
+                    {[
+                        ...navGroups[0].items.filter((i) => ["/dashboard", "/money", "/documents", "/tax"].includes(i.path)),
+                        { icon: Sparkles, label: "Ask", path: "/assistant" },
+                    ].map((item) => {
+                        const active = location === item.path;
+                        return (
+                            <button
+                                key={item.path}
+                                type="button"
+                                onClick={() => setLocation(item.path)}
+                                aria-current={active ? "page" : undefined}
+                                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] ${active ? "text-white" : "text-slate-500"}`}
+                            >
+                                <item.icon className={`size-5 ${active ? "text-sky-400" : ""}`} />
+                                {item.label}
+                            </button>
+                        );
+                    })}
+                </nav>
             </SidebarInset>
         </>
     );

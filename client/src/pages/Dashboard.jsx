@@ -336,6 +336,70 @@ function PlainStatCard({
 }
 
 // ─── Main Workspace Overview ────────────────────────────────────────────────
+const ASK_EXAMPLES = ["How much GST do I owe?", "Which customers owe me money?", "What is due this week?"];
+
+// The "ask Prava anything" box; the assistant page picks the question up from ?q=
+function AskBox() {
+  const [, setLocation] = useLocation();
+  const [prompt, setPrompt] = useState("");
+  const ask = (text) => {
+    const q = text.trim();
+    if (!q) return setLocation("/assistant");
+    try { sessionStorage.setItem("prava_pending_prompt", q); } catch {}
+    setLocation(`/assistant?q=${encodeURIComponent(q)}`);
+  };
+
+  return (
+    <div>
+      <form
+        onSubmit={(e) => { e.preventDefault(); ask(prompt); }}
+        className="brandgenie-card p-4 focus-within:border-sky-500/40 sm:p-5"
+      >
+        <textarea
+          rows={2}
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(prompt); }
+          }}
+          aria-label="Ask Prava about your finances"
+          placeholder="Ask about your money, GST or deadlines"
+          className="w-full resize-none bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none"
+        />
+        <div className="mt-2 flex items-center justify-between border-t border-white/[0.06] pt-3">
+          <button
+            type="button"
+            onClick={() => setLocation("/documents")}
+            aria-label="Attach an invoice or statement"
+            className="flex size-10 items-center justify-center rounded-full border border-white/[0.08] text-slate-400 transition-colors hover:text-white"
+          >
+            <FileUp className="size-4" />
+          </button>
+          <button
+            type="submit"
+            aria-label="Send question"
+            className="flex size-10 items-center justify-center rounded-full bg-white text-[#030712] transition-opacity hover:opacity-90"
+          >
+            <ArrowRight className="size-4" />
+          </button>
+        </div>
+      </form>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {ASK_EXAMPLES.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => ask(q)}
+            className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-white/20 hover:text-white"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function WorkspaceOverview({ business }) {
   const [, setLocation] = useLocation();
   const [showTodayActions, setShowTodayActions] = useState(false);
@@ -432,6 +496,10 @@ function WorkspaceOverview({ business }) {
             <span>Upload invoices</span>
           </button>
         </div>
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <AskBox />
       </motion.div>
 
       {/* ── 2. Business Health Score Gauge & Plain Summary ────────────────── */}
