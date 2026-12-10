@@ -14,7 +14,6 @@ const GOOGLE_GSI_STYLE = `${GOOGLE_GSI}style`;
 const GOOGLE_FONTS_CSS = "https://fonts.googleapis.com";
 const GOOGLE_FONTS_FILES = "https://fonts.gstatic.com";
 // Landing-page hero clips: one named origin rather than https:, so media stays locked down.
-const LANDING_MEDIA = "https://d8j0ntlcm91z4.cloudfront.net";
 const PRODUCTION_CONNECT_SOURCES = [
   "'self'",
   GOOGLE_GSI,
@@ -63,7 +62,7 @@ export function buildContentSecurityPolicy({ isProduction = true } = {}) {
     `style-src-elem 'self' 'unsafe-inline' ${GOOGLE_FONTS_CSS} ${GOOGLE_GSI_STYLE}`,
     `font-src 'self' data: ${GOOGLE_FONTS_FILES}`,
     "img-src 'self' data: blob: https:",
-    `media-src 'self' ${LANDING_MEDIA}`,
+    "media-src 'self'",
     `connect-src ${connectSrc}`,
     `frame-src ${frameSrc}`,
     "object-src 'none'",

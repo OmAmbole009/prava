@@ -1,18 +1,18 @@
-// The Earth clip the landing hero opens on and the login page continues.
-// One URL so both pages share the browser's cached copy.
-export const EARTH_CLIP =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4";
+// The Earth clip the landing hero opens on and the login pages continue.
+// Served from our own origin, re-encoded to ~0.4 MB with a 1s crossfade so the
+// loop has no visible seam; the poster paints while it downloads.
+export const EARTH_CLIP = "/scene/earth-loop.mp4";
+export const EARTH_POSTER = "/scene/earth-poster.jpg";
 
 // Sign-in pages (business and CA) share this scene and their form styling, scoped to .lg.
 // The landing page dives into the Earth and fades to #04101f before navigating
 // here, so login opens on that colour, framed on the same close-up of the Earth.
-// The clip is 7.8 MB: it plays only on wider screens without Save-Data, where it is
-// usually already cached from the landing page. Everyone else gets the CSS limb glow.
+// At ~0.4 MB the clip is cheap enough for phones too; only reduced motion and
+// Save-Data fall back to the CSS limb glow.
 export const wantsSceneVideo = () => {
   if (typeof window === "undefined") return false;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
-  if (navigator.connection?.saveData) return false;
-  return !!window.matchMedia?.("(min-width: 768px)").matches;
+  return !navigator.connection?.saveData;
 };
 
 export const SCENE_CSS = `
@@ -21,6 +21,7 @@ export const SCENE_CSS = `
   radial-gradient(150% 75% at 50% 132%, #0d3b66 0 49%, rgba(121,220,232,.55) 50.3%, rgba(46,120,200,.22) 53.5%, transparent 63%),
   radial-gradient(90% 60% at 50% 0%, rgba(30,70,140,.25), transparent 70%),
   #04101f}
+.lg-sky img.lg-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.32);transform-origin:50% 100%}
 .lg-sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   transform-origin:50% 100%;opacity:0;transition:opacity .9s ease;
   animation:lg-settle 3.2s cubic-bezier(.22,1,.36,1) both}

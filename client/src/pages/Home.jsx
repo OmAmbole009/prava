@@ -1,4 +1,4 @@
-import { EARTH_CLIP } from "@/lib/scene";
+import { EARTH_CLIP, EARTH_POSTER } from "@/lib/scene";
 import { useEffect, useRef, useState } from "react";
 
 // Landing page: a full-bleed hero featuring one of Prava's three pillars.
@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 // cut-outs sit in both slots and are revealed by class, never by changing src,
 // so a switch paints in the same frame instead of waiting on a 2048px download.
 
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
 // The three pillars are also the workflow, in order: upload, compute, approve.
 const ORDER = ["documents", "gst", "review"];
 const PILLARS = {
@@ -15,26 +14,26 @@ const PILLARS = {
     name: "Documents",
     step: "STEP 01",
     clip: EARTH_CLIP,
-    still: `${CDN}hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png`,
-    cut: `${CDN}hf_20260827_202005_3346cc4d-ec3b-44ab-825c-b18e49f5021a.png`,
+    still: EARTH_POSTER,
+    cut: "/scene/documents-cut.webp",
     lede: "Drop in bills, receipts and bank statements. AI reads every line.",
     facts: ["PDFs and photos", "GSTIN and tax-slab aware", "Sorted automatically"],
   },
   gst: {
     name: "GST",
     step: "STEP 02",
-    clip: `${CDN}hf_20260827_202422_b211cd74-013b-4dd3-bfd0-64491d8696fa.mp4`,
-    still: `${CDN}hf_20260827_202133_cf55d1d8-7b59-4a64-80da-d72052ae974e.png`,
-    cut: `${CDN}hf_20260827_202012_640b239a-d08a-4200-adb2-741bbe129ac8.png`,
+    clip: "/scene/gst-loop.mp4",
+    still: "/scene/gst-poster.jpg",
+    cut: "/scene/gst-cut.webp",
     lede: "Your GST position, worked out from your own records.",
     facts: ["CGST, SGST and IGST", "Input credit matched", "Issues flagged early"],
   },
   review: {
     name: "Review",
     step: "STEP 03",
-    clip: `${CDN}hf_20260827_202422_51eae59a-2459-4c84-907c-cc5edfe5fea7.mp4`,
-    still: `${CDN}hf_20260827_202133_0ba6de7c-285d-43dc-b7ab-8c54c73707cb.png`,
-    cut: `${CDN}hf_20260827_202018_3d559490-f613-4ed7-a3bb-3b7e9fc90fb8.png`,
+    clip: "/scene/review-loop.mp4",
+    still: "/scene/review-poster.jpg",
+    cut: "/scene/review-cut.webp",
     lede: "A real Chartered Accountant checks the working and signs off.",
     facts: ["Certified CA sign-off", "Tied to one version", "Nothing filed without you"],
   },
@@ -82,40 +81,18 @@ export default function Home() {
   const [left, right] = ORDER.filter((k) => k !== featured);
   const P = PILLARS[featured];
 
-  // First use of a clip fetches it: only the featured one ships with a src.
-  const warm = (k) => {
-    const v = clips.current[k];
-    if (v && !v.getAttribute("src") && v.dataset.src) {
-      v.preload = "auto";
-      v.src = v.dataset.src;
-      v.load();
-    }
-  };
-
   // show(): the featured clip plays, the others pause.
   useEffect(() => {
     ORDER.forEach((k) => {
       const v = clips.current[k];
       if (!v) return;
       if (k === featured) {
-        if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
         v.play()?.catch?.(() => {});
       } else {
         v.pause();
       }
     });
   }, [featured]);
-
-  // After first paint, pull the remaining clips down while the page is idle.
-  useEffect(() => {
-    const all = () => ORDER.forEach(warm);
-    if (window.requestIdleCallback) {
-      const id = window.requestIdleCallback(all, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(all, 2500);
-    return () => clearTimeout(id);
-  }, []);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -252,9 +229,9 @@ export default function Home() {
             playsInline
             poster={PILLARS[k].still}
             aria-hidden="true"
-            {...(k === "documents"
-              ? { autoPlay: true, preload: "auto", src: PILLARS[k].clip }
-              : { preload: "none", "data-src": PILLARS[k].clip })}
+            src={PILLARS[k].clip}
+            autoPlay={k === featured}
+            preload={k === "documents" ? "auto" : "metadata"}
           />
         ))}
       </div>

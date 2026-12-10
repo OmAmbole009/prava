@@ -31,7 +31,7 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
     return (
         <header className="sticky top-0 z-40 bg-[#04101f]/70 backdrop-blur-xl">
             <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-                <div className="flex h-16 items-center gap-4 lg:gap-6">
+                <div className="relative flex h-16 items-center gap-4 lg:gap-6">
                     <div className="flex shrink-0 items-center gap-3">
                         <Link href={home} className={`rounded-md ${ring}`} aria-label="Prava home">
                             <span className="font-['Poppins'] text-[19px] font-semibold tracking-[-0.01em] text-white">
@@ -43,7 +43,7 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
                         ) : null}
                     </div>
 
-                    <nav aria-label="Main" className="mx-auto hidden min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-white/[0.12] bg-[rgba(9,21,42,0.42)] p-1 backdrop-blur-md [scrollbar-width:none] md:flex [&::-webkit-scrollbar]:hidden">
+                    <nav aria-label="Main" className="absolute left-1/2 hidden min-w-0 -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-full border border-white/[0.12] bg-[rgba(9,21,42,0.42)] p-1 backdrop-blur-md [scrollbar-width:none] md:flex [&::-webkit-scrollbar]:hidden">
                         {links("")}
                     </nav>
 

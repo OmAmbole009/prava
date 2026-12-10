@@ -787,3 +787,88 @@ body, [data-slot="sidebar-inner"], header {
 .workspace-type .space-scene main h1,
 .space-serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
 .workspace-type .space-scene main h1.text-2xl { font-size: 2.125rem; line-height: 1.1; }
+
+/* ── The app on the space scene: stars behind, glass panels in front ──────────
+   Scoped to .space-scene so sign-in and the landing page are untouched. The
+   rules re-point the opaque panel colours the pages already use, which keeps
+   this to one block instead of an edit in every component. */
+.space-sky::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1.2px 1.2px at 72% 11%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.6px 1.6px at 41% 36%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.1px 1.1px at 88% 44%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.3px 1.3px at 26% 62%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 73%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.2px 1.2px at 94% 82%, rgba(255,255,255,.45), transparent 60%);
+  background-size: 620px 520px;
+  /* fade out low down, where the Earth's glow is */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 88%);
+  opacity: .5;
+}
+
+/* Panels: the same shapes, now glass over the sky */
+.workspace-type .space-scene :is(
+  .bg-\[\#06090F\], .bg-\[\#0B0F19\], .bg-\[\#0A0F16\], .bg-\[\#07090E\],
+  .bg-\[\#0B0E14\], .bg-\[\#030712\], .bg-\[\#090d16\], .bg-\[\#080B0F\], .bg-\[\#070A12\]
+) {
+  background-color: rgba(9, 21, 42, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.workspace-type .space-scene .bg-\[\#0E1424\] { background-color: rgba(13, 30, 56, 0.62); }
+.workspace-type .space-scene :is(.border-white\/\[0\.06\], .border-white\/\[0\.08\]) { border-color: rgba(255, 255, 255, 0.12); }
+.workspace-type .space-scene :is(.rounded-xl, .rounded-2xl) { border-radius: 20px; }
+/* Overlays sit above the page, so they stay solid enough to read */
+.workspace-type .space-scene :is([role="dialog"], [data-slot="dropdown-menu-content"], .fixed) :is(
+  .bg-\[\#0B0F19\], .bg-\[\#070A12\], .bg-\[\#06090F\]
+), .workspace-type .space-scene .fixed > .bg-\[\#070A12\] {
+  background-color: rgba(6, 14, 28, 0.92);
+}
+
+/* Cards: one surface, a hairline of light on top, no blue wash */
+.workspace-type .space-scene .brandgenie-card {
+  background: linear-gradient(180deg, rgba(14, 30, 56, 0.58) 0%, rgba(7, 18, 36, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 44px -24px rgba(2, 8, 20, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.workspace-type .space-scene .brandgenie-card::before {
+  background: linear-gradient(90deg, transparent, rgba(121, 220, 232, 0.45) 50%, transparent);
+}
+.workspace-type .space-scene .brandgenie-card:hover {
+  border-color: rgba(121, 220, 232, 0.3);
+  box-shadow: 0 22px 50px -24px rgba(2, 8, 20, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tables: rows, not boxes — a quiet head, hairline rules, a hover tint */
+.workspace-type .space-scene [data-slot="table-container"] {
+  background-color: rgba(9, 21, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+}
+.workspace-type .space-scene thead {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+.workspace-type .space-scene thead th {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.workspace-type .space-scene tbody tr { transition: background-color .15s ease; }
+.workspace-type .space-scene tbody tr:hover { background-color: rgba(255, 255, 255, 0.045); }
+.workspace-type .space-scene :is(tbody, tfoot) { border-color: rgba(255, 255, 255, 0.1); }
+.workspace-type .space-scene td { color: rgba(255, 255, 255, 0.82); }
+/* numbers line up column to column */
+.workspace-type .space-scene :is(td, th) { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-type .space-scene .brandgenie-card { transition: none; }
+}

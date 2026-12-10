@@ -111,7 +111,7 @@ describe("Security headers", () => {
     expect(directives["style-src-elem"]).toContain("https://accounts.google.com/gsi/style");
     expect(directives["style-src"]).toContain("https://fonts.googleapis.com");
     expect(directives["font-src"]).toContain("https://fonts.gstatic.com");
-    expect(directives["media-src"]).toContain("https://d8j0ntlcm91z4.cloudfront.net");
+    expect(directives["media-src"]).toBe("'self'");
     expect(directives["script-src"]).toContain("https://accounts.google.com");
     // Document previews render in a same-origin/blob iframe or the configured
     // signed-storage origin; Google GSI must remain allowed for sign-in.
