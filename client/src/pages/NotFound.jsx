@@ -34,7 +34,7 @@ export default function NotFound() {
 
                         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                             <Button
-                                onClick={() => setLocation(destination)}
+                                onClick={() => { if (destination === "/") { window.location.href = "/"; } else { setLocation(destination); } }}
                                 className="rounded-full bg-white text-xs font-semibold text-black hover:bg-slate-200 shadow-md transition"
                             >
                                 <LayoutDashboard className="mr-2 size-3.5" />

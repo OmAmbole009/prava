@@ -9,7 +9,7 @@
     <title>Prava — Intelligent Business Finance & Compliance Operating System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Instrument+Serif:ital@0;1&family=Poppins:wght@500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
     <meta name="description" content="Prava is a unified financial operating system bringing business finances, GST/tax compliance, automated document intelligence, and certified CA verification into one place." />
     <link rel="icon" type="image/png" href="/prava-icon.png" />
     <link rel="alternate icon" href="/favicon.ico" />
@@ -19,6 +19,9 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#080B0F" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Night colour until the app mounts: page loads, and the landing page's dive into
+         sign-in, never flash the light body colour. An inline style is CSP-safe here. -->
+    <style>html{background-color:#04101f} body:has(#root:empty){background-color:#04101f}</style>
   </head>
 
   <body class="antialiased selection:bg-sky-500/20 selection:text-sky-500">

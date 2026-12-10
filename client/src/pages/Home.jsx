@@ -1,767 +1,653 @@
-import { PravaMark } from "@/components/PravaMark";
-import { countryOptions, profileForCountry } from "@shared/locale";
-import { AnimatePresence, motion, useScroll, useTransform, } from "framer-motion";
-import { ArrowRight, BadgeCheck, Bot, Check, CheckCircle2, ChevronRight, FileCheck2, FileText, FileUp, Globe, Layers, Lock, Receipt, RotateCw, Scale, Send, ShieldCheck, Sparkles, TrendingUp, UserCheck, Wallet, Zap, } from "lucide-react";
-import { useRef, useState } from "react";
-const INK = "#ffffff";
-const avatars = [
-    "linear-gradient(135deg, #f0abfc, #a855f7)",
-    "linear-gradient(135deg, #fdba74, #ea580c)",
-    "linear-gradient(135deg, #93c5fd, #2563eb)",
-    "linear-gradient(135deg, #34d399, #059669)",
+import { EARTH_CLIP } from "@/lib/scene";
+import { useEffect, useRef, useState } from "react";
+
+// Landing page: a full-bleed hero featuring one of Prava's three pillars.
+// The layout is a fixed 1353 x 1163 composition: every length is N * --u, where
+// --u is one design pixel. The side buttons swap the featured pillar. All three
+// cut-outs sit in both slots and are revealed by class, never by changing src,
+// so a switch paints in the same frame instead of waiting on a 2048px download.
+
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+// The three pillars are also the workflow, in order: upload, compute, approve.
+const ORDER = ["documents", "gst", "review"];
+const PILLARS = {
+  documents: {
+    name: "Documents",
+    step: "STEP 01",
+    clip: EARTH_CLIP,
+    still: `${CDN}hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png`,
+    cut: `${CDN}hf_20260827_202005_3346cc4d-ec3b-44ab-825c-b18e49f5021a.png`,
+    lede: "Drop in bills, receipts and bank statements. AI reads every line.",
+    facts: ["PDFs and photos", "GSTIN and tax-slab aware", "Sorted automatically"],
+  },
+  gst: {
+    name: "GST",
+    step: "STEP 02",
+    clip: `${CDN}hf_20260827_202422_b211cd74-013b-4dd3-bfd0-64491d8696fa.mp4`,
+    still: `${CDN}hf_20260827_202133_cf55d1d8-7b59-4a64-80da-d72052ae974e.png`,
+    cut: `${CDN}hf_20260827_202012_640b239a-d08a-4200-adb2-741bbe129ac8.png`,
+    lede: "Your GST position, worked out from your own records.",
+    facts: ["CGST, SGST and IGST", "Input credit matched", "Issues flagged early"],
+  },
+  review: {
+    name: "Review",
+    step: "STEP 03",
+    clip: `${CDN}hf_20260827_202422_51eae59a-2459-4c84-907c-cc5edfe5fea7.mp4`,
+    still: `${CDN}hf_20260827_202133_0ba6de7c-285d-43dc-b7ab-8c54c73707cb.png`,
+    cut: `${CDN}hf_20260827_202018_3d559490-f613-4ed7-a3bb-3b7e9fc90fb8.png`,
+    lede: "A real Chartered Accountant checks the working and signs off.",
+    facts: ["Certified CA sign-off", "Tied to one version", "Nothing filed without you"],
+  },
+};
+
+// The intro explains Prava once per browser session, then the camera pulls back
+// to the hero. Returning in the same session lands straight on the hero.
+const INTRO_KEY = "prava.introSeen";
+const INTRO_PILLARS = [
+  ["Documents", "Bills and statements, read by AI."],
+  ["GST", "Worked out, credit matched."],
+  ["Review", "Signed off by a real CA."],
 ];
-const heroSteps = [
-    {
-        n: "01",
-        label: "Ingest Docs",
-        desc: "Invoices, OCR & Bank Feeds",
-        icon: <path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>,
-    },
-    {
-        n: "02",
-        label: "Auto Bookkeeping",
-        desc: "Ledgers & Double Entry",
-        icon: (<>
-        <rect x="3" y="4" width="14" height="10" rx="2"/>
-        <path d="M7 20h6M10 14v6"/>
-      </>),
-    },
-    {
-        n: "03",
-        label: "Tax Positioning",
-        desc: "GST, VAT & ITC Match",
-        icon: <path d="M17 20v-2a4 4 0 0 0-3-3.87M11 20v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15 4.5a3 3 0 0 1 0 5.8"/>,
-    },
-    {
-        n: "04",
-        label: "CA Verification",
-        desc: "Certified Statutory Audit",
-        icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>,
-    },
-];
-const interactivePrompts = [
-    {
-        query: "How much did we spend on software & cloud this month?",
-        answer: "You spent ₹1,42,800 across AWS, Google Workspace, and GitHub in August 2026. This is 8% lower than July due to server consolidation.",
-        sources: ["AWS Tax Invoice #INV-88219", "Google Cloud Statement #90812"],
-        category: "Expenses",
-    },
-    {
-        query: "Are any customer invoices overdue for payment?",
-        answer: "Infosys Cloud Solutions has 1 overdue invoice (INV-042) for ₹3,40,000 due 6 days ago. 3 other verified invoices worth ₹8,90,000 are scheduled for payment next week.",
-        sources: ["Sales Ledger Current Period", "HDFC Bank Statement Match"],
-        category: "Receivables",
-    },
-    {
-        query: "What is our estimated GST liability before the CA review?",
-        answer: "Your estimated net GST payable is ₹1,42,000 (Output GST: ₹4,10,000 minus verified Input Tax Credit of ₹2,68,000). All 24 invoices are verified.",
-        sources: ["GSTR-1 Draft Preparation", "GSTR-2B Inward Match"],
-        category: "GST & Tax",
-    },
-];
+
+const reducedMotion = () =>
+  typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+const startPhase = () => {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) ? "hero" : "intro";
+  } catch {
+    return "intro";
+  }
+};
+
+// Where the login transition goes: only Prava's own sign-in pages.
+const LEAVE_TO = /^\/(login|ca\/login)(\/|\?|#|$)/;
+
 export default function Home() {
-    const [selectedCountry, setSelectedCountry] = useState("IN");
-    const [activeStep, setActiveStep] = useState(0);
-    const [activePromptIdx, setActivePromptIdx] = useState(0);
-    const [customQuestion, setCustomQuestion] = useState("");
-    const [customAnswer, setCustomAnswer] = useState(null);
-    const [isTyping, setIsTyping] = useState(false);
-    const [activeWorkspaceTab, setActiveWorkspaceTab] = useState("overview");
-    const profile = profileForCountry(selectedCountry);
-    const begin = () => {
-        window.location.href = "/login";
-    };
-    const containerRef = useRef(null);
-    const heroRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"],
+  const [featured, setFeatured] = useState("documents");
+  const [open, setOpen] = useState(false);
+  // intro: zoomed into the Earth, explaining Prava · enter: pulling back ·
+  // hero: the switcher · leave: diving into the Earth on the way to sign-in.
+  const [phase, setPhase] = useState(startPhase);
+  // Hidden from the first frame when the hero entrance will play, so it never flashes.
+  const [anim, setAnim] = useState(() => phase === "hero" && !reducedMotion());
+  const [play, setPlay] = useState(false);
+  const [fromIntro, setFromIntro] = useState(false);
+  const timers = useRef([]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const clips = useRef({});
+  const burgerRef = useRef(null);
+  const linksRef = useRef(null);
+
+  const [left, right] = ORDER.filter((k) => k !== featured);
+  const P = PILLARS[featured];
+
+  // First use of a clip fetches it: only the featured one ships with a src.
+  const warm = (k) => {
+    const v = clips.current[k];
+    if (v && !v.getAttribute("src") && v.dataset.src) {
+      v.preload = "auto";
+      v.src = v.dataset.src;
+      v.load();
+    }
+  };
+
+  // show(): the featured clip plays, the others pause.
+  useEffect(() => {
+    ORDER.forEach((k) => {
+      const v = clips.current[k];
+      if (!v) return;
+      if (k === featured) {
+        if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+        v.play()?.catch?.(() => {});
+      } else {
+        v.pause();
+      }
     });
-    // Hero scroll parallax transformations
-    const heroOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0.2]);
-    const heroScale = useTransform(scrollYProgress, [0, 0.18], [1, 0.96]);
-    const heroY = useTransform(scrollYProgress, [0, 0.18], [0, 60]);
-    const handleCustomAsk = (e) => {
-        e.preventDefault();
-        if (!customQuestion.trim())
-            return;
-        setIsTyping(true);
-        setCustomAnswer(null);
-        setTimeout(() => {
-            setIsTyping(false);
-            setCustomAnswer(`Based on your verified ledger in ${profile.code}: "${customQuestion}" is traced across 12 recent transactions totalling ${profile.symbol}4,85,000. All source documents have been matched and verified by your assigned Chartered Accountant.`);
-        }, 600);
+  }, [featured]);
+
+  // After first paint, pull the remaining clips down while the page is idle.
+  useEffect(() => {
+    const all = () => ORDER.forEach(warm);
+    if (window.requestIdleCallback) {
+      const id = window.requestIdleCallback(all, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(all, 2500);
+    return () => clearTimeout(id);
+  }, []);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // Hero entrance: waits for fonts (500ms guard), plays after `delay`, then removes
+  // its own classes so the page rests in its authored state.
+  const startEntrance = (delay = 0) => {
+    if (reducedMotion()) return;
+    setAnim(true);
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() =>
+          later(() => {
+            setPlay(true);
+            later(() => { setAnim(false); setPlay(false); setFromIntro(false); }, 2150);
+          }, delay),
+        ),
+      );
     };
-    const workflowStages = [
-        {
-            step: "01",
-            tag: "Source Intake",
-            title: "Document & Statement Extraction",
-            description: "Drop PDFs, bank statements, and vendor invoices. Prava reads line items, GSTINs, and tax slabs in under 2 seconds without manual entry.",
-            badge: "Sub-second AI OCR",
-            color: "emerald",
-            icon: FileUp,
-        },
-        {
-            step: "02",
-            tag: "Ledger Synthesis",
-            title: "Automated Double-Entry Accounting",
-            description: "Every invoice automatically generates categorized debit/credit accounting entries. Bank transactions are reconciled in real time.",
-            badge: "Zero Manual Spreadsheets",
-            color: "cyan",
-            icon: Layers,
-        },
-        {
-            step: "03",
-            tag: "Tax Positioning",
-            title: "GST, Sales Tax & ITC Reconciliation",
-            description: "Computes tax liabilities, matches eligible input tax credits against government portals (GSTR-2B), and flags supplier discrepancies.",
-            badge: "100% Deterministic Engine",
-            color: "amber",
-            icon: Receipt,
-        },
-        {
-            step: "04",
-            tag: "Audit Protocol",
-            title: "In-House Chartered Accountant Audit",
-            description: "A certified Chartered Accountant assigned to your business inspects drafts, validates high-value claims, and attaches an official observation stamp.",
-            badge: "Statutory CA Verification",
-            color: "purple",
-            icon: UserCheck,
-        },
-        {
-            step: "05",
-            tag: "Execution",
-            title: "Authorized 1-Click Submission & Growth",
-            description: "You review the final CA-certified filing summary with complete confidence. One click securely files to statutory authorities.",
-            badge: "Total Peace of Mind",
-            color: "emerald",
-            icon: CheckCircle2,
-        },
-    ];
-    return (<div ref={containerRef} className="relative min-h-screen bg-[#05070a] text-[#F3F4F6] selection:bg-white/20 selection:text-white font-['Inter',sans-serif]">
-      {/* Top Navbar */}
-      <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 sm:px-10 sm:py-5 backdrop-blur-xl bg-black/40 border-b border-white/[0.08]">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-3">
-          <PravaMark />
-          <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-mono text-[#cbd5e1]">
-            <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse"/>
-            LIVE OS
-          </div>
-        </div>
+    document.fonts?.ready.then(go);
+    later(go, 500);
+  };
 
-        {/* Center links with dots */}
-        <nav className="hidden lg:flex items-center gap-4 text-[13px] font-medium text-white/70">
-          <a href="/ca-suite" className="text-purple-400 hover:text-purple-300 transition-colors font-semibold flex items-center gap-1">
-            <span className="size-1.5 rounded-full bg-purple-400 animate-pulse"/>
-            Autonomous CA Suite
-          </a>
-          <span className="size-1 rounded-full bg-white/30"/>
-          <a href="#pipeline" className="hover:text-white transition-colors">How It Connects</a>
-          <span className="size-1 rounded-full bg-white/30"/>
-          <a href="#pulse" className="hover:text-white transition-colors">Financial Pulse</a>
-          <span className="size-1 rounded-full bg-white/30"/>
-          <a href="#tax-engine" className="hover:text-white transition-colors">GST & Tax Engine</a>
-          <span className="size-1 rounded-full bg-white/30"/>
-          <a href="/ca/login" className="hover:text-white transition-colors">CA Portal</a>
-        </nav>
+  useEffect(() => {
+    if (phase === "hero") startEntrance(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-        {/* Right CTA & Locale */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          <div className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs text-white/90">
-            <Globe className="size-3.5 text-white/70"/>
-            <select aria-label="Select Country" value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="cursor-pointer bg-transparent text-xs font-semibold text-white outline-none [&>option]:bg-[#0D131A] [&>option]:text-white">
-              {countryOptions.map((c) => (<option key={c.code} value={c.code}>
-                  {c.flag} {c.code} ({c.symbol})
-                </option>))}
-            </select>
-          </div>
+  // Intro -> hero: the camera pulls back while the hero entrance plays over it.
+  const enter = () => {
+    if (phase !== "intro") return;
+    try { sessionStorage.setItem(INTRO_KEY, "1"); } catch { /* private mode: intro shows again next time */ }
+    if (reducedMotion()) { setPhase("hero"); return; }
+    setFromIntro(true);
+    setPhase("enter");
+    startEntrance(850);
+    later(() => setPhase("hero"), 2100);
+  };
 
-          <button onClick={() => { window.location.href = "/login"; }} className="flex items-center gap-2 rounded-xl bg-white text-black hover:bg-slate-100 px-4 py-1.5 text-xs font-semibold transition-all shadow-lg">
-            <span>Sign In</span>
-            <ArrowRight className="size-3.5"/>
-          </button>
-        </div>
-      </motion.header>
+  // Hero -> sign-in: dive into the Earth, fade to the night colour login opens on,
+  // then navigate. Modified clicks (new tab, etc.) are left to the browser.
+  const onStageClick = (e) => {
+    const href = e.target.closest?.("a[href]")?.getAttribute("href") || "";
+    if (!LEAVE_TO.test(href)) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (phase === "leave") return;
+    setOpen(false);
+    if (reducedMotion()) { window.location.href = href; return; }
+    setPhase("leave");
+    later(() => { window.location.href = href; }, 800);
+  };
 
-      {/* ========================================================================= */}
-      {/* CHAPTER 01: ORCHID HERO WITH VIDEO BACKDROP */}
-      {/* ========================================================================= */}
-      <section ref={heroRef} className="relative w-full min-h-screen overflow-hidden flex flex-col justify-between pt-24 pb-12 sm:pt-28">
-        {/* Full-bleed background video */}
-        <video className="absolute inset-0 w-full h-full object-cover z-0" src="/hero.mp4" autoPlay muted loop playsInline/>
+  // Back from login restores this page from the bfcache still in "leave" (black).
+  useEffect(() => {
+    const onShow = (e) => {
+      if (!e.persisted) return;
+      setPhase("hero");
+      setAnim(false);
+      setPlay(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
-        {/* Ambient Dark Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20 z-[1]"/>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#05070a] z-[1]"/>
-        <div className="absolute top-[-10%] left-[5%] w-[700px] height-[700px] bg-[radial-gradient(ellipse_at_30%_30%,rgba(14,116,144,0.12)_0%,transparent_65%)] pointer-events-none z-[1]"/>
+  // Burger menu: closes on an outside click, Escape (focus returns) or a link click.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDoc = (e) => {
+      if (!linksRef.current?.contains(e.target) && !burgerRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") { setOpen(false); burgerRef.current?.focus(); }
+    };
+    document.addEventListener("click", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-        <motion.div style={{ opacity: heroOpacity, scale: heroScale, y: heroY }} className="relative z-10 container max-w-7xl mx-auto px-6 sm:px-10 pt-10 sm:pt-14">
-          <div className="max-w-2xl">
-            {/* Social Proof Avatar Badge */}
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }} className="inline-flex items-center gap-2.5 mb-5 rounded-full bg-white/[0.08] border border-white/15 px-3 py-1 backdrop-blur-md shadow-xl">
-              <div className="flex -space-x-2">
-                {avatars.map((bg, i) => (<span key={i} style={{ background: bg }} className="size-5 rounded-full border border-black/40 shadow-sm"/>))}
-              </div>
-              <span className="text-xs text-white/90 font-medium tracking-wide">
-                trusted by many businesses
+  const slot = (side, k) => (
+    <button
+      className={`planet planet-${side}`}
+      type="button"
+      data-slot={side}
+      data-planet={k}
+      aria-label={`Show ${PILLARS[k].name}`}
+      onClick={() => setFeatured(k)}
+      onPointerEnter={() => warm(k)}
+      onFocus={() => warm(k)}
+    >
+      {ORDER.map((p) => (
+        <img key={p} data-planet={p} alt="" src={PILLARS[p].cut} className={p === k ? "is-shown" : undefined} />
+      ))}
+    </button>
+  );
+
+  return (
+    <div
+      className={["se", "stage", `is-${phase}`, anim && "anim", play && "play", fromIntro && "from-intro"].filter(Boolean).join(" ")}
+      onClick={onStageClick}
+    >
+      <style>{CSS}</style>
+
+      <div className="sky" style={{ backgroundImage: `url(${P.still})` }}>
+        {ORDER.map((k) => (
+          <video
+            key={k}
+            ref={(v) => {
+              clips.current[k] = v;
+              if (v) { v.muted = true; v.defaultMuted = true; }
+            }}
+            data-planet={k}
+            className={k === featured ? "is-active" : undefined}
+            muted
+            loop
+            playsInline
+            poster={PILLARS[k].still}
+            aria-hidden="true"
+            {...(k === "documents"
+              ? { autoPlay: true, preload: "auto", src: PILLARS[k].clip }
+              : { preload: "none", "data-src": PILLARS[k].clip })}
+          />
+        ))}
+      </div>
+
+      <div className="ui">
+        <header className="navbar">
+          <div className="navrow" data-open={open ? "true" : "false"}>
+            <a className="logo" href="/">prava<i>.</i></a>
+            <nav className="links" id="site-nav" ref={linksRef} onClick={(e) => { if (e.target.closest("a")) setOpen(false); }}>
+              {/* Desktop: these three sit in a centred glass pill; in the burger panel they flow as rows. */}
+              <span className="links-mid">
+                <a href="/" aria-current="page">Product</a>
+                <a href="/ca/login">For CAs</a>
+                <a href="/privacy.html">Privacy</a>
               </span>
-            </motion.div>
-
-            {/* Playfair Display Headline with Italic Phrase */}
-            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.22, ease: "easeOut" }} className="font-['Playfair_Display',Georgia,serif] text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_2px_30px_rgba(0,0,0,0.7)]">
-              Manage <em className="italic font-normal text-white">Your Business</em>
-              <br />
-              The Intelligent Way
-            </motion.h1>
-
-            {/* Subtext */}
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }} className="mt-5 max-w-lg text-sm sm:text-base leading-relaxed text-white/80 font-normal drop-shadow-[0_1px_12px_rgba(0,0,0,0.6)]">
-              A unified operating system for bookkeeping, automated tax compliance, document intelligence, and real Chartered Accountant verification.
-            </motion.p>
-
-            {/* Premium Button */}
-            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.54, ease: "easeOut" }} className="mt-7 flex flex-wrap items-center gap-4">
-              <motion.a href="#pipeline" onClick={(e) => {
-            e.preventDefault();
-            begin();
-        }} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-flex items-center gap-3 rounded-2xl bg-[#1c1c22] hover:bg-[#25252e] border border-white/20 p-2 pr-6 text-white text-decoration-none shadow-[0_12px_35px_rgba(0,0,0,0.6)] transition-colors">
-                <span className="size-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                  <Zap className="size-4 text-white fill-white"/>
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.08em] text-white">
-                  Launch Your Workspace
-                </span>
-              </motion.a>
-
-              <a href="#pulse" className="inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 backdrop-blur-md transition-colors">
-                Explore Live Demo
-                <ChevronRight className="size-3.5"/>
-              </a>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Bottom Steps Row (Frosted Glass Cards) */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }} className="relative z-10 container max-w-7xl mx-auto px-6 sm:px-10 mt-12 mb-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl">
-            {heroSteps.map((step) => (<div key={step.n} className="group">
-                <div className="h-24 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 backdrop-blur-xl p-3.5 flex flex-col justify-between transition-all shadow-lg">
-                  <div className="flex items-center justify-between">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      {step.icon}
-                    </svg>
-                    <span className="text-[11px] font-mono font-semibold text-white/60">
-                      {step.n}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-semibold text-white tracking-tight">{step.label}</h3>
-                    <p className="text-[10px] text-white/60 truncate">{step.desc}</p>
-                  </div>
-                </div>
-                <div className="mt-2.5 flex items-center gap-2 pl-1">
-                  <div className="w-5 h-[2px] rounded-full bg-white/40 group-hover:bg-white transition-colors"/>
-                  <span className="text-[10px] font-mono font-medium text-white/60">{step.n}</span>
-                </div>
-              </div>))}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* CHAPTER 02: SCROLL-DRIVEN PIPELINE WORKFLOW */}
-      {/* ========================================================================= */}
-      <section id="pipeline" className="relative py-24 sm:py-32 border-t border-white/[0.08] bg-[#05070a]">
-        <div className="container max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-white/[0.08]">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-mono uppercase tracking-widest text-white/80">
-                <Sparkles className="size-3 text-white"/>
-                Automated Architecture
-              </div>
-              <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl sm:text-5xl font-normal text-white mt-4">
-                Five unified stages. <em className="italic">Zero chaos.</em>
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-white/70 font-normal">
-              From the moment an invoice hits your email to the statutory filing certified by a Chartered Accountant, Prava orchestrates the entire lifecycle.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-12">
-            {workflowStages.map((stage, idx) => (<motion.div key={stage.step} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.6, delay: idx * 0.1 }} className="relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/20 p-5 flex flex-col justify-between backdrop-blur-xl transition-all shadow-xl group">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-white/50 group-hover:text-white transition-colors">
-                      {stage.step}
-                    </span>
-                    <span className="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 border border-white/10">
-                      {stage.tag}
-                    </span>
-                  </div>
-                  <stage.icon className="size-6 text-white mb-3"/>
-                  <h3 className="text-sm font-semibold text-white mb-2">{stage.title}</h3>
-                  <p className="text-xs text-white/60 leading-relaxed">{stage.description}</p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-white/70 font-mono">
-                  <span>{stage.badge}</span>
-                  <CheckCircle2 className="size-3.5 text-emerald-400"/>
-                </div>
-              </motion.div>))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* CHAPTER 03: LIVE WORKSPACE SIMULATOR & METRICS */}
-      {/* ========================================================================= */}
-      <section id="pulse" className="relative py-24 sm:py-32 border-t border-white/[0.08] bg-[#070a0e] overflow-hidden">
-        <div className="absolute top-1/2 -left-48 size-96 rounded-full bg-white/[0.02] blur-[140px] pointer-events-none"/>
-        <div className="absolute top-1/2 -right-48 size-96 rounded-full bg-white/[0.02] blur-[140px] pointer-events-none"/>
-
-        <div className="container max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-mono uppercase tracking-widest text-white/80">
-              <TrendingUp className="size-3 text-emerald-400"/>
-              Real-Time Intelligence
-            </div>
-            <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl sm:text-5xl font-normal text-white mt-4">
-              Your financial pulse. <em className="italic">Crystal clear.</em>
-            </h2>
-            <p className="mt-3 text-sm text-white/70 leading-relaxed">
-              No stale monthly reports. Real-time cash position, tax obligations, and supplier reconciliations continuously synced with verified source documents.
-            </p>
-          </div>
-
-          {/* Interactive Workspace Console Card */}
-          <div className="rounded-3xl border border-white/15 bg-white/[0.02] backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
-            {/* Top Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-4 bg-white/[0.02]">
-              <div className="flex items-center gap-3">
-                <div className="size-3 rounded-full bg-red-500/80"/>
-                <div className="size-3 rounded-full bg-yellow-500/80"/>
-                <div className="size-3 rounded-full bg-green-500/80"/>
-                <span className="ml-3 font-mono text-xs text-white/50">Prava Technologies Private Limited · {profile.code} Workspace</span>
-              </div>
-              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10">
-                {["overview", "tax", "documents", "ca"].map((tab) => {
-            const isActive = activeWorkspaceTab === tab;
-            return (<button key={tab} onClick={() => setActiveWorkspaceTab(tab)} className={`relative rounded-lg px-3 py-1 text-xs font-medium uppercase tracking-wider transition-colors ${isActive
-                    ? "text-black font-semibold"
-                    : "text-white/60 hover:text-white"}`}>
-                      {isActive && (<motion.div layoutId="workspace-simulator-tab" transition={{ type: "spring", stiffness: 480, damping: 26 }} className="absolute inset-0 rounded-lg bg-white shadow-md"/>)}
-                      <span className="relative z-10">{tab}</span>
-                    </button>);
-        })}
-              </div>
-            </div>
-
-            {/* Dynamic Animated Dashboard Tab Content */}
-            <AnimatePresence mode="wait">
-              {activeWorkspaceTab === "overview" && (<motion.div key="overview-tab" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  {/* Stat Card 1 */}
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>GROSS REVENUE (YTD)</span>
-                      <TrendingUp className="size-4 text-emerald-400"/>
-                    </div>
-                    <div className="text-3xl font-semibold text-white">{profile.symbol}1,25,00,000</div>
-                    <div className="mt-2 text-xs text-emerald-400 flex items-center gap-1 font-mono">
-                      <span>+18.4% vs last quarter</span>
-                      <span className="text-white/40">· 142 Invoices matched</span>
-                    </div>
-                  </div>
-
-                  {/* Stat Card 2 */}
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>NET TAX LIABILITY ({profile.taxSystem})</span>
-                      <Receipt className="size-4 text-amber-400"/>
-                    </div>
-                    <div className="text-3xl font-semibold text-white">{profile.symbol}9,40,000</div>
-                    <div className="mt-2 text-xs text-amber-300 flex items-center gap-1 font-mono">
-                      <span>ITC Verified: {profile.symbol}4,80,000</span>
-                      <span className="text-white/40">· GSTR-2B Ready</span>
-                    </div>
-                  </div>
-
-                  {/* Stat Card 3 */}
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>STATUTORY AUDIT STATUS</span>
-                      <ShieldCheck className="size-4 text-purple-400"/>
-                    </div>
-                    <div className="text-xl font-semibold text-white flex items-center gap-2">
-                      <span>CA Certified</span>
-                      <span className="size-2 rounded-full bg-emerald-400"/>
-                    </div>
-                    <div className="mt-2 text-xs text-purple-300 flex items-center gap-1 font-mono">
-                      <span>CA Rajesh Verma, FCA #512398</span>
-                    </div>
-                  </div>
-
-                  {/* Wide Ledger Table Preview */}
-                  <div className="lg:col-span-3 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-sm font-semibold text-white">Live Verified Transaction Ledger</h3>
-                      <span className="text-xs font-mono text-white/50">Auto-extracted via Gemini Flash 3.0</span>
-                    </div>
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs">
-                        <thead>
-                          <tr className="border-b border-white/10 text-white/50 font-mono">
-                            <th className="py-2.5 px-3">DOCUMENT</th>
-                            <th className="py-2.5 px-3">VENDOR / CLIENT</th>
-                            <th className="py-2.5 px-3">TAX IDENTIFIER</th>
-                            <th className="py-2.5 px-3">TAXABLE AMOUNT</th>
-                            <th className="py-2.5 px-3">TAX SLAB</th>
-                            <th className="py-2.5 px-3">STATUS</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-white/[0.06] text-white/80">
-                          <tr>
-                            <td className="py-3 px-3 font-mono text-white">INV-2026-0801</td>
-                            <td className="py-3 px-3 font-medium">Kavita Industrial Equipment Ltd</td>
-                            <td className="py-3 px-3 font-mono text-white/60">27AABCU9603R1ZM</td>
-                            <td className="py-3 px-3">{profile.symbol}48,50,000</td>
-                            <td className="py-3 px-3">18% GST</td>
-                            <td className="py-3 px-3">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono">
-                                <Check className="size-3"/> MATCHED
-                              </span>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-3 font-mono text-white">AWS-CL-88219</td>
-                            <td className="py-3 px-3 font-medium">Amazon Web Services</td>
-                            <td className="py-3 px-3 font-mono text-white/60">27AAACH2702H1ZK</td>
-                            <td className="py-3 px-3">{profile.symbol}1,42,800</td>
-                            <td className="py-3 px-3">18% GST</td>
-                            <td className="py-3 px-3">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono">
-                                <Check className="size-3"/> MATCHED
-                              </span>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-3 font-mono text-white">INV-2026-0814</td>
-                            <td className="py-3 px-3 font-medium">Verma Logistics Ltd</td>
-                            <td className="py-3 px-3 font-mono text-white/60">06AABCV4921N1ZY</td>
-                            <td className="py-3 px-3">{profile.symbol}8,20,000</td>
-                            <td className="py-3 px-3">12% GST</td>
-                            <td className="py-3 px-3">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 px-2 py-0.5 text-[10px] font-mono">
-                                <ShieldCheck className="size-3"/> CA VERIFIED
-                              </span>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </motion.div>)}
-
-              {activeWorkspaceTab === "tax" && (<motion.div key="tax-tab" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>OUTPUT GST LIABILITY</span>
-                      <Receipt className="size-4 text-orange-400"/>
-                    </div>
-                    <div className="text-3xl font-semibold text-white">{profile.symbol}14,20,000</div>
-                    <p className="mt-2 text-xs text-white/50 font-mono">Across 86 customer invoices</p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>ELIGIBLE INPUT TAX CREDIT (ITC)</span>
-                      <BadgeCheck className="size-4 text-emerald-400"/>
-                    </div>
-                    <div className="text-3xl font-semibold text-white">{profile.symbol}4,80,000</div>
-                    <p className="mt-2 text-xs text-emerald-400 font-mono">100% matched with 2B portal</p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <div className="flex items-center justify-between text-xs text-white/60 mb-3 font-mono">
-                      <span>NET CASH OUTFLOW</span>
-                      <Wallet className="size-4 text-sky-400"/>
-                    </div>
-                    <div className="text-3xl font-semibold text-white">{profile.symbol}9,40,000</div>
-                    <p className="mt-2 text-xs text-sky-300 font-mono">Due on 20th of next month</p>
-                  </div>
-
-                  <div className="lg:col-span-3 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                    <h3 className="text-sm font-semibold text-white mb-3">Reconciliation Status</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
-                      <div className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300">
-                        <p className="text-[11px] text-emerald-400">GSTR-1 DRAFT</p>
-                        <p className="mt-1 text-sm font-bold text-white">Reconciled & Ready</p>
-                      </div>
-                      <div className="p-3.5 rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
-                        <p className="text-[11px] text-cyan-400">GSTR-2B MATCH</p>
-                        <p className="mt-1 text-sm font-bold text-white">56 / 56 Matched</p>
-                      </div>
-                      <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300">
-                        <p className="text-[11px] text-amber-400">SUPPLIER DEVIATIONS</p>
-                        <p className="mt-1 text-sm font-bold text-white">0 Flags Detected</p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>)}
-
-              {activeWorkspaceTab === "documents" && (<motion.div key="documents-tab" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="p-6 sm:p-8 space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <div>
-                      <h3 className="text-sm font-semibold text-white">AI OCR Vault Queue</h3>
-                      <p className="text-xs text-white/50">Sub-second document parsing with 99.8% precision</p>
-                    </div>
-                    <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                      All Parsed (142 Docs)
-                    </span>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {[
-                { name: "Vendor_Tax_Invoice_Industrial_Equipment.pdf", size: "1.4 MB", confidence: "99.9%", time: "1.2s", status: "Extracted" },
-                { name: "AWS_Cloud_Services_INV88219.pdf", size: "840 KB", confidence: "100%", time: "0.8s", status: "Extracted" },
-                { name: "HDFC_Current_Account_Stmt_Aug2026.pdf", size: "3.2 MB", confidence: "99.7%", time: "1.8s", status: "Reconciled" },
-            ].map((doc, i) => (<div key={i} className="flex items-center justify-between p-3.5 rounded-xl border border-white/10 bg-white/[0.03] text-xs">
-                        <div className="flex items-center gap-3">
-                          <FileText className="size-4 text-sky-400"/>
-                          <div>
-                            <p className="font-medium text-white">{doc.name}</p>
-                            <p className="text-[10px] text-white/50 font-mono">{doc.size} · Parsed in {doc.time}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-4">
-                          <span className="font-mono text-emerald-400 text-[11px]">{doc.confidence} match</span>
-                          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-mono bg-white/10 text-white">
-                            {doc.status}
-                          </span>
-                        </div>
-                      </div>))}
-                  </div>
-                </motion.div>)}
-
-              {activeWorkspaceTab === "ca" && (<motion.div key="ca-tab" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="p-6 sm:p-8 space-y-5">
-                  <div className="rounded-2xl border border-purple-500/20 bg-purple-500/10 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <div className="size-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
-                        <ShieldCheck className="size-6"/>
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-semibold text-white">Chartered Accountant Audit Stamp</h4>
-                        <p className="text-xs text-purple-200">ICAI Membership #512398 · Firm Regn #018242N</p>
-                      </div>
-                    </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                      ✓ Audit Approved
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-                      <span className="text-white/50 text-[10px]">AUDITOR OBSERVATION</span>
-                      <p className="mt-1 text-white font-sans text-xs leading-relaxed">
-                        "All inward tax credits for August 2026 reconciled against government GSTR-2B inward ledgers. No unvouched claims identified."
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-                      <span className="text-white/50 text-[10px]">STATUTORY SIGN-OFF</span>
-                      <p className="mt-1 text-white font-sans text-xs leading-relaxed">
-                        "Eligible for 1-click filing. Final statutory return digitally signed with Class-3 DSC."
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>)}
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* CHAPTER 04: ASK PRAVA INTERACTIVE AI CO-PILOT */}
-      {/* ========================================================================= */}
-      <section id="copilot" className="relative py-24 sm:py-32 border-t border-white/[0.08] bg-[#05070a]">
-        <div className="container max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Narrative */}
-            <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-mono uppercase tracking-widest text-white/80">
-                <Bot className="size-3 text-white"/>
-                Financial AI Co-Pilot
-              </div>
-              <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl sm:text-5xl font-normal text-white mt-4 leading-tight">
-                Ask anything. <br />
-                <em className="italic">Get ledger-proven answers.</em>
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/70">
-                Forget downloading CSVs and building pivot tables. Ask Prava reasons directly over your double-entry accounting records, tax draft schedules, and supplier invoices.
-              </p>
-
-              {/* Suggested Quick Questions */}
-              <div className="mt-8 space-y-2.5">
-                <p className="text-xs font-mono uppercase tracking-wider text-white/50 mb-2">Suggested queries:</p>
-                {interactivePrompts.map((p, i) => (<button key={i} onClick={() => {
-                setActivePromptIdx(i);
-                setCustomAnswer(null);
-            }} className={`w-full text-left rounded-xl p-3 text-xs transition-all border ${activePromptIdx === i && !customAnswer
-                ? "bg-white/10 border-white/30 text-white font-medium"
-                : "bg-white/[0.02] border-white/[0.06] text-white/60 hover:text-white hover:bg-white/[0.05]"}`}>
-                    "{p.query}"
-                  </button>))}
-              </div>
-            </div>
-
-            {/* Right Interactive AI Window */}
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-white/15 bg-white/[0.03] backdrop-blur-2xl shadow-2xl overflow-hidden p-6 sm:p-8">
-                <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                  <div className="flex items-center gap-2.5">
-                    <span className="size-8 rounded-xl bg-white/10 flex items-center justify-center">
-                      <Sparkles className="size-4 text-white"/>
-                    </span>
-                    <div>
-                      <h4 className="text-xs font-semibold text-white">Ask Prava Financial Assistant</h4>
-                      <p className="text-[10px] font-mono text-white/50">Gemini 3.0 Flash · Real-time ledger grounding</p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    ONLINE
-                  </span>
-                </div>
-
-                {/* Question & Answer Box */}
-                <div className="my-6 space-y-4">
-                  <div className="flex gap-3 items-start">
-                    <div className="size-7 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-[11px] font-bold">
-                      YOU
-                    </div>
-                    <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 text-xs text-white">
-                      {customQuestion && customAnswer ? customQuestion : interactivePrompts[activePromptIdx].query}
-                    </div>
-                  </div>
-
-                  <div className="flex gap-3 items-start">
-                    <div className="size-7 rounded-full bg-white text-black flex items-center justify-center shrink-0 font-bold text-[11px]">
-                      AI
-                    </div>
-                    <div className="rounded-2xl bg-white/10 border border-white/15 p-4 text-xs text-white/90 leading-relaxed shadow-lg">
-                      {isTyping ? (<div className="flex items-center gap-2 text-white/60">
-                          <RotateCw className="size-3.5 animate-spin"/>
-                          <span>Analyzing accounting ledgers and tax schedules…</span>
-                        </div>) : (<>
-                          <p>{customAnswer ? customAnswer : interactivePrompts[activePromptIdx].answer}</p>
-                          <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-mono text-white/50">Sources:</span>
-                            {(customAnswer
-                ? ["Sales Invoices 2026", "Bank Statements"]
-                : interactivePrompts[activePromptIdx].sources).map((src) => (<span key={src} className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-white/80 border border-white/10">
-                                {src}
-                              </span>))}
-                          </div>
-                        </>)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Input Form */}
-                <form onSubmit={handleCustomAsk} className="flex gap-2 pt-2 border-t border-white/10">
-                  <input type="text" value={customQuestion} onChange={(e) => setCustomQuestion(e.target.value)} placeholder="Ask about revenue, taxes, overdue invoices, expenses..." className="flex-1 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-2.5 text-xs text-white placeholder:text-white/40 outline-none focus:border-white/30"/>
-                  <button type="submit" className="rounded-xl bg-white text-black px-4 py-2.5 text-xs font-semibold hover:bg-white/90 transition-colors flex items-center gap-1.5">
-                    <Send className="size-3.5"/>
-                    <span>Ask</span>
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* CHAPTER 05: CHARTERED ACCOUNTANT VERIFICATION HUB */}
-      {/* ========================================================================= */}
-      <section id="ca-hub" className="relative py-24 sm:py-32 border-t border-white/[0.08] bg-[#070a0e]">
-        <div className="container max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-mono uppercase tracking-widest text-white/80">
-              <Scale className="size-3 text-purple-400"/>
-              Human-in-the-Loop Verification
-            </div>
-            <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl sm:text-5xl font-normal text-white mt-4">
-              Certified CA review. <em className="italic">Built in.</em>
-            </h2>
-            <p className="mt-3 text-sm text-white/70 leading-relaxed">
-              Software shouldn't replace statutory accountability. Prava pairs every workspace with licensed Chartered Accountants who review schedules before filing.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7 backdrop-blur-xl">
-              <div className="size-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-5 text-purple-400">
-                <ShieldCheck className="size-5"/>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-2">ICAI Membership Validation</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                All reviewing professionals are verified with active institute registration numbers and direct credential audit trails.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7 backdrop-blur-xl">
-              <div className="size-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 text-emerald-400">
-                <FileCheck2 className="size-5"/>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-2">Two-Factor Approval Protocol</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                No tax return or statutory schedule can be submitted without explicit two-man review: business owner approval plus CA sign-off.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-7 backdrop-blur-xl">
-              <div className="size-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5 text-blue-400">
-                <Lock className="size-5"/>
-              </div>
-              <h3 className="text-base font-semibold text-white mb-2">Immutable Audit Logging</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                Every calculation, document review, and approval observation is cryptographically logged with timestamps and user IDs.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* CHAPTER 06: CALL TO ACTION FOOTER */}
-      {/* ========================================================================= */}
-      <footer className="relative py-20 border-t border-white/10 bg-black overflow-hidden">
-        <div className="container max-w-7xl mx-auto px-6 sm:px-10 text-center relative z-10">
-          <PravaMark />
-          <h2 className="font-['Playfair_Display',Georgia,serif] text-4xl sm:text-5xl font-normal text-white mt-6">
-            Ready to upgrade <em className="italic">your business OS?</em>
-          </h2>
-          <p className="mt-3 text-sm text-white/70 max-w-md mx-auto">
-            Join thousands of fast-growing businesses managing their financials with modern elegance and certified peace of mind.
-          </p>
-
-          <div className="mt-8 flex justify-center">
-            <button onClick={begin} className="rounded-2xl bg-white text-black hover:bg-white/90 px-8 py-3.5 text-sm font-semibold transition-all shadow-[0_0_35px_rgba(255,255,255,0.3)] flex items-center gap-2">
-              <span>Launch Workspace</span>
-              <ArrowRight className="size-4"/>
+              <a className="signin" href="/login">Sign in</a>
+              <a className="enroll" href="/login">Sign up</a>
+            </nav>
+            <button
+              ref={burgerRef}
+              className="burger"
+              type="button"
+              aria-label={open ? "Close navigation" : "Open navigation"}
+              aria-expanded={open}
+              aria-controls="site-nav"
+              onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}
+            >
+              <span></span><span></span><span></span>
             </button>
           </div>
+        </header>
 
-          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 font-mono">
-            <p>© 2026 Prava Systems Inc. All rights reserved.</p>
-            <div className="flex gap-6 mt-4 sm:mt-0">
-              <a href="#pipeline" className="hover:text-white transition-colors">Architecture</a>
-              <a href="#pulse" className="hover:text-white transition-colors">Pulse</a>
-              <a href="#ca-hub" className="hover:text-white transition-colors">Chartered Accountants</a>
-              <a href="#copilot" className="hover:text-white transition-colors">Ask Prava AI</a>
-            </div>
+        <div className="copy">
+          <div className="col eyebrow"><span className="ent-mask"><span className="ent-line">{P.step}</span></span></div>
+          <h1 className="col title"><span className="ent-mask"><span className="ent-line">{P.name}</span></span></h1>
+          <div className="col rule"><span></span></div>
+          <p className="col lede">{P.lede}</p>
+          <ul className="col facts">
+            {P.facts.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <div className="col cta">
+            {slot("l", left)}
+            {slot("r", right)}
+            <a href="/login">GET STARTED</a>
+            <span className="label label-l">{PILLARS[left].name}</span>
+            <span className="label label-r">{PILLARS[right].name}</span>
           </div>
         </div>
-      </footer>
-    </div>);
+      </div>
+
+      {(phase === "intro" || phase === "enter") && (
+        <section className="intro" aria-label="What is Prava" onClick={enter}>
+          <span className="intro-logo" aria-hidden="true">prava<i>.</i></span>
+          <div className="intro-body">
+            <p className="intro-eyebrow">WHAT IS PRAVA</p>
+            <h1>Finance and tax, handled.</h1>
+            <span className="intro-rule" aria-hidden="true" />
+            <p className="intro-lede">
+              An AI finance and tax platform for Indian businesses. Upload your documents, see your GST
+              worked out, and have a real Chartered Accountant sign off before anything is filed.
+            </p>
+            <ul className="intro-pillars">
+              {INTRO_PILLARS.map(([name, line]) => (
+                <li key={name}><b>{name}</b><span>{line}</span></li>
+              ))}
+            </ul>
+            <button type="button" className="intro-cta">EXPLORE PRAVA</button>
+            <span className="intro-hint">or click anywhere</span>
+          </div>
+        </section>
+      )}
+
+      <div className="veil" aria-hidden="true" />
+    </div>
+  );
 }
+
+// The hero's stylesheet, scoped to .se instead of :root so nothing leaks past this page.
+// html/body rules are safe here: the <style> unmounts with the page.
+const CSS = `
+.se, .se *, .se *::before, .se *::after{box-sizing:border-box;margin:0;padding:0}
+.se{
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-logo:'Poppins',sans-serif;
+  --dw:1353;--dh:1163;--gutter:25;
+  --u:max(min(.72px, calc(100vh / 700)), min(calc(100vw / 1353), calc(100vh / 1163)));
+  --dh-px:calc(1163 * var(--u));
+  --vshift:calc(max(0px, (100vh - var(--dh-px))) * .42);
+  --ink:#ffffff;--cyan:#79dce8;
+  --rule:rgba(255,255,255,.22);--btn-ink:#071227;
+  --glass:rgba(9,21,42,.42);--glass-line:rgba(255,255,255,.13);
+}
+@supports (height:100dvh){
+  .se{
+    --u:max(min(.72px, calc(100dvh / 700)), min(calc(100vw / 1353), calc(100dvh / 1163)));
+    --vshift:calc(max(0px, (100dvh - var(--dh-px))) * .42);
+  }
+}
+html,body{height:100%}
+body{background:#04101f;color:#fff;font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;overflow:hidden}
+.se{color:var(--ink);font-family:var(--font-body)}
+
+/* clip, not just hidden: the side planets overhang the edge, and a hidden box can
+   still be scrolled by focus, which slid the whole hero sideways on phones. */
+.stage{position:fixed;inset:0;overflow:hidden;overflow:clip;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.ui{position:absolute;inset:0;z-index:3}
+
+.sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .22s linear}
+.sky video.is-active{opacity:1}
+@media (prefers-reduced-motion:reduce){ .sky video{display:none} }
+
+.planet{position:absolute;z-index:-1;padding:0;border:0;background:none;
+  -webkit-appearance:none;appearance:none;line-height:0;cursor:pointer;
+  pointer-events:auto;
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.planet img{display:none;width:100%;height:auto}
+.planet img.is-shown{display:block}
+.planet:hover{transform:scale(1.045)}
+.planet:active{transform:scale(.99)}
+.planet-l{width:calc(143 * var(--u));left:calc(-69.5 * var(--u));top:calc(-38.3 * var(--u))}
+.planet-r{width:calc(143 * var(--u));right:calc(-64.7 * var(--u));top:calc(-40.6 * var(--u))}
+@media (prefers-reduced-motion:reduce){
+  .planet{transition:none} .planet:hover,.planet:active{transform:none} }
+
+.copy{position:absolute;inset:0;transform:translateY(var(--vshift));pointer-events:none}
+.copy a{pointer-events:auto}
+.col{position:absolute;left:0;right:calc(var(--gutter) * var(--u));text-align:center}
+
+/* Nav: wordmark left, the pages in a centred glass pill, account actions right.
+   No rule underneath: the sky runs straight up to the top edge. */
+.navbar{position:absolute;top:0;left:0;right:0;z-index:6;height:calc(96 * var(--u))}
+.navrow{position:absolute;left:calc(32 * var(--u));right:calc(32 * var(--u));top:0;
+  height:calc(96 * var(--u));display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-logo);font-weight:600;font-size:calc(21 * var(--u));
+  letter-spacing:calc(-0.2 * var(--u));line-height:1;color:#fff;text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;color:#34d399}
+.burger{display:none;position:relative;width:calc(46 * var(--u));height:calc(46 * var(--u));
+  padding:0;border:0;background:none;cursor:pointer;flex-direction:column;
+  align-items:center;justify-content:center;gap:calc(6 * var(--u));flex:none}
+.burger span{display:block;width:calc(24 * var(--u));height:calc(2 * var(--u));
+  border-radius:calc(2 * var(--u));background:#fff;
+  transition:transform .28s cubic-bezier(.4,0,.2,1), opacity .18s linear}
+.navrow[data-open="true"] .burger span:nth-child(1){transform:translateY(calc(8 * var(--u))) rotate(45deg)}
+.navrow[data-open="true"] .burger span:nth-child(2){opacity:0}
+.navrow[data-open="true"] .burger span:nth-child(3){transform:translateY(calc(-8 * var(--u))) rotate(-45deg)}
+.links{display:flex;align-items:center;gap:calc(6 * var(--u))}
+.links-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;
+  gap:calc(2 * var(--u));padding:calc(5 * var(--u));border-radius:calc(999 * var(--u));
+  background:var(--glass);border:calc(1 * var(--u)) solid var(--glass-line);
+  -webkit-backdrop-filter:blur(calc(16 * var(--u)));backdrop-filter:blur(calc(16 * var(--u)))}
+.links a{display:flex;align-items:center;height:calc(40 * var(--u));padding:0 calc(18 * var(--u));
+  border-radius:calc(999 * var(--u));font-size:calc(15.5 * var(--u));font-weight:500;line-height:1;
+  color:rgba(255,255,255,.72);text-decoration:none;white-space:nowrap;
+  transition:color .15s ease, background-color .15s ease}
+.links a:hover{color:#fff}
+.links-mid a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+.links a.enroll{margin-left:calc(4 * var(--u));padding:0 calc(22 * var(--u));font-weight:600;color:var(--btn-ink);
+  background:linear-gradient(180deg,#ffffff 0%,#d8ecfe 9%,#dceefe 72%,#f4f9ff 100%);
+  box-shadow:0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(255,255,255,.2),
+             inset 0 0 0 calc(1.5 * var(--u)) rgba(255,255,255,.92)}
+.links a.enroll:hover{color:var(--btn-ink);filter:brightness(1.04)}
+
+/* Hero copy: one compact block that ends well above the Earth's limb (~660u),
+   so the planet animation is never covered. */
+.eyebrow{top:calc(150 * var(--u));font-size:calc(15 * var(--u));font-weight:600;line-height:1;
+  letter-spacing:calc(6 * var(--u));text-indent:calc(6 * var(--u));color:rgba(255,255,255,.7)}
+h1.title{top:calc(180 * var(--u));font-family:var(--font-serif);font-weight:400;
+  font-size:calc(120 * var(--u));line-height:1;letter-spacing:calc(-1.5 * var(--u));color:#fff}
+.rule{top:calc(318 * var(--u));height:calc(3 * var(--u));font-size:0;line-height:0}
+.rule span{display:inline-block;vertical-align:top;width:calc(64 * var(--u));
+  height:100%;border-radius:calc(1.5 * var(--u));background:var(--cyan)}
+p.lede{top:calc(342 * var(--u));font-size:calc(19 * var(--u));font-weight:400;
+  line-height:calc(28 * var(--u));color:rgba(255,255,255,.92)}
+.facts{top:calc(386 * var(--u));list-style:none;display:flex;justify-content:center;align-items:center;
+  font-size:calc(14.5 * var(--u));line-height:1;color:rgba(255,255,255,.6)}
+.facts li{display:flex;align-items:center}
+.facts li + li::before{content:"";width:calc(1 * var(--u));height:calc(13 * var(--u));
+  background:rgba(255,255,255,.25);margin:0 calc(16 * var(--u))}
+
+.cta{top:calc(440 * var(--u));height:calc(66 * var(--u));isolation:isolate}
+.cta a,.intro-cta{display:inline-flex;align-items:center;justify-content:center;
+  width:calc(216 * var(--u));height:calc(66 * var(--u));border-radius:calc(33 * var(--u));
+  font-size:calc(15 * var(--u));font-weight:600;letter-spacing:calc(1.2 * var(--u));text-indent:calc(1.2 * var(--u));
+  line-height:1;color:var(--btn-ink);text-decoration:none;padding-top:calc(1 * var(--u));
+  background:linear-gradient(180deg,#ffffff 0%,#d6e8f8 4%,#d9ecfe 72%,#ffffff 100%);
+  box-shadow:0 calc(10 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) rgba(255,255,255,.50),
+             0 0 calc(26 * var(--u)) rgba(255,255,255,.18),
+             inset 0 0 0 calc(2 * var(--u)) rgba(255,255,255,.9)}
+.label{position:absolute;top:calc(33 * var(--u));font-family:var(--font-serif);text-transform:uppercase;
+  font-weight:400;font-size:calc(19 * var(--u));letter-spacing:calc(4.6 * var(--u));
+  line-height:1;color:#fff;white-space:nowrap}
+.label.label-l{left:calc(111 * var(--u))}
+.label.label-r{right:calc(104 * var(--u))}
+
+.links a:focus-visible,.cta a:focus-visible,.logo:focus-visible,.intro-cta:focus-visible{
+  outline:calc(2 * var(--u)) solid var(--cyan);outline-offset:calc(3 * var(--u))}
+.planet:focus-visible{outline:calc(2 * var(--u)) solid var(--cyan);
+  outline-offset:calc(6 * var(--u));border-radius:50%}
+
+/* A) Nav collapse: the same links re-compose into a panel */
+@media (max-width:1030px), (max-height:620px){
+  .navrow{left:calc(25 * var(--u));right:calc(25 * var(--u))}
+  .burger{display:flex}
+  .links{position:absolute;top:calc(96 * var(--u));right:0;z-index:5;
+    width:min(calc(324 * var(--u)), calc(100vw - 50 * var(--u)));
+    flex-direction:column;align-items:stretch;gap:0;padding:calc(12 * var(--u));
+    border-radius:calc(20 * var(--u));background:rgba(9,21,42,.84);
+    -webkit-backdrop-filter:blur(calc(18 * var(--u)));backdrop-filter:blur(calc(18 * var(--u)));
+    border:calc(1 * var(--u)) solid rgba(255,255,255,.14);
+    box-shadow:0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(2,8,20,.55);
+    opacity:0;visibility:hidden;transform:translateY(calc(-10 * var(--u)));
+    transition:opacity .24s ease, transform .28s cubic-bezier(.4,0,.2,1), visibility .28s}
+  .navrow[data-open="true"] .links{opacity:1;visibility:visible;transform:none}
+  .links-mid{display:contents}
+  .links a{height:auto;justify-content:flex-start;padding:calc(14 * var(--u)) calc(16 * var(--u));
+    font-size:calc(19 * var(--u));border-radius:calc(12 * var(--u));color:rgba(255,255,255,.85)}
+  .links a.enroll{margin:calc(12 * var(--u)) 0 calc(2 * var(--u));height:calc(48 * var(--u));
+    justify-content:center;font-size:calc(18 * var(--u))}
+}
+
+/* B) Tablet: re-proportioned, not stacked */
+@media (min-width:580px) and (max-width:1030px) and (min-height:621px){
+  .se{--gutter:0;
+    --u:min(max(min(.85px, calc(100vh / 780)), min(calc(100vw / 900), calc(100vh / 1163))), 1.15px);
+    --dh-px:calc(1120 * var(--u));
+    --vshift:calc(max(0px, (100vh - var(--dh-px))) * .38)}
+  @supports (height:100dvh){
+    .se{--u:min(max(min(.85px, calc(100dvh / 780)), min(calc(100vw / 900), calc(100dvh / 1163))), 1.15px);
+      --vshift:calc(max(0px, (100dvh - var(--dh-px))) * .38)}
+  }
+  p.lede{max-width:calc(620 * var(--u));margin-left:auto;margin-right:auto;text-wrap:pretty}
+  .label.label-r{right:calc(116 * var(--u))}
+}
+
+/* C) Phone: below the nav the interface flows */
+@media (max-width:579px), (max-height:620px){
+  .se{--gutter:0;
+    --u:max(min(.92px, calc(100vh / 620)), min(calc(100vw / 430), calc(100vh / 880)));
+    --dh-px:calc(880 * var(--u));
+    --vshift:calc(max(0px, (100vh - var(--dh-px))) * .34)}
+  @supports (height:100dvh){
+    .se{--u:max(min(.92px, calc(100dvh / 620)), min(calc(100vw / 430), calc(100dvh / 880)));
+      --vshift:calc(max(0px, (100dvh - var(--dh-px))) * .34)}
+  }
+  .navbar{height:calc(76 * var(--u))}
+  .navrow{left:calc(24 * var(--u));right:calc(24 * var(--u));height:calc(74 * var(--u))}
+  .links{top:calc(84 * var(--u))}
+  .copy{top:calc(76 * var(--u));display:flex;flex-direction:column;align-items:center;
+    padding:calc(48 * var(--u)) calc(26 * var(--u)) 0}
+  .col{position:static;width:100%;right:auto}
+  .eyebrow{font-size:calc(13 * var(--u));letter-spacing:calc(5 * var(--u));text-indent:calc(5 * var(--u))}
+  h1.title{font-size:calc(80 * var(--u));margin-top:calc(12 * var(--u))}
+  .rule{margin-top:calc(18 * var(--u))}
+  .rule span{width:calc(56 * var(--u))}
+  p.lede{margin-top:calc(16 * var(--u));font-size:calc(16 * var(--u));
+    line-height:calc(25 * var(--u));max-width:calc(380 * var(--u));text-wrap:balance}
+  .facts{margin-top:calc(14 * var(--u));flex-wrap:wrap;gap:calc(8 * var(--u)) calc(14 * var(--u));
+    font-size:calc(13 * var(--u));max-width:calc(360 * var(--u));margin-left:auto;margin-right:auto}
+  .facts li + li::before{display:none}
+  .cta{top:auto;margin-top:calc(28 * var(--u));height:calc(60 * var(--u));position:relative}
+  .cta a{width:calc(190 * var(--u));height:calc(60 * var(--u));border-radius:calc(30 * var(--u))}
+  .label{top:50%;transform:translateY(-50%);font-size:calc(16 * var(--u));
+    letter-spacing:calc(4 * var(--u))}
+  .label.label-l{left:calc(56 * var(--u))}
+  .label.label-r{right:calc(60 * var(--u))}
+  .planet-l{width:calc(89 * var(--u));left:calc(-44.5 * var(--u));top:calc(-17 * var(--u))}
+  .planet-r{width:calc(89 * var(--u));right:calc(-44.5 * var(--u));top:calc(-18.3 * var(--u))}
+}
+
+/* E) Short */
+@media (max-height:620px){
+  .se{--u:max(min(.85px, calc(100vh / 470)), min(calc(100vw / 640), calc(100vh / 560)));
+    --dh-px:calc(560 * var(--u));--vshift:0px}
+  .copy{padding-top:calc(22 * var(--u))}
+  h1.title{font-size:calc(64 * var(--u));margin-top:calc(8 * var(--u))}
+  .rule{margin-top:calc(12 * var(--u))}
+  p.lede{margin-top:calc(10 * var(--u))}
+  .facts{margin-top:calc(10 * var(--u))}
+  .cta{margin-top:calc(18 * var(--u))}
+  .label{top:50%;transform:translateY(-50%);font-size:calc(15 * var(--u))}
+  .label.label-l{left:calc(58 * var(--u))}
+  .label.label-r{right:calc(58 * var(--u))}
+}
+@media (min-width:821px) and (max-height:660px){ .copy{transform:none} }
+
+/* F) Narrow phone: declared last so it wins inside tier E */
+@media (max-width:500px){
+  .label{top:calc(100% + 30 * var(--u));transform:none;font-size:calc(15 * var(--u))}
+  .label.label-l{left:calc(6 * var(--u))}
+  .label.label-r{right:calc(6 * var(--u))}
+}
+
+@media (prefers-reduced-motion:reduce){ .links,.links a,.burger span{transition:none} }
+
+/* Entrance: draw, reveal, rise, settle, fade */
+@keyframes ent-reveal{from{transform:translateY(115%)}to{transform:translateY(0)}}
+@keyframes ent-rise{from{opacity:0;transform:translateY(var(--rise,10px))}to{opacity:1;transform:none}}
+@keyframes ent-settle{from{opacity:0;transform:translateY(var(--rise,8px)) scale(.965)}to{opacity:1;transform:none}}
+@keyframes ent-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ent-fade{from{opacity:0}to{opacity:1}}
+
+.anim{--e-expo:cubic-bezier(.16,1,.3,1);--e-quint:cubic-bezier(.22,1,.36,1);--e-slow:cubic-bezier(.4,0,.2,1)}
+.ent-mask,.ent-line{display:block}
+.anim .ent-mask{overflow:hidden;padding-top:.18em;margin-top:-.18em}
+.anim .ent-line{transform:translateY(115%);will-change:transform}
+.anim .rule span{transform:scaleX(0)}
+.anim .logo,.anim .links-mid,.anim .links a,.anim .burger,.anim p.lede,.anim .facts,
+.anim .label,.anim .cta a,.anim .sky{opacity:0}
+.anim .sky{will-change:opacity}
+
+.anim.play .sky{animation:ent-fade 1.6s var(--e-slow) .25s both}
+.anim.play .logo{--rise:calc(8 * var(--u));animation:ent-rise .6s var(--e-quint) .2s both}
+.anim.play .links-mid{animation:ent-fade .5s var(--e-quint) .22s both}
+.anim.play .links a{--rise:calc(8 * var(--u));animation:ent-rise .55s var(--e-quint) both}
+.anim.play .links-mid a:nth-child(1){animation-delay:.26s}
+.anim.play .links-mid a:nth-child(2){animation-delay:.31s}
+.anim.play .links-mid a:nth-child(3){animation-delay:.36s}
+.anim.play .links a.signin{animation-delay:.41s}
+.anim.play .links a.enroll,.anim.play .burger{--rise:calc(8 * var(--u));animation:ent-settle .6s var(--e-quint) .46s both}
+.anim.play .eyebrow .ent-line{animation:ent-reveal .75s var(--e-expo) .3s both}
+.anim.play h1.title .ent-line{animation:ent-reveal .95s var(--e-expo) .44s both}
+.anim.play .rule span{animation:ent-draw .65s var(--e-expo) .78s both}
+.anim.play p.lede{--rise:calc(12 * var(--u));animation:ent-rise .7s var(--e-quint) .86s both}
+.anim.play .facts{--rise:calc(10 * var(--u));animation:ent-rise .7s var(--e-quint) .96s both}
+.anim.play .label.label-l{--rise:calc(8 * var(--u));animation:ent-rise .6s var(--e-quint) 1.04s both}
+.anim.play .label.label-r{--rise:calc(8 * var(--u));animation:ent-rise .6s var(--e-quint) 1.1s both}
+.anim.play .cta a{--rise:calc(8 * var(--u));animation:ent-settle .7s var(--e-quint) 1.14s both}
+
+/* ── Camera: the sky is the camera. Anchored at the bottom, where the Earth is. ── */
+.sky{transform-origin:50% 100%;transition:transform 2.1s cubic-bezier(.62,.04,.22,1)}
+.is-intro .sky{transform:scale(2.6)}
+.is-intro .ui{visibility:hidden}
+
+/* Intro -> hero: the hero entrance runs over the pull-back, and the sky is
+   already showing, so it skips its own fade. The side planets drift in last. */
+.from-intro.anim .sky{opacity:1}
+.from-intro.anim.play .sky{animation:none}
+.from-intro.anim .planet{opacity:0}
+.from-intro.anim.play .planet{animation:ent-fade .9s var(--e-slow) .7s both}
+
+/* ── Intro: what Prava is ── */
+.intro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:calc(96 * var(--u)) calc(32 * var(--u)) calc(56 * var(--u));
+  text-align:center;cursor:pointer;
+  background:radial-gradient(120% 90% at 50% 45%, rgba(4,16,31,.5), rgba(4,16,31,.9) 72%);
+  transition:opacity .7s ease .15s}
+.intro-logo{position:absolute;top:calc(37 * var(--u));left:calc(32 * var(--u));
+  font-family:var(--font-logo);font-weight:600;font-size:calc(21 * var(--u));
+  letter-spacing:calc(-0.2 * var(--u));line-height:1;color:#fff;transition:opacity .4s ease}
+.intro-logo i{font-style:normal;color:#34d399}
+.intro-body{display:flex;flex-direction:column;align-items:center;max-width:calc(860 * var(--u));
+  transition:opacity .5s ease, transform .8s cubic-bezier(.4,0,.2,1)}
+.intro-eyebrow{font-size:calc(15 * var(--u));font-weight:600;line-height:1;
+  letter-spacing:calc(6 * var(--u));text-indent:calc(6 * var(--u));color:rgba(255,255,255,.7)}
+.intro h1{margin-top:calc(24 * var(--u));font-family:var(--font-serif);font-weight:400;
+  font-size:calc(96 * var(--u));line-height:1.02;letter-spacing:calc(-1 * var(--u));color:#fff;
+  overflow-wrap:break-word;min-width:0}
+.intro-rule{display:block;margin-top:calc(28 * var(--u));width:calc(64 * var(--u));
+  height:calc(3 * var(--u));border-radius:calc(1.5 * var(--u));background:var(--cyan)}
+.intro-lede{margin-top:calc(24 * var(--u));max-width:calc(600 * var(--u));
+  font-size:calc(19 * var(--u));line-height:calc(29 * var(--u));color:rgba(255,255,255,.88);text-wrap:pretty}
+.intro-pillars{list-style:none;width:100%;max-width:calc(800 * var(--u));margin-top:calc(40 * var(--u));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.intro-pillars li{padding:0 calc(22 * var(--u))}
+.intro-pillars li + li{border-left:calc(1 * var(--u)) solid var(--rule)}
+.intro-pillars b{display:block;font-family:var(--font-serif);font-weight:400;text-transform:uppercase;
+  font-size:calc(20 * var(--u));letter-spacing:calc(4 * var(--u));text-indent:calc(4 * var(--u));line-height:1;color:#fff}
+.intro-pillars span{display:block;margin-top:calc(10 * var(--u));font-size:calc(14.5 * var(--u));
+  line-height:calc(21 * var(--u));color:rgba(255,255,255,.62)}
+.intro-cta{margin-top:calc(44 * var(--u));border:0;cursor:pointer;font-family:inherit}
+.intro-hint{margin-top:calc(14 * var(--u));font-size:calc(13.5 * var(--u));line-height:1;color:rgba(255,255,255,.45)}
+
+.is-enter .intro{opacity:0;pointer-events:none}
+.is-enter .intro-body{opacity:0;transform:translateY(calc(-18 * var(--u))) scale(.985)}
+.is-enter .intro-logo{opacity:0}
+
+@media (max-width:579px), (max-height:620px){
+  .intro{padding:calc(92 * var(--u)) calc(24 * var(--u)) calc(32 * var(--u))}
+  .intro-logo{top:calc(30 * var(--u));left:calc(24 * var(--u))}
+  .intro-eyebrow{font-size:calc(13 * var(--u));letter-spacing:calc(5 * var(--u));text-indent:calc(5 * var(--u))}
+  .intro h1{margin-top:calc(16 * var(--u));font-size:calc(52 * var(--u))}
+  .intro-rule{margin-top:calc(18 * var(--u));width:calc(56 * var(--u))}
+  .intro-lede{margin-top:calc(18 * var(--u));font-size:calc(16 * var(--u));line-height:calc(25 * var(--u))}
+  .intro-pillars{margin-top:calc(26 * var(--u))}
+  .intro-pillars li{padding:0 calc(6 * var(--u))}
+  .intro-pillars b{font-size:calc(14 * var(--u));letter-spacing:calc(2.6 * var(--u));text-indent:calc(2.6 * var(--u))}
+  .intro-pillars span{display:none}
+  .intro-cta{margin-top:calc(30 * var(--u));width:calc(200 * var(--u));height:calc(60 * var(--u));border-radius:calc(30 * var(--u))}
+}
+@media (max-height:620px){
+  .intro h1{font-size:calc(44 * var(--u))}
+  .intro-lede{max-width:calc(560 * var(--u))}
+  .intro-cta{margin-top:calc(20 * var(--u))}
+}
+
+/* ── Hero -> sign-in: dive into the Earth, then fade to the colour login opens on ── */
+.veil{position:absolute;inset:0;z-index:8;background:#04101f;opacity:0;pointer-events:none}
+.is-leave .veil{opacity:1;transition:opacity .45s ease .32s}
+.is-leave .ui{opacity:0;transition:opacity .3s ease}
+.is-leave .sky{transform:scale(1.5);transition:transform .85s cubic-bezier(.5,0,.75,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .sky,.intro,.intro-body,.intro-logo,.veil,.is-leave .sky,.is-leave .veil{transition:none}
+}
+`;

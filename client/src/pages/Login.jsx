@@ -1,5 +1,4 @@
-import { PravaMark } from "@/components/PravaMark";
-import { ElectricHorizonBackground } from "@/components/ElectricHorizonBackground";
+import { EARTH_CLIP } from "@/lib/scene";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,6 +33,51 @@ import { useLocation } from "wouter";
  * non-web client values) with "Error 401: invalid_client", so never hand a
  * bad value to GIS or to the authorization endpoint.
  */
+// The landing page dives into the Earth and fades to #04101f before navigating
+// here, so login opens on that colour, framed on the same close-up of the Earth.
+// The clip is 7.8 MB: it plays only on wider screens without Save-Data, where it is
+// usually already cached from the landing page. Everyone else gets the CSS limb glow.
+const wantsSceneVideo = () => {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  if (navigator.connection?.saveData) return false;
+  return !!window.matchMedia?.("(min-width: 768px)").matches;
+};
+
+const SCENE_CSS = `
+.lg{font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.lg-sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+  radial-gradient(150% 75% at 50% 132%, #0d3b66 0 49%, rgba(121,220,232,.55) 50.3%, rgba(46,120,200,.22) 53.5%, transparent 63%),
+  radial-gradient(90% 60% at 50% 0%, rgba(30,70,140,.25), transparent 70%),
+  #04101f}
+.lg-sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform-origin:50% 100%;opacity:0;transition:opacity .9s ease;
+  animation:lg-settle 3.2s cubic-bezier(.22,1,.36,1) both}
+.lg-sky video.on{opacity:1}
+@keyframes lg-settle{from{transform:scale(1.5)}to{transform:scale(1.32)}}
+.lg-shade{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,16,31,.72) 0%,rgba(4,16,31,.38) 40%,rgba(4,16,31,.55) 72%,rgba(4,16,31,.88) 100%)}
+.lg-veil{position:fixed;inset:0;z-index:50;background:#04101f;pointer-events:none;animation:lg-unveil .7s ease .05s both}
+@keyframes lg-unveil{from{opacity:1}to{opacity:0;visibility:hidden}}
+
+.lg-title{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.lg input:not([type=checkbox]):not([type=radio]){background-color:rgba(4,16,31,.55);
+  border-color:rgba(255,255,255,.14);border-radius:14px;color:#fff}
+.lg input:not([maxlength="6"]):not([type=checkbox]):not([type=radio]){font-family:inherit;font-size:15px}
+.lg input::placeholder{color:rgba(255,255,255,.38)}
+.lg input:focus-visible{border-color:rgba(121,220,232,.65);box-shadow:0 0 0 3px rgba(121,220,232,.16);outline:none}
+.lg button[type=submit]{border-radius:9999px;height:48px;font-weight:700;font-size:14px;letter-spacing:.01em;color:#071227;
+  background:linear-gradient(180deg,#ffffff 0%,#d6e8f8 4%,#d9ecfe 72%,#ffffff 100%);
+  box-shadow:0 8px 16px -8px rgba(255,255,255,.5),0 0 22px rgba(255,255,255,.14),inset 0 0 0 1.5px rgba(255,255,255,.9);
+  transition:transform .15s ease,filter .15s ease}
+.lg button[type=submit]:hover:not(:disabled){filter:brightness(1.04)}
+.lg button[type=submit]:active:not(:disabled){transform:scale(.99)}
+.lg button[type=submit]:focus-visible{outline:2px solid #79dce8;outline-offset:3px}
+/* iOS zooms into inputs under 16px */
+@media (max-width:640px){ .lg input:not([maxlength="6"]):not([type=checkbox]):not([type=radio]){font-size:16px} }
+@media (prefers-reduced-motion:reduce){ .lg-veil{display:none} .lg-sky video{animation:none;transition:none} }
+`;
+
 function normalizeGoogleClientId(raw) {
   const value = String(raw ?? "")
     .trim()
@@ -43,6 +87,8 @@ function normalizeGoogleClientId(raw) {
 }
 
 export default function Login() {
+  const [sceneVideo] = useState(wantsSceneVideo);
+  const [videoOn, setVideoOn] = useState(false);
   const [, setLocation] = useLocation();
 
   // Mode: "login" | "register" | "forgot"
@@ -367,7 +413,7 @@ export default function Login() {
                 size: "large",
                 width: 340,
                 text: "continue_with",
-                shape: "rectangular",
+                shape: "pill",
               });
               setGisLoaded(true);
             }
@@ -640,32 +686,48 @@ export default function Login() {
 
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#05070a] text-[#F3F4F6] [overflow-x:clip] selection:bg-white/20 selection:text-white">
-      <ElectricHorizonBackground variant="hero" />
+    <div className="lg relative flex min-h-screen flex-col bg-[#04101f] text-white [overflow-x:clip] selection:bg-white/20 selection:text-white">
+      <style>{SCENE_CSS}</style>
+      {/* The landing page's Earth, still close up from the dive */}
+      <div className="lg-sky" aria-hidden="true">
+        {sceneVideo && (
+          <video
+            ref={(v) => { if (v) { v.muted = true; v.defaultMuted = true; } }}
+            className={videoOn ? "on" : undefined}
+            src={EARTH_CLIP}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onPlaying={() => setVideoOn(true)}
+          />
+        )}
+      </div>
+      <div className="lg-shade" aria-hidden="true" />
+      <div className="lg-veil" aria-hidden="true" />
 
-      {/* Top Navbar */}
-      <header className="relative z-10 px-5 py-5 sm:px-8">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => setLocation("/")}
-            className="flex items-center gap-3 text-left transition-opacity hover:opacity-90 focus:outline-none"
+      {/* Top Navbar: the hero's wordmark and hairline, so the two pages read as one */}
+      <header className="relative z-10 px-5 sm:px-8">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4">
+          <a
+            href="/"
+            className="rounded-md font-['Poppins'] text-[17px] font-semibold leading-none tracking-[-0.01em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#79dce8]"
           >
-            <PravaMark size="md" inverse={true} />
-          </button>
+            prava<span className="text-emerald-400">.</span>
+          </a>
 
-          <nav className="flex items-center gap-1 text-[13px]">
-            <button
-              type="button"
-              onClick={() => setLocation("/")}
-              className="rounded-full px-3 py-1.5 text-slate-400 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
+          <nav className="flex items-center gap-1.5 text-[15px]">
+            <a
+              href="/"
+              className="rounded-full px-3 py-1.5 text-white/75 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#79dce8]"
             >
               Home
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => setLocation("/ca/login")}
-              className="rounded-full border border-white/10 px-3.5 py-1.5 text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
+              className="rounded-full border border-white/20 px-4 py-1.5 text-white/90 transition-colors duration-150 hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#79dce8]"
             >
               For accountants
             </button>
@@ -678,15 +740,15 @@ export default function Login() {
         <div className="w-full">
           {/* RIGHT SECTION — AUTHENTICATION CARD */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+            transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto w-full max-w-[420px]"
           >
-            <div className="relative rounded-3xl border border-white/[0.09] bg-[#070B14]/80 p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl sm:p-8">
+            <div className="relative rounded-[28px] border border-white/[0.14] bg-[rgba(9,21,42,0.62)] p-6 shadow-[0_24px_60px_rgba(2,8,20,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-9">
               {/* Mode Selector (When not in OTP step or forgot password steps) */}
               {loginStep === "credentials" && forgotStep === "request" && (
-                <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1">
+                <div className="mb-7 grid grid-cols-2 gap-1 rounded-full border border-white/[0.12] bg-[rgba(4,16,31,0.5)] p-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -694,7 +756,7 @@ export default function Login() {
                       setErrorMessage("");
                       setSuccessMessage("");
                     }}
-                    className={`relative rounded-lg py-2 text-xs font-medium transition-colors ${
+                    className={`relative rounded-full py-2.5 text-[13px] font-medium transition-colors ${
                       mode === "login" ? "text-[#05070a] font-semibold" : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -702,7 +764,7 @@ export default function Login() {
                       <motion.div
                         layoutId="auth-mode-pill"
                         transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                        className="absolute inset-0 rounded-full bg-white shadow-sm"
                       />
                     )}
                     <span className="relative z-10">Sign in</span>
@@ -714,7 +776,7 @@ export default function Login() {
                       setErrorMessage("");
                       setSuccessMessage("");
                     }}
-                    className={`relative rounded-lg py-2 text-xs font-medium transition-colors ${
+                    className={`relative rounded-full py-2.5 text-[13px] font-medium transition-colors ${
                       mode === "register" ? "text-[#05070a] font-semibold" : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -722,7 +784,7 @@ export default function Login() {
                       <motion.div
                         layoutId="auth-mode-pill"
                         transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                        className="absolute inset-0 rounded-full bg-white shadow-sm"
                       />
                     )}
                     <span className="relative z-10">Create account</span>
@@ -732,10 +794,10 @@ export default function Login() {
 
               {/* Card Header */}
               <div className="mb-6 text-center">
-                <h1 className="text-2xl font-semibold tracking-tight text-white">
+                <h1 className="lg-title text-[40px] leading-[1.05] text-white">
                   {cardTitle}
                 </h1>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-white/65">
                   {cardSubtitle}
                 </p>
               </div>
@@ -800,7 +862,7 @@ export default function Login() {
                       type="button"
                       onClick={handleGoogleSignIn}
                       disabled={googleLoginMutation.isPending}
-                      className="flex h-10 w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-xs font-medium text-white/90 transition-colors hover:border-white/[0.2] hover:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-sky-400/25 disabled:opacity-50"
+                      className="flex h-11 w-full items-center justify-center gap-2.5 rounded-full border border-white/[0.16] bg-[rgba(4,16,31,0.45)] px-4 text-[13px] font-medium text-white/90 transition-colors hover:border-white/[0.2] hover:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-sky-400/25 disabled:opacity-50"
                     >
                       <svg className="size-4 shrink-0" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
