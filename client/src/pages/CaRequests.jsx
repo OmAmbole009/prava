@@ -87,7 +87,7 @@ export default function CaRequests() {
               state === key ? "border-sky-500/40 bg-sky-500/[0.07]" : "border-slate-800/80 bg-[#0A0F16] hover:border-slate-700"
             }`}
           >
-            <p className="text-[11px] text-slate-400">{label}</p>
+            <p className="text-xs text-slate-400">{label}</p>
             <p className="mt-1.5 tabular-nums text-2xl font-semibold text-white">{counts[key] ?? 0}</p>
           </button>
         ))}
@@ -146,7 +146,7 @@ export default function CaRequests() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-100">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-xs text-slate-500">
                       {item.businessName || `Business #${item.businessId}`}
                       {item.taskId ? ` · task #${item.taskId}` : ""} · {String(item.type).replaceAll("_", " ")}
                     </p>
@@ -158,8 +158,8 @@ export default function CaRequests() {
                     </StatusBadge>
                   </div>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-[11px] leading-5 text-slate-300">{item.description}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-[11px] text-slate-500">
+                <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-300">{item.description}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-xs text-slate-500">
                   <span>Raised {formatDateTime(item.createdAt)}</span>
                   {item.resolvedAt ? <span className="text-emerald-300">Resolved {formatDateTime(item.resolvedAt)}</span> : null}
                   <Link
@@ -180,7 +180,7 @@ export default function CaRequests() {
         <DialogContent className="max-w-lg border-slate-800 bg-[#0A0F16] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">New client request</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               Only clients assigned to you can be selected. The business receives the request in its Action Center.
             </DialogDescription>
           </DialogHeader>
@@ -198,7 +198,7 @@ export default function CaRequests() {
             }}
           >
             <label className="block space-y-1">
-              <span className="text-[11px] font-semibold text-slate-300">Client</span>
+              <span className="text-xs font-semibold text-slate-300">Client</span>
               <select
                 value={form.businessId}
                 onChange={(event) => setForm((prev) => ({ ...prev, businessId: event.target.value }))}
@@ -214,7 +214,7 @@ export default function CaRequests() {
               </select>
             </label>
             <label className="block space-y-1">
-              <span className="text-[11px] font-semibold text-slate-300">Type</span>
+              <span className="text-xs font-semibold text-slate-300">Type</span>
               <select
                 value={form.type}
                 onChange={(event) => setForm((prev) => ({ ...prev, type: event.target.value }))}
@@ -226,7 +226,7 @@ export default function CaRequests() {
               </select>
             </label>
             <label className="block space-y-1">
-              <span className="text-[11px] font-semibold text-slate-300">Subject</span>
+              <span className="text-xs font-semibold text-slate-300">Subject</span>
               <Input
                 value={form.title}
                 onChange={(event) => setForm((prev) => ({ ...prev, title: event.target.value }))}
@@ -238,7 +238,7 @@ export default function CaRequests() {
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-[11px] font-semibold text-slate-300">Details</span>
+              <span className="text-xs font-semibold text-slate-300">Details</span>
               <Textarea
                 value={form.description}
                 onChange={(event) => setForm((prev) => ({ ...prev, description: event.target.value }))}
@@ -251,7 +251,7 @@ export default function CaRequests() {
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-[11px] font-semibold text-slate-300">Priority</span>
+              <span className="text-xs font-semibold text-slate-300">Priority</span>
               <select
                 value={form.priority}
                 onChange={(event) => setForm((prev) => ({ ...prev, priority: event.target.value }))}

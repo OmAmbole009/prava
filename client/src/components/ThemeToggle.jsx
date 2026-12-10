@@ -1,6 +1,6 @@
 import { useTheme } from "@/contexts/ThemeContext";
 import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Sparkles, Sun } from "lucide-react";
+import { Moon, MessagesSquare, Sun } from "lucide-react";
 export default function ThemeToggle({ className }) {
     const { theme, toggleTheme, switchable } = useTheme();
     const isDark = theme === "dark";
@@ -12,16 +12,16 @@ export default function ThemeToggle({ className }) {
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (<motion.div key="dark-icon" initial={{ rotate: -90, scale: 0.5, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: 90, scale: 0.5, opacity: 0 }} transition={{ type: "spring", stiffness: 400, damping: 20 }} className="flex items-center gap-1.5">
             <Moon className="size-3.5 text-sky-300 drop-shadow-[0_0_6px_rgba(56,189,248,0.6)]"/>
-            <span className="text-[11px] font-mono tracking-wide">Dark</span>
+            <span className="text-xs font-mono">Dark</span>
           </motion.div>) : (<motion.div key="light-icon" initial={{ rotate: 90, scale: 0.5, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: -90, scale: 0.5, opacity: 0 }} transition={{ type: "spring", stiffness: 400, damping: 20 }} className="flex items-center gap-1.5">
             <Sun className="size-3.5 text-amber-500 drop-shadow-[0_0_6px_rgba(245,158,11,0.6)]"/>
-            <span className="text-[11px] font-mono tracking-wide">Light</span>
+            <span className="text-xs font-mono">Light</span>
           </motion.div>)}
       </AnimatePresence>
 
       {/* Sparkle Burst indicator */}
       <span className="pointer-events-none absolute -right-1 -top-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Sparkles className="size-2.5 text-amber-400 dark:text-sky-300 animate-spin" style={{ animationDuration: "4s" }}/>
+        <MessagesSquare className="size-2.5 text-amber-400 dark:text-sky-300 animate-spin" style={{ animationDuration: "4s" }}/>
       </span>
     </motion.button>);
 }

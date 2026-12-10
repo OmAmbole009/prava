@@ -49,7 +49,7 @@ export default function ApprovalTimeline({ status }) {
                 {isFailure ? <X className="size-3" aria-hidden="true" /> : done ? <Check className="size-3" aria-hidden="true" /> : <Circle className="size-2.5" aria-hidden="true" />}
               </span>
               <span
-                className={`text-[11px] font-medium ${
+                className={`text-xs font-medium ${
                   isFailure
                     ? "text-red-600 dark:text-red-400"
                     : done || active

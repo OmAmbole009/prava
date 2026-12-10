@@ -73,29 +73,29 @@ export default function AdminOcrQueue() {
         {/* Metric Badges */}
         <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">Total Ingested</div>
+            <div className="text-xs font-semibold text-slate-500">Total Ingested</div>
             <div className="mt-1 text-xl font-semibold text-white">{stats.totalDocuments}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">In Flight</div>
+            <div className="text-xs font-semibold text-slate-500">In Flight</div>
             <div className="mt-1 text-xl font-semibold text-sky-400">
               {stats.queued + stats.processing}
             </div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">Needs Review</div>
+            <div className="text-xs font-semibold text-slate-500">Needs Review</div>
             <div className="mt-1 text-xl font-semibold text-amber-400">{stats.needsReview}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">Approved</div>
+            <div className="text-xs font-semibold text-slate-500">Approved</div>
             <div className="mt-1 text-xl font-semibold text-emerald-400">{stats.approved}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">Failed Extraction</div>
+            <div className="text-xs font-semibold text-slate-500">Failed Extraction</div>
             <div className="mt-1 text-xl font-semibold text-red-400">{stats.failed}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
-            <div className="text-[11px] font-semibold text-slate-500">Failure Rate</div>
+            <div className="text-xs font-semibold text-slate-500">Failure Rate</div>
             <div className="mt-1 text-xl font-semibold text-slate-200">{stats.failureRate}</div>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function AdminOcrQueue() {
                 Pipeline Ingestion Ledger ({queue.length})
               </h2>
             </div>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Auto-polls every 15s
             </span>
           </div>
@@ -153,20 +153,20 @@ export default function AdminOcrQueue() {
             <div className="py-16 text-center">
               <FileSearch className="mx-auto size-8 text-slate-600 mb-2" />
               <p className="text-xs font-medium text-slate-400">Queue is currently clear</p>
-              <p className="text-[11px] text-slate-600 mt-1">No documents matching current filter criteria.</p>
+              <p className="text-xs text-slate-600 mt-1">No documents matching current filter criteria.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow className="border-slate-800 hover:bg-transparent">
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Document / File</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Business Workspace</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Pipeline Status</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Extracted Type</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Review Reason / Error</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold">Ingested At</TableHead>
-                    <TableHead className="text-[11px] text-slate-400 font-semibold text-right">Actions</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Document / File</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Business Workspace</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Pipeline Status</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Extracted Type</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Review Reason / Error</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold">Ingested At</TableHead>
+                    <TableHead className="text-xs text-slate-400 font-semibold text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -187,34 +187,34 @@ export default function AdminOcrQueue() {
                             <FileText className="size-4 text-slate-400 shrink-0" />
                             <div className="truncate max-w-[200px]" title={item.fileName}>
                               <div className="truncate">{item.fileName}</div>
-                              <div className="text-[11px] text-slate-500">ID: {item.id}</div>
+                              <div className="text-xs text-slate-500">ID: {item.id}</div>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell className="text-xs text-slate-300">
                           <div>
                             <div>{item.businessName}</div>
-                            <div className="text-[11px] text-slate-500">ID: {item.businessId}</div>
+                            <div className="text-xs text-slate-500">ID: {item.businessId}</div>
                           </div>
                         </TableCell>
                         <TableCell>
                           {isFailed && (
-                            <Badge className="bg-red-500/10 text-red-400 border-red-500/30 text-[11px]">
+                            <Badge className="bg-red-500/10 text-red-400 border-red-500/30 text-xs">
                               Failed
                             </Badge>
                           )}
                           {isNeedsReview && (
-                            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[11px]">
+                            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-xs">
                               Review Required
                             </Badge>
                           )}
                           {isProcessing && (
-                            <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/30 text-[11px] animate-pulse">
+                            <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/30 text-xs animate-pulse">
                               Processing
                             </Badge>
                           )}
                           {isApproved && (
-                            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[11px]">
+                            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs">
                               Verified
                             </Badge>
                           )}
@@ -235,7 +235,7 @@ export default function AdminOcrQueue() {
                             <span className="text-slate-600">—</span>
                           )}
                         </TableCell>
-                        <TableCell className="text-[11px] text-slate-400">
+                        <TableCell className="text-xs text-slate-400">
                           {new Date(item.createdAt).toLocaleTimeString()}
                         </TableCell>
                         <TableCell className="text-right">
@@ -311,7 +311,7 @@ export default function AdminOcrQueue() {
                       <AlertCircle className="size-3.5" />
                       Parser Execution Error
                     </div>
-                    <p className="text-slate-300 text-[11px] break-words">
+                    <p className="text-slate-300 text-xs break-words">
                       {selectedJob.errorMessage}
                     </p>
                   </div>
@@ -323,13 +323,13 @@ export default function AdminOcrQueue() {
                       <AlertTriangle className="size-3.5" />
                       Verification Flags Requiring Human Review
                     </div>
-                    <p className="text-slate-300 text-[11px]">
+                    <p className="text-slate-300 text-xs">
                       {selectedJob.reviewReason}
                     </p>
                   </div>
                 )}
 
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   Retrying OCR will re-read the encrypted storage buffer, re-run image orientation/deskewing, re-invoke multi-pattern line reconstruction, and recalculate deterministic cross-field checks.
                 </div>
 

@@ -8,7 +8,7 @@ import { startLogin } from "@/const";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { countryOptions, currencyCodes, profileForCountry } from "@shared/locale";
-import { ArrowLeft, ArrowRight, Building2, Check, Edit3, Globe, Loader2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Check, Edit3, Globe, Loader2, MapPin, ShieldCheck, MessagesSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
@@ -196,7 +196,7 @@ export default function Onboarding() {
                     <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
                     <PravaMark size="lg" />
                     <div>
-                        <h1 className="text-xl font-medium tracking-tight text-white">
+              <h1 className="text-xl font-medium tracking-tight text-white">
                             Initialize Protected Workspace
                         </h1>
                         <p className="mt-2 text-xs leading-relaxed text-slate-400">
@@ -223,7 +223,7 @@ export default function Onboarding() {
                     <div className="flex items-center gap-3">
                         <div className="flex items-center gap-2 text-xs tabular-nums text-sky-400">
                             <ShieldCheck className="size-4 text-slate-400" />
-                            ISOLATED WORKSPACE CONTEXT
+                            Private to your business
                         </div>
                         <ThemeToggle />
                     </div>
@@ -234,12 +234,8 @@ export default function Onboarding() {
 
                     {/* Left Summary Sidebar */}
                     <aside className="border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#070A12] p-7 sm:p-10">
-                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
-                            <span className="size-1.5 rounded-full bg-sky-400" />
-                            SETUP TELEMETRY
-                        </span>
                         <h1 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-white">
-                            Establish your business <span className="text-slate-400">operating system</span>.
+                            Set up your business
                         </h1>
                         <p className="mt-3 text-xs leading-relaxed text-slate-400">
                             Set the regional tax rules, currency profile, and industry classification for automated bookkeeping and CA assignment.
@@ -262,13 +258,13 @@ export default function Onboarding() {
                                     </span>
                                     <div>
                                         <p className="text-xs font-medium text-white">{s.title}</p>
-                                        <p className="text-[11px] text-slate-400">{s.desc}</p>
+                                        <p className="text-xs text-slate-400">{s.desc}</p>
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="mt-10 rounded-xl border border-white/[0.06] bg-[#0E1424] p-4 text-[11px] text-slate-400">
+                        <div className="mt-10 rounded-xl border border-white/[0.06] bg-[#0E1424] p-4 text-xs text-slate-400">
                             <span className="font-medium text-white">Zero Data Leakage: </span>
                             Your business records and tax documents remain scoped exclusively to your authorized members.
                         </div>
@@ -280,9 +276,9 @@ export default function Onboarding() {
                             <div className="mx-auto max-w-lg space-y-6">
                                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                                     <div>
-                                        <span className=" text-[11px] text-emerald-400 flex items-center gap-1.5">
+                                        <span className=" text-xs text-emerald-400 flex items-center gap-1.5">
                                             <span className="size-1.5 rounded-full bg-emerald-400" />
-                                            ACTIVE & VERIFIED WORKSPACE
+                                            Workspace ready
                                         </span>
                                         <h2 className="text-xl font-semibold text-white mt-1">
                                             {existingBusiness?.name || form.name}
@@ -351,7 +347,7 @@ export default function Onboarding() {
                                         </div>
                                     )}
                                     {existingBusiness?.updatedAt && (
-                                        <div className="flex items-center justify-between border-t border-white/[0.06] pt-2 text-[11px] text-slate-500">
+                                        <div className="flex items-center justify-between border-t border-white/[0.06] pt-2 text-xs text-slate-500">
                                             <span>Last Persisted</span>
                                             <span>{new Date(existingBusiness.updatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
                                         </div>
@@ -380,7 +376,7 @@ export default function Onboarding() {
                         ) : (
                             <form onSubmit={submit} className="mx-auto max-w-lg space-y-6">
                                 <div className="flex items-center justify-between">
-                                    <span className=" text-[11px] text-slate-400">
+                                    <span className=" text-xs text-slate-400">
                                         Stage {step} of 2 // {isEditing ? "Editing Saved Profile" : "Configuration"}
                                     </span>
                                     {isCompleted && isEditing && (
@@ -608,7 +604,7 @@ export default function Onboarding() {
                                                         value={form.gstin}
                                                         onChange={(e) => update("gstin", e.target.value)}
                                                         placeholder="e.g. 27AAAAA0000A1Z5"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white uppercase tabular-nums focus-visible:ring-1 focus-visible:ring-sky-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white tabular-nums focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 

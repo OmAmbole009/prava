@@ -72,7 +72,7 @@ function Section({ title, description, icon: Icon, children }) {
           {Icon ? <Icon className="size-4 text-slate-400" /> : null}
           <div>
             <h2 className="text-sm font-medium text-white">{title}</h2>
-            {description ? <p className="mt-0.5 text-[11px] text-slate-400">{description}</p> : null}
+            {description ? <p className="mt-0.5 text-xs text-slate-400">{description}</p> : null}
           </div>
         </div>
       </div>
@@ -324,12 +324,8 @@ export default function InvoiceStudio() {
           <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
-                <span className="size-1.5 rounded-full bg-sky-400" />
-                INVOICE & BILL STUDIO
-              </span>
               <h1 className="mt-3 text-2xl font-medium tracking-tight text-white sm:text-3xl">
-                Create a document. <span className="text-slate-400">Download it instantly.</span>
+                Invoices and bills
               </h1>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
                 Fill in your own invoice or bill, and Prava produces a print-ready PDF with correct tax
@@ -515,7 +511,7 @@ export default function InvoiceStudio() {
                 icon={FileSpreadsheet}
               >
                 <div className="space-y-3">
-                  <div className="hidden grid-cols-[28px_minmax(0,1fr)_90px_72px_96px_100px_36px] gap-2 text-[11px] text-slate-500 lg:grid">
+                  <div className="hidden grid-cols-[28px_minmax(0,1fr)_90px_72px_96px_100px_36px] gap-2 text-xs text-slate-500 lg:grid">
                     <span>#</span>
                     <span>Description</span>
                     <span>HSN/SAC</span>
@@ -643,7 +639,7 @@ export default function InvoiceStudio() {
                 </div>
 
                 {form.taxMode === "gst" ? (
-                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-3 text-[11px] leading-relaxed text-sky-200">
+                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-3 text-xs leading-relaxed text-sky-200">
                     <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
                     {totals.isInterState
                       ? "Place of supply is outside your state, so integrated tax (IGST) is applied at the full rate."
@@ -677,10 +673,6 @@ export default function InvoiceStudio() {
               <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-md bg-white/[0.03]">
                 <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                 <div className="border-b border-white/[0.06] px-5 py-4">
-                  <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
-                    <span className="size-1.5 rounded-full bg-sky-400" />
-                    LIVE TOTALS
-                  </span>
                 </div>
 
                 <div className="space-y-2.5 px-5 py-4 text-xs">
@@ -768,10 +760,6 @@ export default function InvoiceStudio() {
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 bg-sky-500/10 text-sky-400">
-                  <span className="size-1.5 rounded-full bg-sky-400" />
-                  YOUR DOCUMENTS
-                </span>
                 <h2 className="mt-2 text-lg font-medium text-white">Invoices and bills you created</h2>
               </div>
             </div>
@@ -794,11 +782,11 @@ export default function InvoiceStudio() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="tabular-nums text-xs text-sky-300">{document_.invoiceNumber}</span>
-                        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] tracking-wide text-slate-400">
+                        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-xs text-slate-400">
                           {document_.documentKind}
                         </span>
                         <span
-                          className={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wide ${
+                          className={`rounded-full border px-2 py-0.5 text-[11px] ${
                             document_.status === "paid"
                               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                               : document_.status === "void"
@@ -810,7 +798,7 @@ export default function InvoiceStudio() {
                         </span>
                       </div>
                       <p className="mt-1 truncate text-xs text-slate-300">{document_.partyName}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-xs text-slate-500">
                         {new Date(document_.invoiceDate).toLocaleDateString(locale)} ·{" "}
                         {(document_.lineItems ?? []).length} line item{(document_.lineItems ?? []).length === 1 ? "" : "s"}
                       </p>
@@ -825,7 +813,7 @@ export default function InvoiceStudio() {
                         variant="outline"
                         onClick={() => downloadPdf(document_.id, document_.invoiceNumber)}
                         disabled={downloadingId === document_.id}
-                        className="h-8 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 text-[11px] text-slate-300 hover:text-white"
+                        className="h-8 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 text-xs text-slate-300 hover:text-white"
                       >
                         {downloadingId === document_.id ? (
                           <Loader2 className="mr-1 size-3 animate-spin" />
@@ -838,7 +826,7 @@ export default function InvoiceStudio() {
                         type="button"
                         variant="ghost"
                         onClick={() => loadForEdit(document_)}
-                        className="h-8 rounded-lg px-2.5 text-[11px] text-slate-400 hover:text-white"
+                        className="h-8 rounded-lg px-2.5 text-xs text-slate-400 hover:text-white"
                       >
                         Edit
                       </Button>

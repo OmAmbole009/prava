@@ -2,7 +2,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { BadgeCheck, CheckCircle2, Clock, FileText, Mail, Phone, Sparkles, UserCheck, } from "lucide-react";
+import { BadgeCheck, CheckCircle2, Clock, FileText, Mail, Phone, MessagesSquare, UserCheck, } from "lucide-react";
 import { useLocation } from "wouter";
 export default function CaReview() {
     const [, setLocation] = useLocation();
@@ -19,7 +19,7 @@ export default function CaReview() {
         {/* Header */}
         <div className="flex flex-col gap-4 border-b border-slate-200/80 dark:border-white/[0.06] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 px-2.5 py-0.5 text-[11px] font-semibold">Chartered Accountant Verification Hub</span>
+            <span className="rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 px-2.5 py-0.5 text-xs font-semibold">Chartered Accountant Verification Hub</span>
             <h1 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-slate-900 dark:text-white">
               Chartered Accountant & <em className="italic font-normal">Audit Verification</em>
             </h1>
@@ -30,7 +30,7 @@ export default function CaReview() {
 
           <div className="flex flex-wrap gap-2.5">
             <Button onClick={() => setLocation("/assistant")} size="sm" className="rounded-xl bg-slate-900 text-xs font-semibold text-white shadow-md hover:bg-slate-800 dark:bg-white dark:text-black dark:hover:bg-slate-100">
-              <Sparkles className="mr-1.5 size-3.5"/>
+              <MessagesSquare className="mr-1.5 size-3.5"/>
               Ask Prava
             </Button>
             <Button variant="outline" size="sm" onClick={() => setLocation("/tasks")} className="rounded-xl border-slate-300 bg-white/80 text-xs font-semibold text-slate-800 shadow-sm hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08]">
@@ -49,7 +49,7 @@ export default function CaReview() {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
+                  <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
                     Assigned Prava CA
                   </span>
                   <span className="inline-flex items-center gap-1 tabular-nums text-xs font-semibold text-slate-900 dark:text-white">
@@ -77,7 +77,7 @@ export default function CaReview() {
             </div>
 
             <div className="flex flex-col gap-2 text-xs text-slate-700 dark:text-slate-300 shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-white/[0.08] sm:pl-5 pt-3 sm:pt-0">
-              <span className=" text-[11px] text-slate-400 dark:text-slate-500">Direct Contact</span>
+              <span className=" text-xs text-slate-400 dark:text-slate-500">Direct Contact</span>
               {assignedCa?.email && (<div className="flex items-center gap-1.5 text-xs tabular-nums text-slate-900 dark:text-white">
                   <Mail className="size-3.5 text-slate-400"/>
                   <span>{assignedCa.email}</span>
@@ -86,7 +86,7 @@ export default function CaReview() {
                   <Phone className="size-3.5 text-slate-400"/>
                   <span>{assignedCa.phone}</span>
                 </div>)}
-              <span className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="mt-1 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                 Status: <strong>Active & Designated</strong>
               </span>
             </div>
@@ -113,7 +113,7 @@ export default function CaReview() {
                     <Clock className="size-4 text-amber-500 dark:text-amber-400"/>
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">{item.task?.title || "Filing Review"}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         Status: {item.status.toUpperCase()} · Submitted on {new Date(item.createdAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -142,12 +142,12 @@ export default function CaReview() {
             {caObservations.length > 0 ? (caObservations.map((obs, idx) => (<div key={idx} className="rounded-xl border border-slate-200 bg-white/70 p-4 text-xs shadow-sm dark:border-white/[0.06] dark:bg-[#0A0F16]">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900 dark:text-white">{obs.observationTitle}</span>
-                    <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                       {obs.decision.toUpperCase()}
                     </span>
                   </div>
                   <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{obs.detailedNotes}</p>
-                  {obs.certificateReference && (<p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  {obs.certificateReference && (<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                       Cert Ref: {obs.certificateReference}
                     </p>)}
                 </div>))) : (<div className="rounded-xl border border-dashed border-slate-300 dark:border-white/10 p-6 text-center text-xs text-slate-500 dark:text-slate-400">

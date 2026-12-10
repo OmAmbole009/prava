@@ -1,57 +1,21 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { PravaWordmark } from "@/components/PravaMark";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import TopNav from "@/components/TopNav";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  ArrowLeft,
-  Building2,
-  ClipboardList,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  MessageSquare,
-  Scale,
-  ShieldAlert,
-  ShieldCheck,
-  UserCircle2,
-  X,
-} from "lucide-react";
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { ShieldAlert } from "lucide-react";
+import { useLocation } from "wouter";
 
-const caNavGroups = [
-  {
-    category: "PRACTICE DESK",
-    items: [
-      { icon: LayoutDashboard, label: "Dashboard", path: "/ca/dashboard" },
-      { icon: Building2, label: "Clients", path: "/ca/clients" },
-      { icon: ClipboardList, label: "Review Tasks", path: "/ca/tasks" },
-      { icon: MessageSquare, label: "Client Requests", path: "/ca/requests" },
-    ],
-  },
-  {
-    category: "PROFESSIONAL",
-    items: [
-      { icon: UserCircle2, label: "Professional Profile", path: "/ca/profile" },
-      { icon: Scale, label: "CA Computation Suite", path: "/ca-suite" },
-    ],
-  },
+const caNavItems = [
+  { label: "Dashboard", path: "/ca/dashboard" },
+  { label: "Clients", path: "/ca/clients" },
+  { label: "Review tasks", path: "/ca/tasks" },
+  { label: "Client requests", path: "/ca/requests" },
+  { label: "Profile", path: "/ca/profile" },
+  { label: "Computation suite", path: "/ca-suite" },
 ];
 
 export default function CaLayout({ children, title, subtitle }) {
   const [location, setLocation] = useLocation();
   const { user, loading, logout } = useAuth({ redirectOnUnauthenticated: true, redirectPath: "/ca/login" });
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location]);
 
   const isProfessional = user?.role === "ca" || user?.role === "admin";
 
@@ -79,152 +43,30 @@ export default function CaLayout({ children, title, subtitle }) {
     return location === path || location.startsWith(`${path}/`);
   };
 
-  const nav = (
-    <div className="space-y-6">
-      {caNavGroups.map((group) => (
-        <div key={group.category} className="space-y-1">
-          <p className="px-3 text-[11px] font-semibold text-slate-500">
-            {group.category}
-          </p>
-          {group.items.map((item) => {
-            const active = isCurrent(item.path);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-sky-500/15 text-sky-100 ring-1 ring-inset ring-sky-500/30"
-                    : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
-                }`}
-                aria-current={active ? "page" : undefined}
-              >
-                <Icon className={`size-4 ${active ? "text-sky-400" : "text-slate-500"}`} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
-
   return (
-    <div className="flex min-h-screen bg-[#05080D] font-sans text-slate-200 antialiased">
-      <aside className="hidden w-64 flex-col border-r border-slate-800/70 bg-[#080D14] lg:flex">
-        <div className="flex h-16 items-center border-b border-slate-800/70 px-5">
-          <Link href="/ca/dashboard" className="flex items-center gap-2.5">
-            <PravaWordmark size="md" />
-            <span className="text-xs text-slate-400">CA desk</span>
-          </Link>
-        </div>
-        <nav className="flex-1 overflow-y-auto px-3 py-4">{nav}</nav>
-        <div className="space-y-2 border-t border-slate-800/70 p-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-400">
-              <ShieldCheck className="size-3.5" />
-              Assignment-scoped access
-            </p>
-            <p className="mt-1 text-[11px] leading-4 text-slate-400">
-              You can only open businesses an administrator has assigned to you.
-            </p>
-          </div>
-          <Link
-            href="/dashboard"
-            className="flex items-center justify-between rounded-xl border border-slate-800 px-3 py-2 text-xs text-slate-300 transition hover:border-sky-500/40 hover:text-white"
-          >
-            <span className="flex items-center gap-2">
-              <Building2 className="size-3.5 text-slate-400" />
-              Business workspace
-            </span>
-            <ArrowLeft className="size-3 rotate-180 text-slate-500" />
-          </Link>
-        </div>
-      </aside>
+    <div className="min-h-screen bg-[#05080D] text-slate-200 antialiased">
+      <TopNav
+        home="/ca/dashboard"
+        context="CA desk"
+        items={caNavItems}
+        isActive={isCurrent}
+        user={user}
+        menuItems={[
+          { label: "Professional profile", onSelect: () => setLocation("/ca/profile") },
+          { label: "Business workspace", onSelect: () => setLocation("/dashboard") },
+        ]}
+        onSignOut={() => logout()}
+      />
 
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-800/70 bg-[#080D14]/90 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileOpen((open) => !open)}
-              className="inline-flex size-9 items-center justify-center rounded-xl border border-slate-800 text-slate-400 hover:text-white lg:hidden"
-              aria-label="Toggle CA navigation"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="rounded border border-sky-500/20 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-sky-400">
-                  CA PORTAL
-                </span>
-                {title ? <span className="hidden text-xs font-semibold text-slate-200 sm:inline">{title}</span> : null}
-              </div>
-            </div>
+      <main className="mx-auto max-w-[1240px] space-y-6 px-4 pb-16 pt-8 sm:px-6">
+        {title || subtitle ? (
+          <div>
+            {title ? <h1 className="text-2xl font-semibold tracking-tight text-white">{title}</h1> : null}
+            {subtitle ? <p className="mt-1.5 text-sm text-slate-400">{subtitle}</p> : null}
           </div>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/ca/profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-sky-500/40 hover:text-white md:inline-flex"
-            >
-              <ShieldCheck className="size-3.5 text-slate-400" />
-              Verification
-            </Link>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-1.5 pr-3 text-xs text-slate-300 transition hover:border-slate-700"
-                >
-                  <Avatar className="size-7 rounded-lg border border-slate-700">
-                    <AvatarFallback className="bg-sky-600 text-xs font-semibold text-white">
-                      {user?.name?.slice(0, 2).toUpperCase() || "CA"}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="hidden text-left sm:block">
-                    <span className="block text-xs font-semibold leading-none text-white">
-                      {user?.name || "Chartered Accountant"}
-                    </span>
-                    <span className="mt-1 block text-[11px] leading-none text-slate-400">Professional</span>
-                  </span>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 border-slate-800 bg-[#0B0F19] text-slate-200">
-                <div className="border-b border-slate-800 p-2">
-                  <p className="text-xs font-semibold text-white">{user?.name || "Chartered Accountant"}</p>
-                  <p className="truncate text-[11px] text-slate-400">{user?.email}</p>
-                </div>
-                <DropdownMenuItem onClick={() => setLocation("/ca/profile")} className="cursor-pointer text-xs">
-                  <UserCircle2 className="mr-2 size-4 text-slate-400" />
-                  Professional profile
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => logout()} className="cursor-pointer text-xs text-red-400">
-                  <LogOut className="mr-2 size-4" />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
-
-        {mobileOpen ? (
-          <div className="border-b border-slate-800 bg-[#080D14] px-4 py-4 lg:hidden">{nav}</div>
         ) : null}
-
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
-          <div className="mx-auto max-w-7xl space-y-6">
-            {title || subtitle ? (
-              <div className="border-b border-slate-800/70 pb-4">
-                {title ? <h1 className="text-xl font-semibold tracking-tight text-white">{title}</h1> : null}
-                {subtitle ? <p className="mt-1 text-xs text-slate-400">{subtitle}</p> : null}
-              </div>
-            ) : null}
-            {children}
-          </div>
-        </main>
-      </div>
+        {children}
+      </main>
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function ElectricPillButton({
   ...props
 }) {
   const base =
-    "inline-flex items-center justify-between gap-3 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-[0.98]";
+    "inline-flex items-center justify-between gap-3 rounded-full px-5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.98]";
 
   const variants = {
     white:

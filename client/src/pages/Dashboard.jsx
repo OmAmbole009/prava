@@ -32,7 +32,7 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
+  MessagesSquare,
   TrendingDown,
   TrendingUp,
   UserCheck,
@@ -188,7 +188,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                 You're all caught up! No urgent tasks or overdue obligations require your attention today.
               </div>
               <div className="space-y-2">
-                <p className="text-[11px] text-slate-400">Proactive Next Actions</p>
+                <p className="text-xs text-slate-400">Proactive Next Actions</p>
                 <div
                   onClick={() => {
                     onClose();
@@ -200,7 +200,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <Receipt className="size-4 text-slate-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Check GSTR-2B ITC Matching</div>
-                      <div className="text-[11px] text-slate-400">Verify purchase bills match GSTN records before filing</div>
+                      <div className="text-xs text-slate-400">Verify purchase bills match GSTN records before filing</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -216,7 +216,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <Landmark className="size-4 text-emerald-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Run Bank Statement OCR</div>
-                      <div className="text-[11px] text-slate-400">Reconcile deposits and payments with ledger entries</div>
+                      <div className="text-xs text-slate-400">Reconcile deposits and payments with ledger entries</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -232,7 +232,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                     <Scale className="size-4 text-amber-400" />
                     <div>
                       <div className="text-xs font-medium text-white">Run Section 43B(h) MSME Audit</div>
-                      <div className="text-[11px] text-slate-400">Check vendor payment timers (15/45 days)</div>
+                      <div className="text-xs text-slate-400">Check vendor payment timers (15/45 days)</div>
                     </div>
                   </div>
                   <ArrowRight className="size-3.5 text-slate-400" />
@@ -251,9 +251,9 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                   </span>
                   <div>
                     <h4 className="text-xs font-semibold text-foreground">{item.action || item.title}</h4>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-relaxed">{item.why || item.plainEnglish}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">{item.why || item.plainEnglish}</p>
                     {item.amountLabel && (
-                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
                         {item.amountLabel}
                       </span>
                     )}
@@ -305,7 +305,7 @@ function PlainStatCard({
         </span>
         <div className="flex items-center gap-1.5">
           {tag && (
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium border ${tagColor || "bg-sky-500/15 text-sky-300 border-sky-500/25"}`}>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-medium border ${tagColor || "bg-sky-500/15 text-sky-300 border-sky-500/25"}`}>
               {tag}
             </span>
           )}
@@ -317,7 +317,7 @@ function PlainStatCard({
       <p className="relative z-10 mt-3 text-[28px] font-semibold tabular-nums tracking-tight text-white">
         {value}
       </p>
-      <div className="relative z-10 mt-1.5 flex items-center justify-between text-[11px]">
+      <div className="relative z-10 mt-1.5 flex items-center justify-between text-xs">
         <span className="text-slate-400">{sublabel}</span>
         {onExplain && (
           <button
@@ -325,7 +325,7 @@ function PlainStatCard({
               e.stopPropagation();
               onExplain();
             }}
-            className="flex items-center gap-1 text-[11px] font-medium text-sky-400 hover:text-sky-300 transition"
+            className="flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition"
           >
             How calculated? <HelpCircle className="size-3" />
           </button>
@@ -515,9 +515,9 @@ function WorkspaceOverview({ business }) {
               <span className="text-3xl font-semibold tabular-nums text-white tracking-tight">
                 {intelData?.healthScore ?? 75}
               </span>
-              <span className="text-[11px] font-medium text-slate-400">/ 100</span>
+              <span className="text-xs font-medium text-slate-400">/ 100</span>
               <span
-                className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-[11px] font-medium border ${
+                className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-xs font-medium border ${
                   (intelData?.healthScore ?? 75) >= 80
                     ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
                     : (intelData?.healthScore ?? 75) >= 60
@@ -531,10 +531,10 @@ function WorkspaceOverview({ business }) {
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Business health
                 </span>
-                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-semibold text-sky-300">
+                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-xs font-semibold text-sky-300">
                   {intelData?.healthGradeLabel ?? "Good Standing"}
                 </span>
               </div>
@@ -588,7 +588,7 @@ function WorkspaceOverview({ business }) {
                         style={{ width: `${c.score}%` }}
                       />
                     </div>
-                    <p className="mt-2 text-[11px] text-slate-400">{c.reason}</p>
+                    <p className="mt-2 text-xs text-slate-400">{c.reason}</p>
                   </div>
                 ))}
               </div>
@@ -615,7 +615,7 @@ function WorkspaceOverview({ business }) {
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400">
                 <ShieldAlert className="size-4 text-rose-400" /> Needs Action ({criticalFindings.length})
               </span>
-              <span className="text-[11px] text-slate-400">Immediate obligations</span>
+              <span className="text-xs text-slate-400">Immediate obligations</span>
             </div>
 
             <div className="mt-3.5 space-y-3">
@@ -633,11 +633,11 @@ function WorkspaceOverview({ business }) {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h4 className="text-xs font-medium text-white">{finding.title}</h4>
-                        <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
                           {finding.plainEnglish}
                         </p>
                         {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[11px] font-medium text-rose-400">
+                          <span className="mt-2 inline-block rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-xs font-medium text-rose-400">
                             {finding.amountLabel}
                           </span>
                         )}
@@ -645,7 +645,7 @@ function WorkspaceOverview({ business }) {
                       {finding.actionPath && (
                         <button
                           onClick={() => setLocation(finding.actionPath)}
-                          className="shrink-0 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold text-[#030712] hover:bg-slate-200 transition shadow-sm"
+                          className="shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-[#030712] hover:bg-slate-200 transition shadow-sm"
                         >
                           Review →
                         </button>
@@ -663,7 +663,7 @@ function WorkspaceOverview({ business }) {
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
                 <AlertTriangle className="size-4 text-amber-400" /> Worth Reviewing ({warningFindings.length})
               </span>
-              <span className="text-[11px] text-slate-400">Avoid future surprises</span>
+              <span className="text-xs text-slate-400">Avoid future surprises</span>
             </div>
 
             <div className="mt-3.5 space-y-3">
@@ -681,11 +681,11 @@ function WorkspaceOverview({ business }) {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h4 className="text-xs font-medium text-white">{finding.title}</h4>
-                        <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
                           {finding.plainEnglish}
                         </p>
                         {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+                          <span className="mt-2 inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-xs font-medium text-amber-400">
                             {finding.amountLabel}
                           </span>
                         )}
@@ -693,7 +693,7 @@ function WorkspaceOverview({ business }) {
                       {finding.actionPath && (
                         <button
                           onClick={() => setLocation(finding.actionPath)}
-                          className="shrink-0 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1 text-[11px] font-medium text-white hover:border-sky-500/40 hover:bg-sky-500/10 transition"
+                          className="shrink-0 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-white hover:border-sky-500/40 hover:bg-sky-500/10 transition"
                         >
                           Check →
                         </button>
@@ -745,7 +745,7 @@ function WorkspaceOverview({ business }) {
                   <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
                     {pendingCount} document{pendingCount === 1 ? "" : "s"} awaiting review
                   </p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     Not yet included in finalized totals:{" "}
                     {fmt(pendingReceivables)} unpaid sales and {fmt(pendingPayables)} vendor bills extracted and pending approval.
                   </p>
@@ -754,7 +754,7 @@ function WorkspaceOverview({ business }) {
               <button
                 type="button"
                 onClick={() => setLocation("/documents")}
-                className="shrink-0 rounded-full border border-amber-500/40 px-3 py-1 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
+                className="shrink-0 rounded-full border border-amber-500/40 px-3 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
               >
                 Review queue →
               </button>
@@ -912,7 +912,7 @@ function WorkspaceOverview({ business }) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-white">Dedicated Chartered Accountant</span>
-                    <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-medium text-sky-300">
+                    <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-xs font-medium text-sky-300">
                       {assignedCa.membershipNumber}
                     </span>
                   </div>

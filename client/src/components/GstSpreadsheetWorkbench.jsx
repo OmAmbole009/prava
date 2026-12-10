@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { BadgeCheck, Calculator, CheckCircle2, Edit3, FileCode2, FileSpreadsheet, Layers, Printer, Search, ShieldAlert, ShieldCheck, Sparkles, TrendingUp, } from "lucide-react";
+import { BadgeCheck, Calculator, CheckCircle2, Edit3, FileCode2, FileSpreadsheet, Layers, Printer, Search, ShieldAlert, ShieldCheck, MessagesSquare, TrendingUp, } from "lucide-react";
 export function GstSpreadsheetWorkbench({ businessId }) {
     const currentPeriod = new Date().toISOString().slice(0, 7);
     const [period, setPeriod] = useState(currentPeriod);
@@ -132,10 +132,10 @@ export function GstSpreadsheetWorkbench({ businessId }) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="rounded bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400 border border-sky-500/20">
+              <span className="rounded bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-400 border border-sky-500/20">
                 GSTN Portal 3.0 Engine
               </span>
-              <span className="flex items-center gap-1 text-[11px] text-slate-500">
+              <span className="flex items-center gap-1 text-xs text-slate-500">
                 <span className="size-1.5 rounded-full bg-emerald-500"/>
                 GSTIN: <strong className="text-slate-900 dark:text-white">{summary?.gstin || "27AABCU9603R1ZM"}</strong>
               </span>
@@ -158,7 +158,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
 
             {/* Run RAG Button */}
             <Button onClick={() => runRagMutation.mutate({ businessId: effectiveBusinessId, period })} disabled={runRagMutation.isPending} size="sm" className="rounded-xl text-xs font-semibold text-white shadow-sm bg-sky-600">
-              <Sparkles className={`mr-1.5 size-3.5 ${runRagMutation.isPending ? "animate-spin" : ""}`}/>
+              <MessagesSquare className={`mr-1.5 size-3.5 ${runRagMutation.isPending ? "animate-spin" : ""}`}/>
               {runRagMutation.isPending ? "Scanning Invoices..." : "Run AI Invoice RAG"}
             </Button>
           </div>
@@ -167,58 +167,58 @@ export function GstSpreadsheetWorkbench({ businessId }) {
         {/* ── LIVE TAX METRIC TILES ────────────────────────────────────────── */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <div className="prava-card p-3.5 dark:bg-black/40 border border-slate-200 dark:border-white/[0.08]">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">Outward Turnover</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Outward Turnover</span>
             <p className="prava-mono mt-1 text-base font-semibold text-slate-900 dark:text-white">
               {fmt(totals?.salesTaxable)}
             </p>
-            <span className="text-[11px] text-slate-500">GSTR-1 Taxable</span>
+            <span className="text-xs text-slate-500">GSTR-1 Taxable</span>
           </div>
 
           <div className="prava-card p-3.5 dark:bg-black/40 border border-slate-200 dark:border-white/[0.08]">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">Output Tax Due</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Output Tax Due</span>
             <p className="prava-mono mt-1 text-base font-semibold text-slate-900 dark:text-white">
               {fmt(totals?.totalOutputTax)}
             </p>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-xs text-slate-500">
               IGST: {fmt(totals?.igstOutput)} · CG+SG: {fmt((totals?.cgstOutput ?? 0) + (totals?.sgstOutput ?? 0))}
             </span>
           </div>
 
           <div className="prava-card p-3.5 dark:bg-black/40 border border-emerald-500/20 dark:border-emerald-500/30">
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
               Eligible ITC Claim
             </span>
             <p className="prava-mono mt-1 text-base font-semibold text-emerald-600 dark:text-emerald-400">
               {fmt(totals?.eligibleItc)}
             </p>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Blocked Sec 17(5): {fmt(totals?.ineligibleItc)}
             </span>
           </div>
 
           <div className="prava-card p-3.5 dark:bg-black/40 border border-amber-500/20 dark:border-amber-500/30">
-            <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
+            <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold">
               Net Tax Payable
             </span>
             <p className="prava-mono mt-1 text-base font-semibold text-amber-600 dark:text-amber-400">
               {fmt(totals?.netTaxPayable)}
             </p>
-            <span className="text-[11px] text-slate-500">Net Cash Outflow</span>
+            <span className="text-xs text-slate-500">Net Cash Outflow</span>
           </div>
 
           <div className="prava-card p-3.5 dark:bg-black/40 border border-sky-500/20 dark:border-sky-500/20">
-            <span className="text-[11px] text-sky-400 font-semibold">
+            <span className="text-xs text-sky-400 font-semibold">
               RAG Audit Score
             </span>
             <div className="mt-1 flex items-baseline gap-1">
               <span className="prava-mono text-base font-semibold text-sky-400">
                 {totals?.ragMatchRate}%
               </span>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs text-slate-500">
                 ({totals?.verifiedCount}/{totals?.totalInvoices} verified)
               </span>
             </div>
-            <span className="text-[11px] text-emerald-500 font-semibold">CA Signed-off</span>
+            <span className="text-xs text-emerald-500 font-semibold">CA Signed-off</span>
           </div>
         </div>
 
@@ -226,7 +226,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 dark:border-white/[0.08] pt-4">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Official Downloads:</span>
-            <span className="text-[11px] text-slate-500">Ready for GSTN portal & CA statutory audit</span>
+            <span className="text-xs text-slate-500">Ready for GSTN portal & CA statutory audit</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -295,12 +295,12 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 bg-slate-50/50 dark:border-white/[0.06] dark:bg-white/[0.02]">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-900 dark:text-white">GSTR-1 Outward Register</span>
-                <span className="text-[11px] text-slate-500">Live Interactive Spreadsheet</span>
+                <span className="text-xs text-slate-500">Live Interactive Spreadsheet</span>
               </div>
 
               {/* Sub-Filters */}
               <div className="flex items-center gap-1.5">
-                {["ALL", "B2B", "B2C_SMALL", "EXPORT"].map((f) => (<button key={f} onClick={() => setSalesFilter(f)} className={`rounded-lg px-2 py-0.5 text-[10px] tabular-nums font-semibold transition ${salesFilter === f
+                {["ALL", "B2B", "B2C_SMALL", "EXPORT"].map((f) => (<button key={f} onClick={() => setSalesFilter(f)} className={`rounded-lg px-2 py-0.5 text-[11px] tabular-nums font-semibold transition ${salesFilter === f
                     ? "bg-slate-900 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:border dark:border-sky-500/40"
                     : "text-slate-600 hover:bg-slate-200/60 dark:text-slate-400"}`}>
                     {f}
@@ -311,7 +311,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-[11px] text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
+                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-xs text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
                     <th className="p-3">Inv Number & Date</th>
                     <th className="p-3">Buyer Entity</th>
                     <th className="p-3">Buyer GSTIN</th>
@@ -331,11 +331,11 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                   {salesInvoices.map((inv) => (<tr key={inv.id} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition">
                       <td className="p-3">
                         <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{inv.invoiceNumber}</span>
-                        <p className="text-[11px] text-slate-500">{inv.invoiceDate}</p>
+                        <p className="text-xs text-slate-500">{inv.invoiceDate}</p>
                       </td>
                       <td className="p-3">
                         <p className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[180px]">{inv.partyName}</p>
-                        <span className="text-[11px] text-slate-500">{inv.invoiceType}</span>
+                        <span className="text-xs text-slate-500">{inv.invoiceType}</span>
                       </td>
                       <td className="p-3 tabular-nums text-slate-700 dark:text-slate-300">{inv.partyGstin}</td>
                       <td className="p-3 text-slate-600 dark:text-slate-400">{inv.pos}</td>
@@ -354,11 +354,11 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                       </td>
                       <td className="p-3">
                         <div className="flex flex-col gap-0.5">
-                          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 w-max">
+                          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 w-max">
                             <CheckCircle2 className="size-2.5"/>
                             {inv.ragAuditStatus.toUpperCase()}
                           </span>
-                          <span className="text-[11px] text-slate-500 line-clamp-1 max-w-[200px]" title={inv.ragNotes}>
+                          <span className="text-xs text-slate-500 line-clamp-1 max-w-[200px]" title={inv.ragNotes}>
                             {inv.ragNotes}
                           </span>
                         </div>
@@ -379,12 +379,12 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 bg-slate-50/50 dark:border-white/[0.06] dark:bg-white/[0.02]">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-900 dark:text-white">GSTR-3B Inward Supplies & 2B ITC Reconciliation</span>
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400">Rule 36(4) Compliant</span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400">Rule 36(4) Compliant</span>
               </div>
 
               {/* Sub-Filters */}
               <div className="flex items-center gap-1.5">
-                {["ALL", "ELIGIBLE", "INELIGIBLE_17_5", "CAPITAL"].map((f) => (<button key={f} onClick={() => setPurchaseFilter(f)} className={`rounded-lg px-2 py-0.5 text-[10px] tabular-nums font-semibold transition ${purchaseFilter === f
+                {["ALL", "ELIGIBLE", "INELIGIBLE_17_5", "CAPITAL"].map((f) => (<button key={f} onClick={() => setPurchaseFilter(f)} className={`rounded-lg px-2 py-0.5 text-[11px] tabular-nums font-semibold transition ${purchaseFilter === f
                     ? "bg-slate-900 text-white dark:bg-emerald-500/20 dark:text-emerald-300 dark:border dark:border-emerald-500/40"
                     : "text-slate-600 hover:bg-slate-200/60 dark:text-slate-400"}`}>
                     {f}
@@ -395,7 +395,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-[11px] text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
+                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-xs text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
                     <th className="p-3">Inv Number & Date</th>
                     <th className="p-3">Vendor / Supplier</th>
                     <th className="p-3">Supplier GSTIN</th>
@@ -416,21 +416,21 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                 return (<tr key={inv.id} className={`hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition ${isBlocked ? "bg-rose-500/[0.02]" : ""}`}>
                         <td className="p-3">
                           <span className="font-semibold text-slate-900 dark:text-white tabular-nums">{inv.invoiceNumber}</span>
-                          <p className="text-[11px] text-slate-500">{inv.invoiceDate}</p>
+                          <p className="text-xs text-slate-500">{inv.invoiceDate}</p>
                         </td>
                         <td className="p-3">
                           <p className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[180px]">{inv.partyName}</p>
-                          <span className="text-[11px] text-slate-500">{inv.pos}</span>
+                          <span className="text-xs text-slate-500">{inv.pos}</span>
                         </td>
                         <td className="p-3 tabular-nums text-slate-700 dark:text-slate-300">{inv.partyGstin}</td>
                         <td className="p-3">
-                          {isBlocked ? (<span className="inline-flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                          {isBlocked ? (<span className="inline-flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-500/20">
                               <ShieldAlert className="size-3"/>
                               INELIGIBLE SEC 17(5)
-                            </span>) : isCapital ? (<span className="inline-flex items-center gap-1 rounded bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400 border border-sky-500/20">
-                              CAPITAL GOODS ITC
-                            </span>) : (<span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                              ELIGIBLE INPUTS
+                            </span>) : isCapital ? (<span className="inline-flex items-center gap-1 rounded bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                              Capital goods ITC
+                            </span>) : (<span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              Eligible inputs
                             </span>)}
                         </td>
                         <td className="p-3 text-right tabular-nums font-semibold text-slate-900 dark:text-white">
@@ -443,7 +443,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                           {fmt(inv.cgst + inv.sgst + inv.igst)}
                         </td>
                         <td className="p-3">
-                          <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 max-w-[280px]">
+                          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 max-w-[280px]">
                             {inv.ragNotes}
                           </p>
                         </td>
@@ -464,14 +464,14 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3 bg-slate-50/50 dark:border-white/[0.06] dark:bg-white/[0.02]">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-900 dark:text-white">Table 12: HSN / SAC Aggregation Register</span>
-                <span className="text-[11px] text-slate-500">Government Offline Tool Formatted</span>
+                <span className="text-xs text-slate-500">Government Offline Tool Formatted</span>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-[11px] text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
+                  <tr className="border-b border-slate-200/80 bg-slate-100/50 text-xs text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
                     <th className="p-3">HSN / SAC Code</th>
                     <th className="p-3">Description</th>
                     <th className="p-3">UQC</th>
@@ -517,7 +517,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                     <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5"/>
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">{item.label}</p>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{item.detail}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{item.detail}</p>
                     </div>
                   </div>))}
               </div>
@@ -527,7 +527,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
             <div className="prava-panel p-5 border border-sky-500/25 dark:border-sky-500/20 dark:bg-[#090d16]/85 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">
+                  <span className="rounded bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-300">
                     Designated ICAI Auditor
                   </span>
                   <span className="inline-flex items-center gap-1 tabular-nums text-xs font-semibold text-slate-900 dark:text-white">
@@ -549,7 +549,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
               </div>
 
               <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex items-center justify-between">
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   UDIN: 26409212BGST{period.replace("-", "")}Y9281
                 </div>
                 <Button onClick={() => exportComplianceCertMutation.mutate({ businessId: effectiveBusinessId, period })} size="sm" className="rounded-xl bg-sky-600 text-xs font-semibold text-white hover:bg-sky-500 shadow-sm">
@@ -577,12 +577,12 @@ export function GstSpreadsheetWorkbench({ businessId }) {
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Party GSTIN</label>
+                  <label className="text-xs text-slate-500 block mb-1">Party GSTIN</label>
                   <input type="text" value={editingItem.partyGstin} onChange={(e) => setEditingItem({ ...editingItem, partyGstin: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-black/50 p-2 tabular-nums"/>
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">Taxable Base (INR)</label>
+                  <label className="text-xs text-slate-500 block mb-1">Taxable Base (INR)</label>
                   <input type="number" value={editingItem.taxableValue} onChange={(e) => {
                 const val = Number(e.target.value);
                 const tax = (val * editingItem.rate) / 100;
@@ -598,7 +598,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-1">GST Rate %</label>
+                  <label className="text-xs text-slate-500 block mb-1">GST Rate %</label>
                   <select value={editingItem.rate} onChange={(e) => {
                 const rate = Number(e.target.value);
                 const tax = (editingItem.taxableValue * rate) / 100;
@@ -620,7 +620,7 @@ export function GstSpreadsheetWorkbench({ businessId }) {
                 </div>
 
                 {editingItem.direction === "inward" && (<div>
-                    <label className="text-[11px] text-slate-500 block mb-1">ITC Eligibility</label>
+                    <label className="text-xs text-slate-500 block mb-1">ITC Eligibility</label>
                     <select value={editingItem.itcEligibility} onChange={(e) => setEditingItem({ ...editingItem, itcEligibility: e.target.value })} className="w-full rounded-lg border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-black/50 p-2 tabular-nums">
                       <option value="eligible_inputs">Eligible Inputs</option>
                       <option value="eligible_services">Eligible Services</option>

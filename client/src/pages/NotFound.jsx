@@ -21,14 +21,8 @@ export default function NotFound() {
                     <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
 
                     <div className="border-b border-white/[0.06] bg-white/[0.01] px-7 py-8 sm:px-10">
-                        <div className="flex items-center justify-center gap-2">
-                            <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
-                                <span className="size-1.5 rounded-full bg-sky-400" />
-                                ROUTE NOT FOUND // 404
-                            </span>
-                        </div>
                         <h1 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-white">
-                            This page is not in <span className="text-slate-400">your workspace</span>.
+                            This page does not exist
                         </h1>
                     </div>
 

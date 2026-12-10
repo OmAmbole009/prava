@@ -41,6 +41,7 @@ const Login = lazy(() => import("@/pages/Login"));
 const CaSuite = lazy(() => import("@/pages/CaSuite"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const Integrations = lazy(() => import("@/pages/Integrations"));
+const PravaApp = lazy(() => import("@/prava/PravaApp"));
 function DeferredPage({ component: Component }) {
     return (<Suspense fallback={<div className="grid min-h-screen place-items-center bg-background px-6 text-center text-muted-foreground">
           <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 shadow-sm">
@@ -59,10 +60,11 @@ function DeferredPage({ component: Component }) {
 export default function WorkspaceApp() {
     return (<ErrorBoundary>
       <ThemeProvider defaultTheme="dark" switchable={false}>
-        <div className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/10 selection:text-foreground">
+        <div className="workspace-type min-h-screen bg-background text-foreground antialiased selection:bg-primary/10 selection:text-foreground">
           <TooltipProvider>
             <Toaster />
             <Switch>
+              <Route path="/app" nest>{() => <DeferredPage component={PravaApp}/>}</Route>
               <Route path="/login">{() => <DeferredPage component={Login}/>}</Route>
               <Route path="/ca-suite">{() => <DeferredPage component={CaSuite}/>}</Route>
               <Route path="/ca/login">{() => <DeferredPage component={CaLogin}/>}</Route>

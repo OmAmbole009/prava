@@ -24,7 +24,7 @@ class ErrorBoundary extends Component {
                             <AlertTriangle size={28} />
                         </div>
 
-                        <p className=" text-[11px] font-semibold text-sky-400">
+                        <p className=" text-xs font-semibold text-sky-400">
                             Safe Recovery // System Protected
                         </p>
                         <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -35,7 +35,7 @@ class ErrorBoundary extends Component {
                         </p>
 
                         {this.state.error?.message && (
-                            <p className="mx-auto mt-4 max-w-md break-words rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+                            <p className="mx-auto mt-4 max-w-md break-words rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs leading-relaxed text-slate-500">
                                 {String(this.state.error.message).slice(0, 300)}
                             </p>
                         )}

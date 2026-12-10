@@ -24,7 +24,7 @@ import {
   Plus,
   Receipt,
   ShieldAlert,
-  Sparkles,
+  MessagesSquare,
   TrendingDown,
   TrendingUp,
   User,
@@ -79,7 +79,7 @@ function TdsCalculatorWidget({ currency, locale }) {
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="text-[11px] font-semibold text-muted-foreground">Invoice Bill Amount (₹)</label>
+          <label className="text-xs font-semibold text-muted-foreground">Invoice Bill Amount (₹)</label>
           <input
             type="number"
             value={amount}
@@ -90,7 +90,7 @@ function TdsCalculatorWidget({ currency, locale }) {
         </div>
 
         <div>
-          <label className="text-[11px] font-semibold text-muted-foreground">Service / Work Type</label>
+          <label className="text-xs font-semibold text-muted-foreground">Service / Work Type</label>
           <select
             value={serviceType}
             onChange={(e) => setServiceType(e.target.value)}
@@ -105,7 +105,7 @@ function TdsCalculatorWidget({ currency, locale }) {
         </div>
 
         <div>
-          <label className="text-[11px] font-semibold text-muted-foreground">Vendor PAN Card</label>
+          <label className="text-xs font-semibold text-muted-foreground">Vendor PAN Card</label>
           <div className="mt-1.5 flex items-center gap-3 pt-1">
             <label className="flex items-center gap-1.5 text-xs text-foreground cursor-pointer font-medium">
               <input
@@ -135,13 +135,13 @@ function TdsCalculatorWidget({ currency, locale }) {
         <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#0B0E14] p-4">
           <div className="grid gap-3 sm:grid-cols-3 text-center">
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-semibold text-slate-400">Pay to Vendor</p>
+              <p className="text-xs font-semibold text-slate-400">Pay to Vendor</p>
               <p className="mt-1 tabular-nums text-lg font-semibold text-emerald-400">
                 ₹{netPayable.toLocaleString("en-IN")}
               </p>
             </div>
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-semibold text-slate-400">
+              <p className="text-xs font-semibold text-slate-400">
                 Deduct & Deposit (TDS)
               </p>
               <p className="mt-1 tabular-nums text-lg font-semibold text-sky-400">
@@ -149,13 +149,13 @@ function TdsCalculatorWidget({ currency, locale }) {
               </p>
             </div>
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-semibold text-slate-400">Section & Due Date</p>
+              <p className="text-xs font-semibold text-slate-400">Section & Due Date</p>
               <p className="mt-1 text-xs font-semibold text-foreground">
                 Section {selectedRule.section} · Due 7th of next month
               </p>
             </div>
           </div>
-          <p className="mt-3 text-center text-[11px] text-muted-foreground">
+          <p className="mt-3 text-center text-xs text-muted-foreground">
             {isApplicable
               ? `Transfer ₹${netPayable.toLocaleString("en-IN")} to the vendor. Prava will log the remaining ₹${tdsAmount.toLocaleString("en-IN")} for Challan 281 deposit.`
               : `This payment is under the ₹${selectedRule.threshold.toLocaleString("en-IN")} threshold. Pay full ₹${parsedAmount.toLocaleString("en-IN")} without deduction unless cumulative FY payments cross ₹1,00,000.`}
@@ -239,7 +239,7 @@ export default function Money() {
               size="sm"
               className="rounded-xl text-xs font-semibold shadow-md"
             >
-              <Sparkles className="mr-1.5 size-3.5" />
+              <MessagesSquare className="mr-1.5 size-3.5" />
               Ask Prava about Money
             </Button>
             <Button
@@ -258,7 +258,7 @@ export default function Money() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <TiltCard className="prava-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Money In (Earnings)
               </span>
               <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
@@ -266,12 +266,12 @@ export default function Money() {
               </span>
             </div>
             <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(revenue)}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">Verified sales invoices & receipts</p>
+            <p className="mt-1 text-xs text-muted-foreground">Verified sales invoices & receipts</p>
           </TiltCard>
 
           <TiltCard className="prava-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Money Out (Expenses)
               </span>
               <span className="flex size-7 items-center justify-center rounded-lg bg-red-500/10 text-red-500">
@@ -279,12 +279,12 @@ export default function Money() {
               </span>
             </div>
             <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(expenses)}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">Supplier bills & operational costs</p>
+            <p className="mt-1 text-xs text-muted-foreground">Supplier bills & operational costs</p>
           </TiltCard>
 
           <TiltCard className="prava-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Net Operating Margin
               </span>
               <span
@@ -302,12 +302,12 @@ export default function Money() {
             >
               {fmt(netIncome)}
             </p>
-            <p className="mt-1 text-[11px] text-muted-foreground">Income minus verified expenses</p>
+            <p className="mt-1 text-xs text-muted-foreground">Income minus verified expenses</p>
           </TiltCard>
 
           <TiltCard className="prava-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Available Cash Liquidity
               </span>
               <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
@@ -315,7 +315,7 @@ export default function Money() {
               </span>
             </div>
             <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(cash)}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">Verified operating funds available</p>
+            <p className="mt-1 text-xs text-muted-foreground">Verified operating funds available</p>
           </TiltCard>
         </div>
 
@@ -335,12 +335,12 @@ export default function Money() {
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <p className="text-[11px] font-semibold text-muted-foreground">Total Outstanding</p>
+                <p className="text-xs font-semibold text-muted-foreground">Total Outstanding</p>
                 <p className="tabular-nums text-xl font-semibold text-foreground">{fmt(receivables)}</p>
               </div>
               {overdueReceivables > 0 && (
                 <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-right">
-                  <p className="text-[11px] font-semibold text-red-500">Overdue Amount</p>
+                  <p className="text-xs font-semibold text-red-500">Overdue Amount</p>
                   <p className="tabular-nums text-sm font-semibold text-red-600 dark:text-red-400">
                     {fmt(overdueReceivables)}
                   </p>
@@ -351,7 +351,7 @@ export default function Money() {
 
           {/* Aging Buckets Grid */}
           <div className="mt-5">
-            <h4 className="text-[11px] font-semibold text-muted-foreground">
+            <h4 className="text-xs font-semibold text-muted-foreground">
               Payment Aging (When was it due?)
             </h4>
             <div className="mt-2.5 grid gap-2.5 sm:grid-cols-5">
@@ -363,7 +363,7 @@ export default function Money() {
                 { label: "90+ Days Overdue", amount: arAging.over_90, color: "text-red-600", bg: "bg-red-600/15" },
               ].map((bucket, i) => (
                 <div key={i} className={`rounded-2xl border border-border/60 ${bucket.bg} p-3 text-center`}>
-                  <p className="text-[11px] font-semibold text-muted-foreground">{bucket.label}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{bucket.label}</p>
                   <p className={`tabular-nums mt-1 text-sm font-semibold ${bucket.color}`}>{fmt(bucket.amount)}</p>
                 </div>
               ))}
@@ -372,7 +372,7 @@ export default function Money() {
 
           {/* Customer Invoices List */}
           <div className="mt-6">
-            <h4 className="text-[11px] font-semibold text-muted-foreground">
+            <h4 className="text-xs font-semibold text-muted-foreground">
               Customer Breakdown ({arData?.customers?.length || 0})
             </h4>
             <div className="mt-3 space-y-2.5">
@@ -390,7 +390,7 @@ export default function Money() {
                       </div>
                       <div>
                         <h4 className="text-xs font-semibold text-foreground">{c.customerName}</h4>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {c.invoiceCount} invoice{c.invoiceCount !== 1 ? "s" : ""} ·{" "}
                           {c.overdueCount > 0 ? (
                             <span className="font-semibold text-red-500">{c.overdueCount} overdue</span>
@@ -403,7 +403,7 @@ export default function Money() {
                     <div className="text-right">
                       <p className="tabular-nums text-xs font-semibold text-foreground">{fmt(c.totalOutstandingMinor)}</p>
                       {c.overdueMinor > 0 && (
-                        <p className=" text-[11px] text-red-500 font-semibold">{fmt(c.overdueMinor)} late</p>
+                        <p className=" text-xs text-red-500 font-semibold">{fmt(c.overdueMinor)} late</p>
                       )}
                     </div>
                   </div>
@@ -430,12 +430,12 @@ export default function Money() {
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <p className="text-[11px] font-semibold text-muted-foreground">Total Bills Pending</p>
+                <p className="text-xs font-semibold text-muted-foreground">Total Bills Pending</p>
                 <p className="tabular-nums text-xl font-semibold text-foreground">{fmt(payables)}</p>
               </div>
               {dueThisMonthPayables > 0 && (
                 <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-right">
-                  <p className="text-[11px] font-semibold text-amber-500">Due This Month</p>
+                  <p className="text-xs font-semibold text-amber-500">Due This Month</p>
                   <p className="tabular-nums text-sm font-semibold text-amber-600 dark:text-amber-400">
                     {fmt(dueThisMonthPayables)}
                   </p>
@@ -459,21 +459,21 @@ export default function Money() {
                       <div className="flex items-center gap-2">
                         <h4 className="text-xs font-semibold text-foreground">{v.vendorName}</h4>
                         {v.tdsApplicable && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-500/20">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 text-xs font-semibold text-sky-300 border border-sky-500/20">
                             <ShieldAlert className="size-3" /> TDS Deduction Required
                           </span>
                         )}
                         {v.overdueCount > 0 && (
-                          <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-[11px] font-semibold text-red-400 border border-red-500/20">
+                          <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-red-400 border border-red-500/20">
                             Overdue
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-xs text-slate-400">
                         {v.billCount} bill{v.billCount !== 1 ? "s" : ""} · GST: {v.vendorGstin || "Unregistered"}
                       </p>
                       {v.tdsApplicable && (
-                        <p className="mt-1.5 text-[11px] font-semibold text-sky-300">
+                        <p className="mt-1.5 text-xs font-semibold text-sky-300">
                           ⚠️ Make sure to deduct applicable TDS before paying! Prava tracks cumulative threshold for
                           this vendor.
                         </p>
@@ -485,7 +485,7 @@ export default function Money() {
                         size="sm"
                         variant="outline"
                         onClick={() => setLocation("/documents")}
-                        className="mt-2 h-7 rounded-xl text-[11px] font-semibold"
+                        className="mt-2 h-7 rounded-xl text-xs font-semibold"
                       >
                         View Bills →
                       </Button>

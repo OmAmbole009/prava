@@ -40,7 +40,7 @@ const STATUS_TONES = {
 
 function StatusBadge({ status }) {
   return (
-    <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${STATUS_TONES[status] ?? STATUS_TONES.active}`}>
+    <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[11px] font-semibold ${STATUS_TONES[status] ?? STATUS_TONES.active}`}>
       {status}
     </span>
   );
@@ -49,9 +49,9 @@ function StatusBadge({ status }) {
 function Field({ label, children, hint }) {
   return (
     <label className="block space-y-1">
-      <span className="text-[11px] font-semibold text-slate-300">{label}</span>
+      <span className="text-xs font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-xs text-slate-500">{hint}</span> : null}
     </label>
   );
 }
@@ -247,7 +247,7 @@ export default function AdminBusinesses() {
             }`}
             aria-pressed={status === key}
           >
-            <p className="text-[11px] text-slate-400">{label}</p>
+            <p className="text-xs text-slate-400">{label}</p>
             <p className={`mt-1.5 tabular-nums text-2xl font-semibold ${tone}`}>{value ?? 0}</p>
           </button>
         ))}
@@ -327,7 +327,7 @@ export default function AdminBusinesses() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
+                <tr className="border-b border-slate-800/70 text-xs text-slate-500">
                   <th className="px-4 py-2.5 font-semibold">Business</th>
                   <th className="px-3 py-2.5 font-semibold">GSTIN / PAN</th>
                   <th className="px-3 py-2.5 font-semibold">Owner</th>
@@ -343,45 +343,45 @@ export default function AdminBusinesses() {
                     <td className="px-4 py-3">
                       <button type="button" onClick={() => setDetailId(biz.id)} className="text-left">
                         <p className="font-medium text-slate-100 hover:text-sky-300">{biz.name}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500">{biz.businessType} · {biz.industry}</p>
+                        <p className="mt-0.5 text-xs text-slate-500">{biz.businessType} · {biz.industry}</p>
                       </button>
                     </td>
                     <td className="px-3 py-3">
-                      <p className=" text-[11px] text-slate-300">{biz.gstin || "No GSTIN"}</p>
-                      <p className=" text-[11px] text-slate-500">{biz.pan || "No PAN"}</p>
+                      <p className=" text-xs text-slate-300">{biz.gstin || "No GSTIN"}</p>
+                      <p className=" text-xs text-slate-500">{biz.pan || "No PAN"}</p>
                     </td>
                     <td className="px-3 py-3">
                       <p className="text-slate-200">{biz.ownerName || "—"}</p>
-                      <p className="text-[11px] text-slate-500">{biz.ownerEmail || "—"}</p>
+                      <p className="text-xs text-slate-500">{biz.ownerEmail || "—"}</p>
                     </td>
                     <td className="px-3 py-3">
                       {biz.assignedCas?.length ? (
                         <div className="flex flex-wrap gap-1">
                           {biz.assignedCas.map((ca) => (
-                            <span key={ca.userId} className="rounded border border-slate-700 bg-slate-800/60 px-1.5 py-0.5 text-[11px] text-slate-300">
+                            <span key={ca.userId} className="rounded border border-slate-700 bg-slate-800/60 px-1.5 py-0.5 text-xs text-slate-300">
                               {ca.fullName}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[11px] italic text-slate-500">Unassigned</span>
+                        <span className="text-xs italic text-slate-500">Unassigned</span>
                       )}
                     </td>
                     <td className="px-3 py-3 tabular-nums text-slate-300">{biz.documentCount ?? 0}</td>
                     <td className="px-3 py-3"><StatusBadge status={biz.status} /></td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap items-center justify-end gap-1.5">
-                        <Button variant="ghost" size="sm" className="h-7 text-[11px] text-slate-300 hover:bg-slate-800" onClick={() => setDetailId(biz.id)}>
+                        <Button variant="ghost" size="sm" className="h-7 text-xs text-slate-300 hover:bg-slate-800" onClick={() => setDetailId(biz.id)}>
                           View
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-7 text-[11px] text-slate-300 hover:bg-slate-800" onClick={() => openEdit(biz)}>
+                        <Button variant="ghost" size="sm" className="h-7 text-xs text-slate-300 hover:bg-slate-800" onClick={() => openEdit(biz)}>
                           <Pencil className="mr-1 size-3" />
                           Edit
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 text-[11px] text-sky-300 hover:bg-sky-500/10"
+                          className="h-7 text-xs text-sky-300 hover:bg-sky-500/10"
                           onClick={() => {
                             setAssignTo(biz);
                             setAssignCa("");
@@ -393,7 +393,7 @@ export default function AdminBusinesses() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className={`h-7 text-[11px] ${biz.status === "active" ? "text-amber-300 hover:bg-amber-500/10" : "text-emerald-300 hover:bg-emerald-500/10"}`}
+                          className={`h-7 text-xs ${biz.status === "active" ? "text-amber-300 hover:bg-amber-500/10" : "text-emerald-300 hover:bg-emerald-500/10"}`}
                           onClick={() => {
                             setConfirm({ type: biz.status === "active" ? "suspend" : "reactivate", business: biz });
                             setReason("");
@@ -404,7 +404,7 @@ export default function AdminBusinesses() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 text-[11px] text-red-300 hover:bg-red-500/10"
+                          className="h-7 text-xs text-red-300 hover:bg-red-500/10"
                           onClick={() => {
                             setConfirm({ type: "deactivate", business: biz });
                             setReason("");
@@ -421,11 +421,11 @@ export default function AdminBusinesses() {
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-slate-800/70 px-4 py-3 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-slate-800/70 px-4 py-3 text-xs text-slate-500">
           <span>{total === 0 ? "No businesses" : `${offset + 1}–${Math.min(offset + PAGE_SIZE, total)} of ${total}`}</span>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={offset === 0} onClick={() => setOffset((value) => Math.max(0, value - PAGE_SIZE))} className="h-7 border-slate-800 text-[11px]">Previous</Button>
-            <Button variant="outline" size="sm" disabled={offset + PAGE_SIZE >= total} onClick={() => setOffset((value) => value + PAGE_SIZE)} className="h-7 border-slate-800 text-[11px]">Next</Button>
+            <Button variant="outline" size="sm" disabled={offset === 0} onClick={() => setOffset((value) => Math.max(0, value - PAGE_SIZE))} className="h-7 border-slate-800 text-xs">Previous</Button>
+            <Button variant="outline" size="sm" disabled={offset + PAGE_SIZE >= total} onClick={() => setOffset((value) => value + PAGE_SIZE)} className="h-7 border-slate-800 text-xs">Next</Button>
           </div>
         </div>
       </section>
@@ -471,7 +471,7 @@ export default function AdminBusinesses() {
         <DialogContent className="max-w-md border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Assign a Chartered Accountant</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               {assignTo?.name} · the assignment grants access to this workspace only. Removing it revokes access immediately.
             </DialogDescription>
           </DialogHeader>
@@ -520,7 +520,7 @@ export default function AdminBusinesses() {
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">{detail?.business?.name || "Business detail"}</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               {detail?.business ? `${detail.business.businessType} · ${detail.business.industry}` : "Loading workspace records…"}
             </DialogDescription>
           </DialogHeader>
@@ -532,7 +532,7 @@ export default function AdminBusinesses() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={detail.business.status} />
-                <span className=" text-[11px] text-slate-500">GSTIN {detail.business.gstin || "—"} · PAN {detail.business.pan || "—"}</span>
+                <span className=" text-xs text-slate-500">GSTIN {detail.business.gstin || "—"} · PAN {detail.business.pan || "—"}</span>
               </div>
 
               <dl className="grid gap-3 rounded-xl border border-slate-800 bg-[#06090F] p-3 sm:grid-cols-2">
@@ -547,8 +547,8 @@ export default function AdminBusinesses() {
                   ["Owner account", detail.owner?.accountStatus || "—"],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <dt className="text-[11px] text-slate-500">{label}</dt>
-                    <dd className="mt-0.5 break-words text-[11px] text-slate-200">{value}</dd>
+                    <dt className="text-xs text-slate-500">{label}</dt>
+                    <dd className="mt-0.5 break-words text-xs text-slate-200">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -560,24 +560,24 @@ export default function AdminBusinesses() {
                   ["Assigned CAs", detail.assignedCas?.length ?? 0, "professionals"],
                 ].map(([label, value, hint]) => (
                   <div key={label} className="rounded-xl border border-slate-800 bg-[#06090F] p-3">
-                    <p className="text-[11px] text-slate-500">{label}</p>
+                    <p className="text-xs text-slate-500">{label}</p>
                     <p className="mt-1 tabular-nums text-lg font-semibold text-white">{value}</p>
-                    <p className="text-[11px] text-slate-500">{hint}</p>
+                    <p className="text-xs text-slate-500">{hint}</p>
                   </div>
                 ))}
               </div>
 
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-400">
                   <Scale className="size-3.5" />
                   Assigned Chartered Accountants
                 </h3>
                 {(detail.assignedCas ?? []).length === 0 ? (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-slate-800 px-3 py-2.5">
-                    <p className="text-[11px] text-slate-500">No professional is assigned to this workspace.</p>
+                    <p className="text-xs text-slate-500">No professional is assigned to this workspace.</p>
                     <Button
                       size="sm"
-                      className="h-7 bg-sky-600 text-[11px] text-white hover:bg-sky-500"
+                      className="h-7 bg-sky-600 text-xs text-white hover:bg-sky-500"
                       onClick={() => {
                         setAssignTo(detail.business);
                         setAssignCa("");
@@ -592,15 +592,15 @@ export default function AdminBusinesses() {
                     {detail.assignedCas.map((ca) => (
                       <li key={ca.userId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2">
                         <div>
-                          <p className="text-[11px] font-medium text-slate-100">{ca.fullName}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-xs font-medium text-slate-100">{ca.fullName}</p>
+                          <p className="text-xs text-slate-500">
                             {ca.membershipNumber} · {ca.verified ? "verified" : "verification pending"} · {ca.status}
                           </p>
                         </div>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 text-[11px] text-red-300 hover:bg-red-500/10"
+                          className="h-7 text-xs text-red-300 hover:bg-red-500/10"
                           disabled={unassign.isPending}
                           onClick={() => unassign.mutate({ caUserId: ca.userId, businessId: detail.business.id })}
                         >
@@ -613,15 +613,15 @@ export default function AdminBusinesses() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-[11px] font-semibold text-slate-400">Workspace members</h3>
+                <h3 className="mb-2 text-xs font-semibold text-slate-400">Workspace members</h3>
                 {(detail.members ?? []).length === 0 ? (
-                  <p className="text-[11px] text-slate-500">No workspace membership recorded.</p>
+                  <p className="text-xs text-slate-500">No workspace membership recorded.</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {detail.members.map((member) => (
-                      <li key={`${member.id}-${member.role}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-[11px]">
+                      <li key={`${member.id}-${member.role}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-xs">
                         <span className="text-slate-200">{member.name || member.email}</span>
-                        <span className=" text-[11px] text-slate-500">{member.role}</span>
+                        <span className=" text-xs text-slate-500">{member.role}</span>
                       </li>
                     ))}
                   </ul>
@@ -629,15 +629,15 @@ export default function AdminBusinesses() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-[11px] font-semibold text-slate-400">Recent administrative activity</h3>
+                <h3 className="mb-2 text-xs font-semibold text-slate-400">Recent administrative activity</h3>
                 {(detail.recentAudit ?? []).length === 0 ? (
-                  <p className="text-[11px] text-slate-500">No administrative action has been recorded for this business.</p>
+                  <p className="text-xs text-slate-500">No administrative action has been recorded for this business.</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {detail.recentAudit.map((entry) => (
                       <li key={entry.event?.id} className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2">
-                        <p className="text-[11px] text-slate-200">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-xs text-slate-200">{String(entry.event?.action || "").replaceAll("_", " ")}</p>
+                        <p className="text-xs text-slate-500">
                           {entry.actorName || "Administrator"} · {new Date(entry.event?.createdAt).toLocaleString("en-IN")}
                         </p>
                       </li>
@@ -661,7 +661,7 @@ export default function AdminBusinesses() {
                   ? "Suspend this business?"
                   : "Reactivate this business?"}
             </DialogTitle>
-            <DialogDescription className="text-[11px] leading-5 text-slate-400">
+            <DialogDescription className="text-xs leading-5 text-slate-400">
               {confirm?.type === "deactivate" ? (
                 <>
                   Deactivation is a reversible soft delete. The workspace stops serving its members and CAs, but every
@@ -676,7 +676,7 @@ export default function AdminBusinesses() {
           </DialogHeader>
           {confirm ? (
             <div className="space-y-3">
-              <div className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-[11px]">
+              <div className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-xs">
                 <p className="font-semibold text-white">{confirm.business.name}</p>
                 <p className="text-slate-500">Owner: {confirm.business.ownerName || "—"}</p>
               </div>
@@ -725,7 +725,7 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
             <Building2 className="size-4 text-slate-400" />
             {mode === "edit" ? "Edit business information" : "Create a business workspace"}
           </DialogTitle>
-          <DialogDescription className="text-[11px] text-slate-400">
+          <DialogDescription className="text-xs text-slate-400">
             {mode === "edit"
               ? "Changes are recorded in the administrative audit log."
               : "The workspace is created against an existing business-user account as owner."}
@@ -765,10 +765,10 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
               </select>
             </Field>
             <Field label="GSTIN" hint="15 characters, validated server-side.">
-              <Input value={form.gstin} onChange={update("gstin")} maxLength={15} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" placeholder="27AABCP8821F1Z2" />
+              <Input value={form.gstin} onChange={update("gstin")} maxLength={15} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" placeholder="27AABCP8821F1Z2" />
             </Field>
             <Field label="PAN" hint="Format ABCDE1234F.">
-              <Input value={form.pan} onChange={update("pan")} maxLength={10} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" placeholder="AABCP8821F" />
+              <Input value={form.pan} onChange={update("pan")} maxLength={10} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" placeholder="AABCP8821F" />
             </Field>
             <Field label="Financial year">
               <Input value={form.financialYear} onChange={update("financialYear")} maxLength={32} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
@@ -786,10 +786,10 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
               <Input value={form.postalCode} onChange={update("postalCode")} maxLength={24} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
             </Field>
             <Field label="Country (ISO-2)">
-              <Input value={form.country} onChange={update("country")} maxLength={2} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" />
+              <Input value={form.country} onChange={update("country")} maxLength={2} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" />
             </Field>
             <Field label="Currency (ISO-3)">
-              <Input value={form.currency} onChange={update("currency")} maxLength={3} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" />
+              <Input value={form.currency} onChange={update("currency")} maxLength={3} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" />
             </Field>
           </div>
 

@@ -58,7 +58,7 @@ export default function CaLogin() {
             </div>
             <div>
               <span className="text-lg font-bold tracking-tight text-white">
-                Prava <span className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">CA Portal</span>
+                Prava <span className="font-mono text-xs font-semibold text-blue-400">CA Portal</span>
               </span>
             </div>
           </div>

@@ -273,7 +273,7 @@ export default function Profile() {
         {/* Page Header */}
         <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
               <ShieldCheck className="size-3.5 text-primary" />
               Account &amp; Security
             </div>
@@ -305,7 +305,7 @@ export default function Profile() {
                   <User className="size-4 text-primary" />
                   Account Profile
                 </CardTitle>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                   <span className="size-1.5 rounded-full bg-emerald-500" />
                   {user?.role ? String(user.role).toUpperCase() : "ACTIVE"}
                 </span>
@@ -558,7 +558,7 @@ export default function Profile() {
                       value={bizForm.gstin}
                       onChange={(e) => setBizForm((prev) => ({ ...prev, gstin: e.target.value.toUpperCase() }))}
                       placeholder="27AABCP8821F1Z2"
-                      className="tabular-nums uppercase"
+                      className="tabular-nums"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -567,7 +567,7 @@ export default function Profile() {
                       value={bizForm.currency}
                       onChange={(e) => setBizForm((prev) => ({ ...prev, currency: e.target.value.toUpperCase() }))}
                       placeholder="INR"
-                      className="tabular-nums uppercase"
+                      className="tabular-nums"
                     />
                   </div>
                   <div className="space-y-1.5">

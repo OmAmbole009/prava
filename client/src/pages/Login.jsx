@@ -792,7 +792,7 @@ export default function Login() {
                   <div className="flex-1 space-y-1.5">
                     <div className="font-medium leading-relaxed">{errorMessage}</div>
                     {errorHint && (
-                      <p className="text-[11px] font-normal leading-relaxed text-rose-200/75">
+                      <p className="text-xs font-normal leading-relaxed text-rose-200/75">
                         {errorHint}
                       </p>
                     )}
@@ -809,7 +809,7 @@ export default function Login() {
                               })
                             }
                             disabled={loginStep1Mutation.isPending}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-white underline underline-offset-2 disabled:opacity-50"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-white underline underline-offset-2 disabled:opacity-50"
                           >
                             <RefreshCw className={`size-3 ${loginStep1Mutation.isPending ? "animate-spin" : ""}`} />
                             Retry sending code
@@ -818,7 +818,7 @@ export default function Login() {
                         <button
                           type="button"
                           onClick={handleGoogleSignIn}
-                          className="text-[11px] font-semibold text-white underline underline-offset-2"
+                          className="text-xs font-semibold text-white underline underline-offset-2"
                         >
                           Sign in with Google instead
                         </button>
@@ -859,7 +859,7 @@ export default function Login() {
 
                   <div className="relative my-5 flex items-center justify-center">
                     <div className="w-full border-t border-white/[0.08]" />
-                    <span className="shrink-0 px-3 text-[11px] font-medium text-white/40">
+                    <span className="shrink-0 px-3 text-xs font-medium text-white/40">
                       or continue with {mode === "register" ? "details" : "email"}
                     </span>
                     <div className="w-full border-t border-white/[0.08]" />
@@ -911,7 +911,7 @@ export default function Login() {
                               setForgotStep("request");
                               setErrorMessage("");
                             }}
-                            className="text-[11px] font-medium text-sky-300/85 transition-colors hover:text-sky-300"
+                            className="text-xs font-medium text-sky-300/85 transition-colors hover:text-sky-300"
                           >
                             Forgot password?
                           </button>
@@ -980,7 +980,7 @@ export default function Login() {
                           </button>
                         </div>
                         <div className="font-medium text-white">{maskedTarget}</div>
-                        <p className="text-[11px] text-white/45 pt-0.5">
+                        <p className="text-xs text-white/45 pt-0.5">
                           Check your inbox for the 6-digit code. Valid for 5 minutes.
                         </p>
                       </div>
@@ -1192,7 +1192,7 @@ export default function Login() {
                               <button
                                 type="button"
                                 onClick={() => setForgotStep("request")}
-                                className="font-medium text-sky-300/90 hover:text-sky-300 text-[11px] transition-colors"
+                                className="font-medium text-sky-300/90 hover:text-sky-300 text-xs transition-colors"
                               >
                                 Change email
                               </button>

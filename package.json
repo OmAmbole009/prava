@@ -17,10 +17,14 @@
     "email:test": "node scripts/send-test-email.mjs"
   },
   "dependencies": {
+    "@astryxdesign/cli": "^0.7.22",
+    "@astryxdesign/core": "^0.7.22",
+    "@astryxdesign/theme-neutral": "^0.7.22",
     "@aws-sdk/client-s3": "^3.693.0",
     "@aws-sdk/s3-request-presigner": "^3.693.0",
     "@google/genai": "^3.6.1",
     "@hookform/resolvers": "^5.2.2",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.7",
@@ -47,6 +51,7 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@stylexjs/stylex": "^0.19.2",
     "@supabase/supabase-js": "^2.116.0",
     "@tanstack/react-query": "^5.90.2",
     "axios": "^1.12.0",

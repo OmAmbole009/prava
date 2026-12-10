@@ -39,7 +39,7 @@ function WorkloadRow({ label, value, total, tone }) {
   }[tone] ?? "bg-sky-400";
   return (
     <div>
-      <div className="flex items-center justify-between text-[11px]">
+      <div className="flex items-center justify-between text-xs">
         <span className="font-medium text-slate-300">{label}</span>
         <span className="tabular-nums text-slate-400">{value}</span>
       </div>
@@ -97,17 +97,17 @@ export default function CaDashboard() {
               <span className="text-slate-600">·</span>
               <span className="font-semibold text-sky-300">{profile?.specialization || "—"}</span>
             </div>
-            <p className="mt-3 max-w-2xl text-[11px] leading-5 text-slate-400">
+            <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-400">
               {profile?.bio || "No professional biography has been recorded for this account."}
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-2">
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-center">
-              <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-wide text-emerald-300">
+              <p className="flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-300">
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
                 {data?.verification?.verified ? "Professionally verified" : "Verification pending"}
               </p>
-              <p className="mt-1 text-[11px] text-emerald-200/70">
+              <p className="mt-1 text-xs text-emerald-200/70">
                 {data?.verification?.verifiedAt
                   ? `Recorded ${formatDate(data.verification.verifiedAt)}`
                   : "An administrator must record the manual check"}
@@ -169,7 +169,7 @@ export default function CaDashboard() {
               />
               <WorkloadRow label="Approved / completed" value={workload.completed || 0} total={totalWorkload} tone="emerald" />
               {workload.invalidated ? (
-                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-2.5 text-[11px] leading-4 text-amber-200">
+                <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-2.5 text-xs leading-4 text-amber-200">
                   {workload.invalidated} approval{workload.invalidated === 1 ? "" : "s"} were invalidated because the
                   underlying evidence changed. Those tasks need a fresh review.
                 </p>
@@ -177,7 +177,7 @@ export default function CaDashboard() {
             </div>
           )}
           <div className="mt-4 border-t border-slate-800/70 pt-3">
-            <Link href="/ca/tasks" className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
+            <Link href="/ca/tasks" className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200">
               Open review task list
               <ArrowRight className="size-3.5" />
             </Link>
@@ -197,7 +197,7 @@ export default function CaDashboard() {
                       {deadline.daysRemaining}d
                     </StatusBadge>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-xs text-slate-400">
                     {deadline.category} · due {deadline.dueDate}
                   </p>
                 </li>
@@ -215,10 +215,10 @@ export default function CaDashboard() {
                 <li key={`${entry.event?.id ?? index}`} className="flex gap-2.5">
                   <span className="mt-1 size-1.5 shrink-0 rounded-full bg-sky-400" />
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-slate-200">
+                    <p className="text-xs font-medium text-slate-200">
                       {String(entry.event?.action || "ACTIVITY").replaceAll("_", " ")}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       {entry.event?.entityType}
                       {entry.event?.entityId ? ` #${entry.event.entityId}` : ""} ·{" "}
                       {formatDateTime(entry.event?.createdAt)}
@@ -235,7 +235,7 @@ export default function CaDashboard() {
         title="Recently reviewed"
         description="The latest professional decisions you recorded, with their current validity."
         actions={
-          <Button asChild variant="ghost" size="sm" className="text-[11px] text-sky-300 hover:bg-sky-500/10">
+          <Button asChild variant="ghost" size="sm" className="text-xs text-sky-300 hover:bg-sky-500/10">
             <Link href="/ca/tasks">All tasks</Link>
           </Button>
         }
@@ -255,7 +255,7 @@ export default function CaDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
+                <tr className="border-b border-slate-800/70 text-xs text-slate-500">
                   <th className="px-2 py-2 font-semibold">Task</th>
                   <th className="px-2 py-2 font-semibold">Business</th>
                   <th className="px-2 py-2 font-semibold">Decision</th>
@@ -277,9 +277,9 @@ export default function CaDashboard() {
                         {review.approvalStatusLabel || review.approvalStatus}
                       </StatusBadge>
                     </td>
-                    <td className="px-2 py-3 text-[11px] text-slate-500">{formatDate(review.reviewedAt)}</td>
+                    <td className="px-2 py-3 text-xs text-slate-500">{formatDate(review.reviewedAt)}</td>
                     <td className="px-2 py-3 text-right">
-                      <Link href={`/ca/tasks/${review.taskId}`} className="text-[11px] font-semibold text-sky-300 hover:text-sky-200">
+                      <Link href={`/ca/tasks/${review.taskId}`} className="text-xs font-semibold text-sky-300 hover:text-sky-200">
                         Open
                       </Link>
                     </td>
@@ -302,7 +302,7 @@ export default function CaDashboard() {
             </span>
             <div>
               <p className="text-xs font-semibold text-white">Client portfolio</p>
-              <p className="text-[11px] text-slate-500">Business profiles & documents</p>
+              <p className="text-xs text-slate-500">Business profiles & documents</p>
             </div>
           </div>
           <ArrowRight className="size-4 text-slate-600 transition group-hover:text-slate-400" />
@@ -317,7 +317,7 @@ export default function CaDashboard() {
             </span>
             <div>
               <p className="text-xs font-semibold text-white">Client requests</p>
-              <p className="text-[11px] text-slate-500">Missing documents & clarifications</p>
+              <p className="text-xs text-slate-500">Missing documents & clarifications</p>
             </div>
           </div>
           <ArrowRight className="size-4 text-slate-600 transition group-hover:text-amber-300" />
@@ -332,7 +332,7 @@ export default function CaDashboard() {
             </span>
             <div>
               <p className="text-xs font-semibold text-white">Corrections requested</p>
-              <p className="text-[11px] text-slate-500">Tasks waiting on the client</p>
+              <p className="text-xs text-slate-500">Tasks waiting on the client</p>
             </div>
           </div>
           <ArrowRight className="size-4 text-slate-600 transition group-hover:text-red-300" />

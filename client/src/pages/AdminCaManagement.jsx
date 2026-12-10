@@ -32,9 +32,9 @@ const inputClass =
 function Field({ label, children, hint }) {
   return (
     <label className="block space-y-1">
-      <span className="text-[11px] font-semibold text-slate-300">{label}</span>
+      <span className="text-xs font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-xs text-slate-500">{hint}</span> : null}
     </label>
   );
 }
@@ -46,7 +46,7 @@ function StatusBadge({ status }) {
       : status === "suspended"
         ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
         : "border-red-500/30 bg-red-500/10 text-red-300";
-  return <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${tone}`}>{status}</span>;
+  return <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[11px] font-semibold ${tone}`}>{status}</span>;
 }
 
 const emptyCreate = {
@@ -206,7 +206,7 @@ export default function AdminCaManagement() {
           ["Active assignments", assignmentCount, "text-sky-300"],
         ].map(([label, value, tone]) => (
           <div key={label} className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4">
-            <p className="text-[11px] text-slate-400">{label}</p>
+            <p className="text-xs text-slate-400">{label}</p>
             <p className={`mt-1.5 tabular-nums text-2xl font-semibold ${tone}`}>{value}</p>
           </div>
         ))}
@@ -218,7 +218,7 @@ export default function AdminCaManagement() {
             <ShieldCheck className="size-4" />
             {pendingVerification} professional profile{pendingVerification === 1 ? "" : "s"} awaiting manual verification
           </p>
-          <p className="mt-1 text-[11px] leading-4 text-amber-100/70">
+          <p className="mt-1 text-xs leading-4 text-amber-100/70">
             These accounts cannot sign in to the CA portal until an administrator records the certificate-of-practice
             check. Prava has no ICAI integration and never claims automatic verification.
           </p>
@@ -286,7 +286,7 @@ export default function AdminCaManagement() {
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-semibold text-white">{ca.fullName}</p>
                         <StatusBadge status={ca.status} />
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[11px] font-semibold ${
                           ca.verified
                             ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                             : "border-amber-500/30 bg-amber-500/10 text-amber-300"
@@ -295,24 +295,24 @@ export default function AdminCaManagement() {
                           {ca.verified ? "verified" : "verification pending"}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
+                      <p className="mt-0.5 text-xs text-slate-400">
                         {ca.email}{ca.phone ? ` · ${ca.phone}` : ""}
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <p className="mt-1 text-xs text-slate-500">
                         {ca.membershipNumber} · {ca.firmName || "Independent practice"} · {ca.specialization}
                       </p>
                       {ca.verifiedAt ? (
-                        <p className="mt-0.5 text-[11px] text-emerald-300/80">
+                        <p className="mt-0.5 text-xs text-emerald-300/80">
                           Verified {new Date(ca.verifiedAt).toLocaleDateString("en-IN")}
                           {ca.verificationNote ? ` — ${ca.verificationNote}` : ""}
                         </p>
                       ) : null}
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {(ca.assignedBusinesses ?? []).length === 0 ? (
-                          <span className="text-[11px] italic text-slate-500">No assigned businesses</span>
+                          <span className="text-xs italic text-slate-500">No assigned businesses</span>
                         ) : (
                           ca.assignedBusinesses.map((assignment) => (
-                            <span key={assignment.businessId} className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-[11px] text-slate-300">
+                            <span key={assignment.businessId} className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2 py-0.5 text-xs text-slate-300">
                               {assignment.businessName}
                               <button
                                 type="button"
@@ -327,7 +327,7 @@ export default function AdminCaManagement() {
                           ))
                         )}
                       </div>
-                      <p className="mt-2 text-[11px] text-slate-500">
+                      <p className="mt-2 text-xs text-slate-500">
                         {ca.workload?.reviews ?? 0} reviews recorded · {ca.workload?.approvals ?? 0} approvals
                       </p>
                     </div>
@@ -337,7 +337,7 @@ export default function AdminCaManagement() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 border-slate-800 text-[11px] text-slate-200"
+                      className="h-7 border-slate-800 text-xs text-slate-200"
                       onClick={() => {
                         setVerifyTarget(ca);
                         setVerifyNote(ca.verificationNote || "");
@@ -349,7 +349,7 @@ export default function AdminCaManagement() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 border-slate-800 text-[11px] text-slate-200"
+                      className="h-7 border-slate-800 text-xs text-slate-200"
                       onClick={() => {
                         setEditTarget(ca);
                         setEditForm({
@@ -369,7 +369,7 @@ export default function AdminCaManagement() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 border-slate-800 text-[11px] text-slate-200"
+                      className="h-7 border-slate-800 text-xs text-slate-200"
                       onClick={() => setAssignTarget(ca)}
                     >
                       <UserCheck className="mr-1 size-3" />
@@ -378,7 +378,7 @@ export default function AdminCaManagement() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 border-slate-800 text-[11px] text-slate-200"
+                      className="h-7 border-slate-800 text-xs text-slate-200"
                       onClick={() => setResetTarget(ca)}
                     >
                       <KeyRound className="mr-1 size-3" />
@@ -389,7 +389,7 @@ export default function AdminCaManagement() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-7 border-amber-500/30 text-[11px] text-amber-300"
+                          className="h-7 border-amber-500/30 text-xs text-amber-300"
                           onClick={() => {
                             setConfirm({ ca, next: "suspended" });
                             setReason("");
@@ -400,7 +400,7 @@ export default function AdminCaManagement() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="h-7 border-red-500/30 text-[11px] text-red-300"
+                          className="h-7 border-red-500/30 text-xs text-red-300"
                           onClick={() => {
                             setConfirm({ ca, next: "revoked" });
                             setReason("");
@@ -413,7 +413,7 @@ export default function AdminCaManagement() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-7 border-emerald-500/30 text-[11px] text-emerald-300"
+                        className="h-7 border-emerald-500/30 text-xs text-emerald-300"
                         onClick={() => {
                           setConfirm({ ca, next: "active" });
                           setReason("");
@@ -435,7 +435,7 @@ export default function AdminCaManagement() {
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Add a Chartered Accountant</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               Creates the professional account and login credential. Verification is recorded separately after the manual
               certificate-of-practice check.
             </DialogDescription>
@@ -506,7 +506,7 @@ export default function AdminCaManagement() {
         <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Edit professional information</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">{editTarget?.fullName}</DialogDescription>
+            <DialogDescription className="text-xs text-slate-400">{editTarget?.fullName}</DialogDescription>
           </DialogHeader>
           <form
             className="space-y-3"
@@ -553,7 +553,7 @@ export default function AdminCaManagement() {
         <DialogContent className="max-w-md border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Record manual professional verification</DialogTitle>
-            <DialogDescription className="text-[11px] leading-5 text-slate-400">
+            <DialogDescription className="text-xs leading-5 text-slate-400">
               Confirm that you have inspected {verifyTarget?.fullName}'s certificate of practice and ICAI membership
               ({verifyTarget?.membershipNumber}). This records an attributable administrative decision; it is not an
               automated verification.
@@ -596,7 +596,7 @@ export default function AdminCaManagement() {
         <DialogContent className="max-w-md border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Assign a business to {assignTarget?.fullName}</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               The professional gains read access to this workspace's documents, workings and tasks. Removal revokes it.
             </DialogDescription>
           </DialogHeader>
@@ -633,7 +633,7 @@ export default function AdminCaManagement() {
         <DialogContent className="max-w-md border-slate-800 bg-[#0B0F19] text-slate-200">
           <DialogHeader>
             <DialogTitle className="text-sm text-white">Reset CA password</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-400">
+            <DialogDescription className="text-xs text-slate-400">
               Sets a new password for {resetTarget?.fullName}. The plaintext is never stored or returned.
             </DialogDescription>
           </DialogHeader>
@@ -665,7 +665,7 @@ export default function AdminCaManagement() {
               <AlertTriangle className={confirm?.next === "suspended" ? "size-4 text-amber-400" : confirm?.next === "revoked" ? "size-4 text-red-400" : "size-4 text-emerald-400"} />
               {confirm?.next === "suspended" ? "Suspend professional access?" : confirm?.next === "revoked" ? "Revoke professional access?" : "Reactivate professional access?"}
             </DialogTitle>
-            <DialogDescription className="text-[11px] leading-5 text-slate-400">
+            <DialogDescription className="text-xs leading-5 text-slate-400">
               {confirm?.next === "suspended"
                 ? "The CA is signed out of the portal and cannot record decisions. Existing observations and assignments are preserved."
                 : confirm?.next === "revoked"
@@ -675,7 +675,7 @@ export default function AdminCaManagement() {
           </DialogHeader>
           {confirm ? (
             <div className="space-y-3">
-              <div className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-[11px]">
+              <div className="rounded-lg border border-slate-800 bg-[#06090F] px-3 py-2 text-xs">
                 <p className="font-semibold text-white">{confirm.ca.fullName}</p>
                 <p className="text-slate-500">{confirm.ca.membershipNumber}</p>
               </div>

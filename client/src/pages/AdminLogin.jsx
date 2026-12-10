@@ -46,14 +46,8 @@ export default function AdminLogin() {
           <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
 
           <div className="border-b border-white/[0.06] px-7 py-7 bg-white/[0.01]">
-            <div className="flex items-center gap-2">
-              <span className="eyebrow-chip inline-flex items-center gap-1.5 border-cyan-500/30 text-cyan-400 bg-cyan-500/10">
-                <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
-                PROTECTED ADMIN CONSOLE
-              </span>
-            </div>
             <h1 className="mt-3 text-2xl font-medium tracking-tight text-white">
-              Administrator <span className="text-slate-400">Sign In</span>
+              Admin sign in
             </h1>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
               Use designated administrator credentials to access audited security controls and CA governance.
@@ -89,7 +83,7 @@ export default function AdminLogin() {
                 className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
                 required
               />
-              <p className="text-[11px] leading-relaxed text-slate-400">
+              <p className="text-xs leading-relaxed text-slate-400">
                 This session is limited to eight hours and is logged in the administrator audit trail.
               </p>
             </div>

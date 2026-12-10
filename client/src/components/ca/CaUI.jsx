@@ -38,7 +38,7 @@ const TONES = {
 export function StatusBadge({ tone = "neutral", children, className = "" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase tracking-wide ${TONES[tone] ?? TONES.neutral} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[11px] font-semibold ${TONES[tone] ?? TONES.neutral} ${className}`}
     >
       {children}
     </span>
@@ -80,7 +80,7 @@ export function Panel({ title, description, actions, children, className = "", a
         <div className="mb-4 flex flex-col gap-3 border-b border-slate-800/70 pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {title ? <h2 className="text-sm font-semibold text-white">{title}</h2> : null}
-            {description ? <p className="mt-0.5 text-[11px] text-slate-400">{description}</p> : null}
+            {description ? <p className="mt-0.5 text-xs text-slate-400">{description}</p> : null}
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
@@ -102,7 +102,7 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "cyan" }) {
   return (
     <div className="rounded-2xl border border-slate-800/80 bg-[#0A0F16] p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-semibold text-slate-400">{label}</p>
+        <p className="text-xs font-semibold text-slate-400">{label}</p>
         {Icon ? (
           <span className={`grid size-7 place-items-center rounded-lg border ${accents[tone] ?? accents.cyan}`}>
             <Icon className="size-3.5" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "cyan" }) {
         ) : null}
       </div>
       <p className="mt-2 tabular-nums text-2xl font-semibold text-white">{value ?? 0}</p>
-      {hint ? <p className="mt-1 text-[11px] text-slate-500">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
     </div>
   );
 }
@@ -120,7 +120,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 px-5 py-10 text-center">
       {Icon ? <Icon className="size-7 text-slate-600" aria-hidden="true" /> : null}
       <p className="mt-3 text-sm font-semibold text-slate-200">{title}</p>
-      {description ? <p className="mt-1 max-w-sm text-[11px] leading-5 text-slate-500">{description}</p> : null}
+      {description ? <p className="mt-1 max-w-sm text-xs leading-5 text-slate-500">{description}</p> : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
@@ -164,9 +164,9 @@ export function ErrorBlock({ message, onRetry }) {
 export function Field({ label, children, hint }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-[11px] font-semibold text-slate-300">{label}</span>
+      <span className="text-xs font-semibold text-slate-300">{label}</span>
       {children}
-      {hint ? <span className="block text-[11px] text-slate-500">{hint}</span> : null}
+      {hint ? <span className="block text-xs text-slate-500">{hint}</span> : null}
     </label>
   );
 }

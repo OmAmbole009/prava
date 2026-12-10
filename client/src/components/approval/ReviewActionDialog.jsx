@@ -80,14 +80,14 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
             <ShieldCheck className="size-4 text-slate-400 dark:text-slate-400" aria-hidden="true" />
             Record professional decision
           </DialogTitle>
-          <DialogDescription className="text-[11px] text-slate-600 dark:text-slate-400">
+          <DialogDescription className="text-xs text-slate-600 dark:text-slate-400">
             {task?.title || "Task"} · Evidence ref {task?.evidenceReference || "pending"}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3">
           <div>
-            <Label htmlFor="ca-decision" className="text-[11px]">Decision</Label>
+            <Label htmlFor="ca-decision" className="text-xs">Decision</Label>
             <select
               id="ca-decision"
               value={decision}
@@ -104,7 +104,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
           </div>
 
           <div>
-            <Label htmlFor="ca-title" className="text-[11px]">Observation title</Label>
+            <Label htmlFor="ca-title" className="text-xs">Observation title</Label>
             <Input
               id="ca-title"
               value={observationTitle}
@@ -116,7 +116,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
           </div>
 
           <div>
-            <Label htmlFor="ca-notes" className="text-[11px]">Review notes (minimum 10 characters)</Label>
+            <Label htmlFor="ca-notes" className="text-xs">Review notes (minimum 10 characters)</Label>
             <Textarea
               id="ca-notes"
               value={detailedNotes}
@@ -129,7 +129,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
           </div>
 
           <div>
-            <Label htmlFor="ca-cert" className="text-[11px]">Certificate reference (optional)</Label>
+            <Label htmlFor="ca-cert" className="text-xs">Certificate reference (optional)</Label>
             <Input
               id="ca-cert"
               value={certificateReference}
@@ -140,7 +140,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
             />
           </div>
 
-          <label className="flex items-start gap-2 text-[11px] text-slate-700 dark:text-slate-300">
+          <label className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
               checked={evidenceReviewed}
@@ -152,12 +152,12 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
 
           {consequential && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5">
-              <p className="flex items-start gap-1.5 text-[11px] text-amber-900 dark:text-amber-200">
+              <p className="flex items-start gap-1.5 text-xs text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 A recorded decision is attributable and permanent. Later changes to this evidence will invalidate the
                 approval rather than overwrite it.
               </p>
-              <label className="mt-2 flex items-start gap-2 text-[11px] font-medium text-amber-900 dark:text-amber-100">
+              <label className="mt-2 flex items-start gap-2 text-xs font-medium text-amber-900 dark:text-amber-100">
                 <input
                   type="checkbox"
                   checked={confirmed}

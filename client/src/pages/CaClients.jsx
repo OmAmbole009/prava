@@ -60,7 +60,7 @@ export default function CaClients() {
             }`}
             aria-pressed={compliance === item.key}
           >
-            <p className="text-[11px] text-slate-400">{item.label}</p>
+            <p className="text-xs text-slate-400">{item.label}</p>
             <p className="mt-1.5 tabular-nums text-2xl font-semibold text-white">{counts[item.key] ?? 0}</p>
           </button>
         ))}
@@ -135,7 +135,7 @@ export default function CaClients() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-semibold text-white">{client.name}</h3>
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                      <p className="mt-0.5 truncate text-xs text-slate-500">
                         {client.legalName && client.legalName !== client.name ? client.legalName : client.industry}
                       </p>
                     </div>
@@ -144,7 +144,7 @@ export default function CaClients() {
                     </StatusBadge>
                   </div>
 
-                  <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                  <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">GSTIN</dt>
                       <dd className="mt-0.5 truncate tabular-nums text-slate-300">{client.gstin || "Not recorded"}</dd>
@@ -164,7 +164,7 @@ export default function CaClients() {
                   </dl>
 
                   {client.openRequirements > 0 ? (
-                    <p className="mt-2.5 flex items-start gap-1.5 text-[11px] text-amber-300/90">
+                    <p className="mt-2.5 flex items-start gap-1.5 text-xs text-amber-300/90">
                       <FileWarning className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                       {client.openRequirements} document requirement{client.openRequirements === 1 ? "" : "s"} still pending.
                     </p>
@@ -172,13 +172,13 @@ export default function CaClients() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-800/70 pt-3">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-500">
                     <ShieldCheck className="size-3" aria-hidden="true" />
                     Assigned client
                   </span>
                   <Link
                     href={`/ca/clients/${client.id}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-sky-300 hover:text-sky-200"
                   >
                     Open profile
                     <ArrowRight className="size-3.5" />

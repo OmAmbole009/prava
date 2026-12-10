@@ -50,7 +50,7 @@ function DocumentPreview({ doc, onClose }) {
       <DialogContent className="max-w-5xl border-slate-800 bg-[#0A0F16] text-slate-200">
         <DialogHeader>
           <DialogTitle className="text-sm text-white">{doc.originalName}</DialogTitle>
-          <DialogDescription className="text-[11px] text-slate-400">
+          <DialogDescription className="text-xs text-slate-400">
             Source document · {doc.documentType} · {doc.status?.replaceAll("_", " ")}
           </DialogDescription>
         </DialogHeader>
@@ -110,7 +110,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
             <MessageSquarePlus className="size-4 text-slate-400" aria-hidden="true" />
             Request information from {business.name}
           </DialogTitle>
-          <DialogDescription className="text-[11px] text-slate-400">
+          <DialogDescription className="text-xs text-slate-400">
             This creates a tracked action item in the client's workspace. The business sees it in its Action Center and its
             resolution status is recorded here.
           </DialogDescription>
@@ -130,7 +130,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
           }}
         >
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Request type</span>
+            <span className="text-xs font-semibold text-slate-300">Request type</span>
             <select value={type} onChange={(event) => setType(event.target.value)} className={inputClass}>
               <option value="missing_information">Missing document / information</option>
               <option value="review_document">Document correction</option>
@@ -139,7 +139,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Related task (optional)</span>
+            <span className="text-xs font-semibold text-slate-300">Related task (optional)</span>
             <select value={taskId} onChange={(event) => setTaskId(event.target.value)} className={inputClass}>
               <option value="">Not linked to a task</option>
               {tasks.map((task) => (
@@ -151,7 +151,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Subject</span>
+            <span className="text-xs font-semibold text-slate-300">Subject</span>
             <Input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -164,7 +164,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Details</span>
+            <span className="text-xs font-semibold text-slate-300">Details</span>
             <Textarea
               value={description}
               onChange={(event) => setDescription(event.target.value)}
@@ -178,7 +178,7 @@ function RequestDialog({ open, onOpenChange, business, tasks }) {
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Priority</span>
+            <span className="text-xs font-semibold text-slate-300">Priority</span>
             <select value={priority} onChange={(event) => setPriority(event.target.value)} className={inputClass}>
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -260,7 +260,7 @@ export default function CaClientDetail() {
     <CaLayout>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Link href="/ca/clients" className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300 hover:text-sky-200">
+          <Link href="/ca/clients" className="inline-flex items-center gap-1 text-xs font-semibold text-sky-300 hover:text-sky-200">
             <ArrowLeft className="size-3.5" />
             Back to client portfolio
           </Link>
@@ -272,7 +272,7 @@ export default function CaClientDetail() {
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <StatusBadge tone={business.status === "active" ? "emerald" : "amber"}>{business.status}</StatusBadge>
             {business.gstStatus ? <StatusBadge tone="neutral">GST {business.gstStatus.replaceAll("_", " ")}</StatusBadge> : null}
-            <span className=" text-[11px] text-slate-500">
+            <span className=" text-xs text-slate-500">
               GSTIN {business.gstin || "—"} · PAN {business.pan || "—"}
             </span>
           </div>
@@ -296,9 +296,9 @@ export default function CaClientDetail() {
           { label: "Reviews recorded", value: summary.reviews, hint: `${summary.invalidatedApprovals} invalidated` },
         ].map((item) => (
           <div key={item.label} className="rounded-2xl border border-slate-800/80 bg-[#0A0F16] p-4">
-            <p className="text-[11px] text-slate-400">{item.label}</p>
+            <p className="text-xs text-slate-400">{item.label}</p>
             <p className="mt-1.5 tabular-nums text-xl font-semibold text-white">{item.value ?? 0}</p>
-            {item.hint ? <p className="mt-1 text-[11px] text-slate-500">{item.hint}</p> : null}
+            {item.hint ? <p className="mt-1 text-xs text-slate-500">{item.hint}</p> : null}
           </div>
         ))}
       </div>
@@ -317,7 +317,7 @@ export default function CaClientDetail() {
             <TabsTrigger
               key={value}
               value={value}
-              className="rounded-lg px-3 py-1.5 text-[11px] font-semibold text-slate-400 data-[state=active]:bg-sky-500/15 data-[state=active]:text-sky-200"
+              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 data-[state=active]:bg-sky-500/15 data-[state=active]:text-sky-200"
             >
               {label}
             </TabsTrigger>
@@ -343,7 +343,7 @@ export default function CaClientDetail() {
                   ["Tax system", business.taxSystem],
                 ].map(([label, value]) => (
                   <div key={label}>
-                    <dt className="text-[11px] text-slate-500">{label}</dt>
+                    <dt className="text-xs text-slate-500">{label}</dt>
                     <dd className="mt-0.5 break-words text-xs text-slate-200">{value}</dd>
                   </div>
                 ))}
@@ -353,11 +353,11 @@ export default function CaClientDetail() {
             <div className="space-y-4">
               <Panel title="Assigned financial periods">
                 {(data.financialPeriods ?? []).length === 0 ? (
-                  <p className="text-[11px] text-slate-500">No task periods have been recorded for this client.</p>
+                  <p className="text-xs text-slate-500">No task periods have been recorded for this client.</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {data.financialPeriods.map((period) => (
-                      <li key={period} className="rounded-lg border border-slate-800/70 bg-slate-900/30 px-2.5 py-1.5 text-[11px] text-slate-300">
+                      <li key={period} className="rounded-lg border border-slate-800/70 bg-slate-900/30 px-2.5 py-1.5 text-xs text-slate-300">
                         {period}
                       </li>
                     ))}
@@ -367,7 +367,7 @@ export default function CaClientDetail() {
 
               <Panel title="Pending document requirements">
                 {(data.pendingRequirements ?? []).length === 0 ? (
-                  <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
+                  <p className="flex items-center gap-1.5 text-xs text-emerald-300">
                     <CheckCircle2 className="size-3.5" />
                     No pending requirements recorded.
                   </p>
@@ -375,8 +375,8 @@ export default function CaClientDetail() {
                   <ul className="space-y-2">
                     {data.pendingRequirements.slice(0, 6).map((req) => (
                       <li key={req.id} className="rounded-lg border border-amber-500/20 bg-amber-500/[0.06] p-2.5">
-                        <p className="text-[11px] font-semibold text-amber-100">{req.label}</p>
-                        <p className="mt-0.5 text-[11px] text-amber-200/70">
+                        <p className="text-xs font-semibold text-amber-100">{req.label}</p>
+                        <p className="mt-0.5 text-xs text-amber-200/70">
                           {req.taskTitle || "Task"} · {req.status.replaceAll("_", " ")}
                         </p>
                       </li>
@@ -396,7 +396,7 @@ export default function CaClientDetail() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[780px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
+                    <tr className="border-b border-slate-800/70 text-xs text-slate-500">
                       <th className="px-2 py-2 font-semibold">Document</th>
                       <th className="px-2 py-2 font-semibold">Type</th>
                       <th className="px-2 py-2 font-semibold">Status</th>
@@ -422,7 +422,7 @@ export default function CaClientDetail() {
                         <tr key={doc.id} className="hover:bg-white/[0.02]">
                           <td className="px-2 py-3">
                             <p className="max-w-[220px] truncate font-medium text-slate-100">{doc.originalName}</p>
-                            <p className="text-[11px] text-slate-500">{formatDate(doc.createdAt)}</p>
+                            <p className="text-xs text-slate-500">{formatDate(doc.createdAt)}</p>
                           </td>
                           <td className="px-2 py-3 text-slate-400">{doc.documentType?.replaceAll("_", " ")}</td>
                           <td className="px-2 py-3">
@@ -433,21 +433,21 @@ export default function CaClientDetail() {
                           <td className="px-2 py-3">
                             {extraction ? (
                               <div>
-                                <p className=" text-[11px] text-slate-200">{extraction.invoiceNumber || "—"}</p>
-                                <p className="text-[11px] text-slate-500">
+                                <p className=" text-xs text-slate-200">{extraction.invoiceNumber || "—"}</p>
+                                <p className="text-xs text-slate-500">
                                   {extraction.vendorName || "Vendor not read"} · {inr(extraction.totalMinor)}
                                 </p>
                               </div>
                             ) : (
-                              <span className="text-[11px] text-slate-500">Not extracted</span>
+                              <span className="text-xs text-slate-500">Not extracted</span>
                             )}
                           </td>
-                          <td className="px-2 py-3 text-[11px] text-slate-300">
+                          <td className="px-2 py-3 text-xs text-slate-300">
                             {confidence !== null ? `${confidence.toFixed(0)}%` : "—"}
                           </td>
                           <td className="px-2 py-3">
                             {flags.length === 0 ? (
-                              <span className="text-[11px] text-emerald-300">Clean</span>
+                              <span className="text-xs text-emerald-300">Clean</span>
                             ) : (
                               <div className="flex flex-wrap gap-1">
                                 {flags.map((flag) => (
@@ -463,7 +463,7 @@ export default function CaClientDetail() {
                               variant="ghost"
                               size="sm"
                               onClick={() => setPreviewDoc(doc)}
-                              className="h-7 text-[11px] text-sky-300 hover:bg-sky-500/10"
+                              className="h-7 text-xs text-sky-300 hover:bg-sky-500/10"
                             >
                               <Eye className="mr-1 size-3.5" />
                               Inspect
@@ -487,7 +487,7 @@ export default function CaClientDetail() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[860px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
+                    <tr className="border-b border-slate-800/70 text-xs text-slate-500">
                       <th className="px-2 py-2 font-semibold">Period</th>
                       <th className="px-2 py-2 font-semibold">Status</th>
                       <th className="px-2 py-2 text-right font-semibold">Taxable value</th>
@@ -501,7 +501,7 @@ export default function CaClientDetail() {
                   <tbody className="divide-y divide-slate-800/50">
                     {data.gst.preparations.map((prep) => (
                       <tr key={prep.id}>
-                        <td className="px-2 py-3 text-[11px] text-slate-300">
+                        <td className="px-2 py-3 text-xs text-slate-300">
                           {formatDate(prep.periodStart)} → {formatDate(prep.periodEnd)}
                         </td>
                         <td className="px-2 py-3">
@@ -523,7 +523,7 @@ export default function CaClientDetail() {
 
           <Panel title="GST tasks">
             {(data.gst?.tasks ?? []).length === 0 ? (
-              <p className="text-[11px] text-slate-500">No GST tasks recorded for this client.</p>
+              <p className="text-xs text-slate-500">No GST tasks recorded for this client.</p>
             ) : (
               <ul className="space-y-2">
                 {data.gst.tasks.map((task) => (
@@ -532,7 +532,7 @@ export default function CaClientDetail() {
                       <Link href={`/ca/tasks/${task.id}`} className="text-xs font-semibold text-slate-100 hover:text-sky-300">
                         {task.title}
                       </Link>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-xs text-slate-500">
                         {formatDate(task.periodStart)} → {formatDate(task.periodEnd)}
                       </p>
                     </div>
@@ -556,14 +556,14 @@ export default function CaClientDetail() {
                       <Link href={`/ca/tasks/${task.id}`} className="text-xs font-semibold text-slate-100 hover:text-sky-300">
                         {task.title}
                       </Link>
-                      <p className="mt-0.5 text-[11px] text-slate-500">{task.type.replaceAll("_", " ")}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{task.type.replaceAll("_", " ")}</p>
                     </div>
                     <StatusBadge tone="neutral">{task.status?.replaceAll("_", " ")}</StatusBadge>
                   </li>
                 ))}
               </ul>
             )}
-            <p className="mt-3 rounded-lg border border-slate-800/70 bg-slate-900/30 p-2.5 text-[11px] leading-4 text-slate-400">
+            <p className="mt-3 rounded-lg border border-slate-800/70 bg-slate-900/30 p-2.5 text-xs leading-4 text-slate-400">
               {data.directTax?.note}
             </p>
           </Panel>
@@ -577,7 +577,7 @@ export default function CaClientDetail() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800/70 text-[11px] text-slate-500">
+                    <tr className="border-b border-slate-800/70 text-xs text-slate-500">
                       <th className="px-2 py-2 font-semibold">Task</th>
                       <th className="px-2 py-2 font-semibold">Period</th>
                       <th className="px-2 py-2 font-semibold">Status</th>
@@ -591,9 +591,9 @@ export default function CaClientDetail() {
                       <tr key={task.id} className="hover:bg-white/[0.02]">
                         <td className="px-2 py-3">
                           <p className="font-medium text-slate-100">{task.title}</p>
-                          <p className="text-[11px] text-slate-500">{task.type.replaceAll("_", " ")}</p>
+                          <p className="text-xs text-slate-500">{task.type.replaceAll("_", " ")}</p>
                         </td>
-                        <td className="px-2 py-3 text-[11px] text-slate-400">
+                        <td className="px-2 py-3 text-xs text-slate-400">
                           {formatDate(task.periodStart)} → {formatDate(task.periodEnd)}
                         </td>
                         <td className="px-2 py-3">
@@ -602,9 +602,9 @@ export default function CaClientDetail() {
                           </StatusBadge>
                         </td>
                         <td className="px-2 py-3 tabular-nums text-slate-300">{task.requirementsMissing}</td>
-                        <td className="px-2 py-3 text-[11px] text-slate-500">{formatDate(task.updatedAt)}</td>
+                        <td className="px-2 py-3 text-xs text-slate-500">{formatDate(task.updatedAt)}</td>
                         <td className="px-2 py-3 text-right">
-                          <Link href={`/ca/tasks/${task.id}`} className="text-[11px] font-semibold text-sky-300 hover:text-sky-200">
+                          <Link href={`/ca/tasks/${task.id}`} className="text-xs font-semibold text-sky-300 hover:text-sky-200">
                             Review
                           </Link>
                         </td>
@@ -628,7 +628,7 @@ export default function CaClientDetail() {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <p className="text-xs font-semibold text-slate-100">{review.observationTitle}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500">
+                        <p className="mt-0.5 text-xs text-slate-500">
                           {review.taskTitle || `Task #${review.taskId}`} · {review.reviewerName || "Chartered Accountant"}
                           {review.membershipNumber ? ` (${review.membershipNumber})` : ""}
                         </p>
@@ -638,14 +638,14 @@ export default function CaClientDetail() {
                         {review.invalidatedAt ? <StatusBadge tone="red">invalidated</StatusBadge> : null}
                       </div>
                     </div>
-                    <p className="mt-2 whitespace-pre-wrap text-[11px] leading-5 text-slate-300">{review.detailedNotes}</p>
+                    <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-300">{review.detailedNotes}</p>
                     {review.invalidatedAt ? (
-                      <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-red-500/25 bg-red-500/10 p-2 text-[11px] text-red-200">
+                      <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-red-500/25 bg-red-500/10 p-2 text-xs text-red-200">
                         <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                         Invalidated {formatDateTime(review.invalidatedAt)}: {review.invalidationReason || "evidence changed"}
                       </p>
                     ) : null}
-                    <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-[11px] text-slate-500">
+                    <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-xs text-slate-500">
                       <span>{formatDateTime(review.createdAt)}</span>
                       {review.certificateReference ? <span className="tabular-nums">Cert {review.certificateReference}</span> : null}
                       <Link href={`/ca/tasks/${review.taskId}`} className="font-semibold text-sky-300 hover:text-sky-200">
@@ -668,8 +668,8 @@ export default function CaClientDetail() {
                 {data.activity.map((entry, index) => (
                   <li key={`${entry.entityType}-${entry.entityId}-${index}`} className="relative">
                     <span className="absolute -left-[21px] top-1 size-2 rounded-full bg-sky-400" />
-                    <p className="text-[11px] font-medium text-slate-200">{String(entry.action || "").replaceAll("_", " ")}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-xs font-medium text-slate-200">{String(entry.action || "").replaceAll("_", " ")}</p>
+                    <p className="text-xs text-slate-500">
                       {entry.entityType}
                       {entry.entityId ? ` #${entry.entityId}` : ""}
                       {entry.actorName ? ` · ${entry.actorName}` : ""} · {formatDateTime(entry.createdAt)}

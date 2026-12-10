@@ -101,7 +101,7 @@ export default function AdminIntegrations() {
                     </div>
                     <div>
                       <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{labels[type]}</h2>
-                      <p className={`mt-0.5 tabular-nums text-[10px] uppercase tracking-wider ${ready ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
+                      <p className={`mt-0.5 tabular-nums text-[11px] ${ready ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
                         {ready ? "Ready for verification" : "Not ready for activation"}
                       </p>
                     </div>
@@ -154,7 +154,7 @@ export default function AdminIntegrations() {
                   </Button>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/80 dark:border-white/[0.06] dark:bg-[#0A0F16] p-3 text-[11px] leading-5 text-slate-600 dark:text-[#94A3B8]">
+                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/80 dark:border-white/[0.06] dark:bg-[#0A0F16] p-3 text-xs leading-5 text-slate-600 dark:text-[#94A3B8]">
                   {"Activation gate: " + item.configuredCount + " of " + item.requiredCount + " server requirements are present; metadata is " + (item.metadataComplete ? "complete" : "incomplete") + ". No secret values are shown or stored here."}
                 </div>
               </section>);

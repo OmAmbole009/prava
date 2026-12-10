@@ -30,7 +30,7 @@ import {
   Scale,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
+  MessagesSquare,
   Trash2,
 } from "lucide-react";
 import {
@@ -337,7 +337,7 @@ export default function DocumentReview() {
           <div className="flex items-center gap-1.5">
             {confidence && (
               <span
-                className={`rounded px-1.5 py-0.5 text-[9px] tabular-nums font-medium border ${
+                className={`rounded px-1.5 py-0.5 text-[11px] tabular-nums font-medium border ${
                   confidence.confidence === "high"
                     ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                     : confidence.confidence === "medium"
@@ -350,7 +350,7 @@ export default function DocumentReview() {
               </span>
             )}
             {issue && (
-              <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.2 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+              <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.2 text-xs font-semibold text-amber-600 dark:text-amber-400">
                 {issue}
               </span>
             )}
@@ -392,7 +392,7 @@ export default function DocumentReview() {
                   Doc #{documentId}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] tabular-nums font-semibold uppercase ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] tabular-nums font-semibold ${
                     document.status === "extracted"
                       ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
                       : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
@@ -405,10 +405,10 @@ export default function DocumentReview() {
                   />
                   {document.status.replaceAll("_", " ")}
                 </span>
-                <span className="rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/25 px-2 py-0.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/25 px-2 py-0.5 text-xs font-semibold">
                   {extraction.model || "engine not recorded"}
                 </span>
-                <span className="rounded-full bg-slate-500/10 text-slate-300 border border-border px-2 py-0.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-slate-500/10 text-slate-300 border border-border px-2 py-0.5 text-xs font-semibold">
                   {(parsedExtractedData?.documentType || document.documentType || "other").replaceAll("_", " ")}
                 </span>
               </div>
@@ -470,7 +470,7 @@ export default function DocumentReview() {
                   ? "Statutory Tax Invariant Balanced"
                   : `Tax Invariant Discrepancy: Variance of ₹${variance.toFixed(2)}`}
               </p>
-              <p className="text-[11px] opacity-90">
+              <p className="text-xs opacity-90">
                 Taxable (₹{draft.taxableValue || "0.00"}) + Taxes (₹{(numCgst + numSgst + numIgst).toFixed(2)}) = Total (₹{draft.total || "0.00"})
               </p>
             </div>
@@ -482,7 +482,7 @@ export default function DocumentReview() {
               onClick={handleAutoBalance}
               className="text-xs h-8 bg-amber-600 hover:bg-amber-700 text-white font-semibold shrink-0 gap-1"
             >
-              <Sparkles className="size-3" /> Auto-Balance
+              <MessagesSquare className="size-3" /> Auto-Balance
             </Button>
           )}
         </div>
@@ -494,14 +494,14 @@ export default function DocumentReview() {
               <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2.5 text-xs">
                 <div className="flex items-center gap-2 text-muted-foreground font-medium">
                   <FileText className="size-4 text-slate-400" />
-                  <span className="truncate max-w-[280px] text-[11px] text-foreground font-semibold">
+                  <span className="truncate max-w-[280px] text-xs text-foreground font-semibold">
                     {document.originalName}
                   </span>
                 </div>
                 <a
                   href={sourceUrl}
                   download={document.originalName}
-                  className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground font-semibold"
+                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground font-semibold"
                 >
                   <Download className="size-3" /> Download
                 </a>
@@ -534,13 +534,13 @@ export default function DocumentReview() {
               </div>
 
               <div className="rounded-xl border border-border bg-muted/40 p-4">
-                <p className="text-[11px] text-muted-foreground">Current Status</p>
+                <p className="text-xs text-muted-foreground">Current Status</p>
                 <p className="mt-1 tabular-nums text-sm font-semibold text-foreground">{document.status.replaceAll("_", " ")}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   Extraction confidence:{" "}
                   {extraction.confidenceBps ? `${(extraction.confidenceBps / 100).toFixed(0)}%` : "not scored"}
                 </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Verification:{" "}
                   <span className="tabular-nums font-semibold text-foreground">
                     {(parsedExtractedData?.verification?.status || "unverified").replaceAll("_", " ")}
@@ -549,7 +549,7 @@ export default function DocumentReview() {
               </div>
 
               <div>
-                <p className="text-[11px] text-muted-foreground">Review Reasons</p>
+                <p className="text-xs text-muted-foreground">Review Reasons</p>
                 <div className="mt-3 space-y-2">
                   {reviewReasons.length ? (
                     reviewReasons.map((reason) => (
@@ -568,7 +568,7 @@ export default function DocumentReview() {
               </div>
 
               <div>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Financial Checks ({validationChecks.filter(c => c.status === "pass").length}/{validationChecks.length} passed)
                 </p>
                 <div className="mt-3 space-y-1.5">
@@ -576,7 +576,7 @@ export default function DocumentReview() {
                     validationChecks.map((check) => (
                       <div
                         key={check.key}
-                        className={`flex items-start gap-2 rounded-lg border p-2 text-[11px] leading-4 ${
+                        className={`flex items-start gap-2 rounded-lg border p-2 text-xs leading-4 ${
                           check.status === "pass"
                             ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400"
                             : check.status === "fail"
@@ -593,7 +593,7 @@ export default function DocumentReview() {
                       </div>
                     ))
                   ) : (
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       No financial checks were recorded for this extraction.
                     </p>
                   )}
@@ -605,7 +605,7 @@ export default function DocumentReview() {
                   <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
                   Review Boundary
                 </div>
-                <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
                   Approving a document confirms its extracted fields for this workspace. It does not file or submit any return.
                 </p>
               </div>
@@ -648,7 +648,7 @@ export default function DocumentReview() {
                       Line Items ({draft.items?.length || 0})
                     </h3>
                     {draft.items?.length > 0 && (
-                      <span className="text-[11px] font-semibold text-slate-400 bg-secondary px-2 py-0.5 rounded-full border border-border">
+                      <span className="text-xs font-semibold text-slate-400 bg-secondary px-2 py-0.5 rounded-full border border-border">
                         Sum: ₹{itemsSumRounded.toFixed(2)}
                       </span>
                     )}
@@ -666,9 +666,9 @@ export default function DocumentReview() {
                           });
                           toast.success(`Taxable value updated to match line items sum (₹${itemsSumRounded.toFixed(2)})`);
                         }}
-                        className="h-7 text-[11px] border-amber-500/40 text-amber-500 hover:bg-amber-500/10"
+                        className="h-7 text-xs border-amber-500/40 text-amber-500 hover:bg-amber-500/10"
                       >
-                        <Sparkles className="size-3 mr-1" />
+                        <MessagesSquare className="size-3 mr-1" />
                         Sync Subtotal to Items (₹{itemsSumRounded.toFixed(2)})
                       </Button>
                     )}
@@ -686,8 +686,8 @@ export default function DocumentReview() {
 
                 {draft.items && draft.items.length > 0 ? (
                   <div className="overflow-x-auto rounded-xl border border-border bg-background/50 shadow-sm">
-                    <table className="w-full text-left text-[11px]">
-                      <thead className="bg-muted/40 border-b border-border text-[11px] font-semibold text-muted-foreground">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-muted/40 border-b border-border text-xs font-semibold text-muted-foreground">
                         <tr>
                           <th className="py-2 px-2.5 w-8">#</th>
                           <th className="py-2 px-2.5 min-w-[140px]">Description</th>
@@ -702,12 +702,12 @@ export default function DocumentReview() {
                       <tbody className="divide-y divide-border">
                         {draft.items.map((item, idx) => (
                           <tr key={idx} className="hover:bg-accent/20 transition">
-                            <td className="py-1.5 px-2.5 text-muted-foreground text-[11px]">{idx + 1}</td>
+                            <td className="py-1.5 px-2.5 text-muted-foreground text-xs">{idx + 1}</td>
                             <td className="py-1.5 px-2">
                               <Input
                                 value={item.description || ""}
                                 onChange={(e) => updateLineItem(idx, "description", e.target.value)}
-                                className="h-7 text-[11px] bg-background border-border"
+                                className="h-7 text-xs bg-background border-border"
                                 placeholder="Item description..."
                               />
                             </td>
@@ -715,7 +715,7 @@ export default function DocumentReview() {
                               <Input
                                 value={item.hsn_sac || ""}
                                 onChange={(e) => updateLineItem(idx, "hsn_sac", e.target.value)}
-                                className="h-7 text-[11px] bg-background border-border"
+                                className="h-7 text-xs bg-background border-border"
                                 placeholder="HSN/SAC"
                               />
                             </td>
@@ -725,7 +725,7 @@ export default function DocumentReview() {
                                 step="any"
                                 value={item.quantity ?? 1}
                                 onChange={(e) => updateLineItem(idx, "quantity", e.target.value)}
-                                className="h-7 text-[11px] text-right bg-background border-border"
+                                className="h-7 text-xs text-right bg-background border-border"
                               />
                             </td>
                             <td className="py-1.5 px-2 text-right">
@@ -734,7 +734,7 @@ export default function DocumentReview() {
                                 step="any"
                                 value={item.rate ?? 0}
                                 onChange={(e) => updateLineItem(idx, "rate", e.target.value)}
-                                className="h-7 text-[11px] text-right bg-background border-border"
+                                className="h-7 text-xs text-right bg-background border-border"
                               />
                             </td>
                             <td className="py-1.5 px-2 text-right">
@@ -743,7 +743,7 @@ export default function DocumentReview() {
                                 step="any"
                                 value={item.tax_rate ?? 18}
                                 onChange={(e) => updateLineItem(idx, "tax_rate", e.target.value)}
-                                className="h-7 text-[11px] text-right bg-background border-border"
+                                className="h-7 text-xs text-right bg-background border-border"
                               />
                             </td>
                             <td className="py-1.5 px-2 text-right">
@@ -752,7 +752,7 @@ export default function DocumentReview() {
                                 step="any"
                                 value={item.amount ?? 0}
                                 onChange={(e) => updateLineItem(idx, "amount", e.target.value)}
-                                className="h-7 text-[11px] font-semibold text-right bg-background border-border text-foreground"
+                                className="h-7 text-xs font-semibold text-right bg-background border-border text-foreground"
                               />
                             </td>
                             <td className="py-1.5 px-1 text-center">
@@ -776,7 +776,7 @@ export default function DocumentReview() {
                     <button
                       type="button"
                       onClick={addLineItem}
-                      className="mt-1 text-sky-400 hover:underline text-[11px] inline-flex items-center gap-1 font-semibold"
+                      className="mt-1 text-sky-400 hover:underline text-xs inline-flex items-center gap-1 font-semibold"
                     >
                       <Plus className="size-3" /> Add itemized row
                     </button>

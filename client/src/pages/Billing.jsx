@@ -156,7 +156,7 @@ export default function Billing() {
                 <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
                     <div className="flex items-start justify-between gap-4">
                         <div>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
                                 <span className="size-1.5 rounded-full bg-primary" />
                                 Workspace Billing &amp; Subscriptions
                             </span>
@@ -201,7 +201,7 @@ export default function Billing() {
                         <section className="rounded-2xl border border-border bg-card p-6 shadow-xs">
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
-                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                                         Current Entitlement
                                     </span>
                                     <h2 className="mt-2 text-xl font-semibold text-foreground">{data.subscription.planSelected ? data.currentPlan.name : "No plan selected"}</h2>
@@ -222,9 +222,9 @@ export default function Billing() {
                                     const record = data.usage.find((item) => item.metric === metric);
                                     return (
                                         <div key={metric} className="rounded-xl border border-border bg-muted/40 p-4">
-                                            <p className="text-[11px] text-muted-foreground">{label}</p>
+                                            <p className="text-xs text-muted-foreground">{label}</p>
                                             <p className="mt-1.5 tabular-nums text-xl font-semibold text-foreground">{record?.quantity ?? 0}</p>
-                                            <p className="mt-0.5 text-[11px] text-muted-foreground">Current billing period</p>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">Current billing period</p>
                                         </div>
                                     );
                                 })}
@@ -234,7 +234,7 @@ export default function Billing() {
                         {/* Configured Plans */}
                         <section className="space-y-4">
                             <div>
-                                <span className="text-[11px] font-medium text-muted-foreground">
+                                <span className="text-xs font-medium text-muted-foreground">
                                     Configured Plans
                                 </span>
                                 <h2 className="mt-1 text-lg font-semibold text-foreground">Choose a plan</h2>

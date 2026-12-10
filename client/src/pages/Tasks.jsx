@@ -83,14 +83,8 @@ export default function Tasks() {
                 {/* Header Banner */}
                 <AnimatedSection className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-sm bg-white/[0.03]">
                     <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
-                    <div className="flex items-center gap-2">
-                        <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
-                            <span className="size-1.5 rounded-full bg-sky-400" />
-                            ACCOUNTABLE WORKFLOW ENGINE
-                        </span>
-                    </div>
                     <h1 className="mt-3 text-2xl sm:text-3xl font-medium tracking-tight text-white">
-                        Transform Finance Requests into <span className="text-slate-400">Guided Workflows</span>
+                        Action items
                     </h1>
                     <p className="mt-2 text-xs text-slate-400 leading-relaxed max-w-2xl">
                         Prava collects required source documents, identifies missing information, calculates statutory amounts, and routes work directly to your CA for certification.
@@ -103,7 +97,7 @@ export default function Tasks() {
                         <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-md bg-white/[0.03]">
                             <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                             <div className="space-y-1">
-                                <span className="text-[11px] text-slate-400">
+                                <span className="text-xs text-slate-400">
                                     Launch Preparation
                                 </span>
                                 <h2 className="text-sm font-medium text-white">Choose a workflow type</h2>
@@ -139,7 +133,7 @@ export default function Tasks() {
                                                     <p className={`text-xs font-medium ${active ? "text-white" : "text-slate-300"}`}>
                                                         {option.label}
                                                     </p>
-                                                    <p className="mt-0.5 text-[11px] text-slate-400 leading-relaxed">
+                                                    <p className="mt-0.5 text-xs text-slate-400 leading-relaxed">
                                                         {option.description}
                                                     </p>
                                                 </div>
@@ -152,11 +146,11 @@ export default function Tasks() {
                             <div className="mt-6 grid gap-4 border-t border-white/[0.06] pt-5 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
                                 <div>
                                     <p className="text-xs font-medium text-white">{selected.label}</p>
-                                    <p className="text-[11px] text-slate-400">Target Month: {period}</p>
+                                    <p className="text-xs text-slate-400">Target Month: {period}</p>
                                 </div>
 
                                 <div className="flex flex-col gap-1">
-                                    <Label htmlFor="workflow-period" className="text-[11px] text-slate-400">
+                                    <Label htmlFor="workflow-period" className="text-xs text-slate-400">
                                         Period
                                     </Label>
                                     <Input
@@ -200,7 +194,7 @@ export default function Tasks() {
                                         { label: "Approved", value: (approvalCounts.approved || 0) + (approvalCounts.authorized_for_execution || 0) },
                                     ].map((stat) => (
                                         <div key={stat.label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
-                                            <p className="text-[11px] tracking-wide text-slate-400">{stat.label}</p>
+                                            <p className="text-xs text-slate-400">{stat.label}</p>
                                             <p className="mt-0.5 text-lg font-semibold text-white">{stat.value}</p>
                                         </div>
                                     ))}
@@ -235,12 +229,12 @@ export default function Tasks() {
                                                                     tone={approvalByTask.get(task.id).tone}
                                                                 />
                                                             ) : (
-                                                                <span className=" text-[11px] text-slate-400">
+                                                                <span className=" text-xs text-slate-400">
                                                                     Review status unavailable
                                                                 </span>
                                                             )}
                                                             {approvalByTask.get(task.id)?.nextAction && (
-                                                                <span className="text-[11px] text-slate-400">
+                                                                <span className="text-xs text-slate-400">
                                                                     {approvalByTask.get(task.id).nextAction.label}
                                                                 </span>
                                                             )}

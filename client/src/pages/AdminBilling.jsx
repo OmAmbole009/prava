@@ -94,7 +94,7 @@ export default function AdminBilling() {
         <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-sm backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-primary"/>
                 Internal Administration
               </span>
@@ -199,7 +199,7 @@ export default function AdminBilling() {
                 </div>
 
                 <div>
-                  <p className="text-[11px] text-muted-foreground">Feature Entitlements</p>
+                  <p className="text-xs text-muted-foreground">Feature Entitlements</p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {Object.entries(draft.features).map(([feature, enabled]) => (<button type="button" key={feature} onClick={() => setDraft({
                     ...draft,
@@ -321,18 +321,18 @@ export default function AdminBilling() {
               </div>)}
 
             <div className="mt-7 border-t border-border/60 pt-5">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Recent Audited Administrative Actions
               </p>
               <div className="mt-3 space-y-2">
                 {overview.data.auditEvents.length ? (overview.data.auditEvents.map((event) => (<div key={event.id} className="flex items-center justify-between gap-4 rounded-xl border border-border/40 bg-secondary/20 px-3.5 py-2.5 text-xs">
                       <span>
                         <span className="block font-medium text-foreground">{event.action.replaceAll("_", " ")}</span>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {event.entityType} {event.entityId ? `#${event.entityId}` : ""}
                         </span>
                       </span>
-                      <time className=" text-[11px] text-muted-foreground">
+                      <time className=" text-xs text-muted-foreground">
                         {new Date(event.createdAt).toLocaleString()}
                       </time>
                     </div>))) : (<p className="text-xs text-muted-foreground">No plan or subscription changes have been recorded.</p>)}

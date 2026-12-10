@@ -77,7 +77,7 @@ export default function PdfPreview({ url, fileName }) {
         <p className="max-w-sm text-xs leading-5 text-slate-300">
           This PDF could not be displayed inline. {error}
         </p>
-        <p className="max-w-sm text-[11px] leading-4 text-slate-500">
+        <p className="max-w-sm text-xs leading-4 text-slate-500">
           The document was still extracted; open it in a new tab to review the original.
         </p>
         <div className="flex items-center gap-2">
@@ -85,14 +85,14 @@ export default function PdfPreview({ url, fileName }) {
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
           >
             <ExternalLink className="size-3" /> Open original
           </a>
           <a
             href={url}
             download={fileName}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B0E14] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/40 hover:text-white"
           >
             Download
           </a>
@@ -126,7 +126,7 @@ export default function PdfPreview({ url, fileName }) {
             />
           </div>
         ))}
-        <p className="pb-2 text-center text-[11px] text-slate-500">
+        <p className="pb-2 text-center text-xs text-slate-500">
           {pages.length} page{pages.length === 1 ? "" : "s"}
         </p>
       </div>

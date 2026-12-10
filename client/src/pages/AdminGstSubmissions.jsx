@@ -81,7 +81,7 @@ export default function AdminGstSubmissions() {
         <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-sm backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
                 <ShieldCheck className="size-3.5 text-primary"/>
                 Administrator Register
               </span>
@@ -136,7 +136,7 @@ export default function AdminGstSubmissions() {
 
           {submissions.isLoading ? (<div className="p-8 text-xs text-muted-foreground">Loading submission metadata…</div>) : submissions.error ? (<div className="p-8 text-xs text-destructive">Unable to load submissions: {submissions.error.message}</div>) : rows.length === 0 ? (<div className="p-8 text-xs text-muted-foreground">No GST submission requests match these filters.</div>) : (<div className="overflow-x-auto">
               <table className="w-full min-w-[960px] text-left text-xs">
-                <thead className="border-b border-border/60 bg-secondary/20 text-[11px] text-muted-foreground">
+                <thead className="border-b border-border/60 bg-secondary/20 text-xs text-muted-foreground">
                   <tr>
                     <th className="px-5 py-3 font-semibold">Workspace & Task</th>
                     <th className="px-5 py-3 font-semibold">Requester</th>
@@ -150,7 +150,7 @@ export default function AdminGstSubmissions() {
                   {rows.map((row) => (<tr key={row.request.id} className="align-top transition-colors hover:bg-secondary/30">
                       <td className="px-5 py-4">
                         <p className="font-semibold text-foreground">{row.businessName}</p>
-                        <p className="mt-1 text-[11px] text-muted-foreground">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {row.taskTitle} · Request #{row.request.id}
                         </p>
                       </td>
@@ -161,19 +161,19 @@ export default function AdminGstSubmissions() {
                         <Badge variant="secondary" className="border-border/60 bg-secondary/80 text-xs font-medium text-foreground">
                           {statusLabel[row.request.status] ?? row.request.status}
                         </Badge>
-                        {row.request.reviewerNote ? (<p className="mt-2 max-w-56 text-[11px] leading-relaxed text-muted-foreground">
+                        {row.request.reviewerNote ? (<p className="mt-2 max-w-56 text-xs leading-relaxed text-muted-foreground">
                             {row.request.reviewerNote}
                           </p>) : null}
                       </td>
                       <td className="px-5 py-4">
                         <p className="text-foreground">{row.request.providerName ?? "In-House CA Network"}</p>
-                        <p className="mt-1 text-[11px] text-muted-foreground">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {row.preparation?.officialReference
                     ? `Ref: ${row.preparation.officialReference}`
                     : "No official filing reference"}
                         </p>
                       </td>
-                      <td className="px-5 py-4 text-[11px] text-muted-foreground">
+                      <td className="px-5 py-4 text-xs text-muted-foreground">
                         {new Date(row.request.createdAt).toLocaleString()}
                       </td>
                       <td className="px-5 py-4">

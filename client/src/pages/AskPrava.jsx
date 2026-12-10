@@ -10,7 +10,7 @@ import {
     FileText,
     Loader2,
     Send,
-    Sparkles,
+    MessagesSquare,
     User,
     CheckCircle2,
     AlertCircle,
@@ -142,12 +142,12 @@ export default function AskPrava() {
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-sm font-semibold text-white tracking-tight">Ask Prava AI Co-Pilot</h1>
-                                <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-400 border border-sky-500/25">
-                                    INVOICES & LEDGER GROUNDED
+                                <h1 className="text-sm font-semibold text-white tracking-tight">Ask Prava</h1>
+                                <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-400 border border-sky-500/25">
+                                    From your records
                                 </span>
                             </div>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="text-xs text-slate-400">
                                 Verified answers referencing parsed invoices, vendors, GST tax codes, and double-entry journals.
                             </p>
                         </div>
@@ -175,7 +175,7 @@ export default function AskPrava() {
                     {messages.length === 0 ? (
                         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-6">
                             <div className="flex size-14 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
-                                <Sparkles className="size-7" />
+                                <MessagesSquare className="size-7" />
                             </div>
                             <h2 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                                 What would you like to know about{" "}
@@ -239,14 +239,14 @@ export default function AskPrava() {
                                         }`}
                                     >
                                         {msg.isOutOfScope && (
-                                            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-400">
+                                            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400">
                                                 <span className="size-1.5 rounded-full bg-amber-500" />
                                                 Scope Guardrail Active
                                             </div>
                                         )}
 
                                         {isMissingDataNotice && (
-                                            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
+                                            <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
                                                 <FileSearch className="size-3 text-slate-400" />
                                                 Verified Ledger Query — Record Not Found
                                             </div>
@@ -260,8 +260,8 @@ export default function AskPrava() {
                                                         <Compass className="size-4" />
                                                     </div>
                                                     <div>
-                                                        <p className="text-[11px] font-semibold text-sky-400">
-                                                            DIRECTIVE: REDIRECTION READY
+                                                        <p className="text-xs font-semibold text-sky-400">
+                                                            Suggested page
                                                         </p>
                                                         <p className="text-xs text-white font-medium">
                                                             {redirectAction.label}
@@ -285,7 +285,7 @@ export default function AskPrava() {
 
                                         {/* Sources Grounding Bar */}
                                         {msg.sources && msg.sources.length > 0 && (
-                                            <div className="mt-3 border-t border-white/[0.06] pt-2 text-[11px] text-slate-400">
+                                            <div className="mt-3 border-t border-white/[0.06] pt-2 text-xs text-slate-400">
                                                 <span className="tabular-nums text-slate-300 font-semibold">
                                                     Verified Sources:{" "}
                                                 </span>
@@ -300,7 +300,7 @@ export default function AskPrava() {
                                                                     ? setLocation(`/tasks`)
                                                                     : null
                                                             }
-                                                            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-sky-400 hover:border-sky-500/40 transition"
+                                                            className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs text-sky-400 hover:border-sky-500/40 transition"
                                                         >
                                                             <FileText className="size-3" />
                                                             {s.title}
@@ -317,7 +317,7 @@ export default function AskPrava() {
                                                     <button
                                                         key={idx}
                                                         onClick={() => setLocation(act.path)}
-                                                        className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20 shadow-sm transition flex items-center gap-1.5"
+                                                        className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 shadow-sm transition flex items-center gap-1.5"
                                                     >
                                                         <span>{act.label}</span>
                                                         <ArrowRight className="size-3" />

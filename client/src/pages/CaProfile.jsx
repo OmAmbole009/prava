@@ -87,34 +87,34 @@ export default function CaProfile() {
                   {verified ? "Professionally verified" : "Verification pending"}
                 </StatusBadge>
                 <StatusBadge tone={data?.status === "active" ? "cyan" : "red"}>{data?.status}</StatusBadge>
-                <span className=" text-[11px] text-slate-500">{data?.membershipNumber}</span>
+                <span className=" text-xs text-slate-500">{data?.membershipNumber}</span>
               </div>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <dt className="text-[11px] text-slate-500">Firm / practice</dt>
+                  <dt className="text-xs text-slate-500">Firm / practice</dt>
                   <dd className="mt-0.5 text-xs text-slate-200">{data?.firmName || "Not recorded"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-slate-500">Specialisation</dt>
+                  <dt className="text-xs text-slate-500">Specialisation</dt>
                   <dd className="mt-0.5 text-xs text-slate-200">{data?.specialization || "Not recorded"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-slate-500">ICAI membership number</dt>
+                  <dt className="text-xs text-slate-500">ICAI membership number</dt>
                   <dd className="mt-0.5 tabular-nums text-xs text-slate-200">{data?.membershipNumber || "Not recorded"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-slate-500">Assigned businesses</dt>
+                  <dt className="text-xs text-slate-500">Assigned businesses</dt>
                   <dd className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-200">
                     <Building2 className="size-3.5 text-slate-400" />
                     {data?.assignedWorkspacesCount ?? 0}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-slate-500">Profile created</dt>
+                  <dt className="text-xs text-slate-500">Profile created</dt>
                   <dd className="mt-0.5 text-xs text-slate-200">{formatDate(data?.createdAt)}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-slate-500">Last updated</dt>
+                  <dt className="text-xs text-slate-500">Last updated</dt>
                   <dd className="mt-0.5 text-xs text-slate-200">{formatDate(data?.updatedAt)}</dd>
                 </div>
               </dl>
@@ -128,18 +128,18 @@ export default function CaProfile() {
               <ShieldCheck className="size-4" />
               {verified ? "Manual verification recorded" : "Manual verification pending"}
             </p>
-            <p className="mt-1 text-[11px] leading-4 text-slate-400">
+            <p className="mt-1 text-xs leading-4 text-slate-400">
               {verified
                 ? `An administrator recorded the manual certificate-of-practice check on ${formatDateTime(data.verifiedAt)}.`
                 : "A Prava administrator must review your certificate of practice and record the outcome before professional access is complete."}
             </p>
             {data?.verificationNote ? (
-              <p className="mt-2 rounded-lg border border-slate-800/70 bg-[#06090F] p-2 text-[11px] text-slate-300">
+              <p className="mt-2 rounded-lg border border-slate-800/70 bg-[#06090F] p-2 text-xs text-slate-300">
                 {data.verificationNote}
               </p>
             ) : null}
           </div>
-          <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-4 text-slate-500">
+          <p className="mt-3 flex items-start gap-1.5 text-xs leading-4 text-slate-500">
             <Lock className="mt-0.5 size-3.5 shrink-0" />
             Membership number, professional status and verification are administrator-controlled and cannot be edited here.
           </p>
@@ -155,7 +155,7 @@ export default function CaProfile() {
           }}
         >
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">Phone</span>
+            <span className="text-xs font-semibold text-slate-300">Phone</span>
             <Input
               value={form.phone}
               onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
@@ -165,7 +165,7 @@ export default function CaProfile() {
             />
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-300">CA firm / practice name</span>
+            <span className="text-xs font-semibold text-slate-300">CA firm / practice name</span>
             <Input
               value={form.firmName}
               onChange={(event) => setForm((prev) => ({ ...prev, firmName: event.target.value }))}
@@ -175,7 +175,7 @@ export default function CaProfile() {
             />
           </label>
           <label className="block space-y-1 md:col-span-2">
-            <span className="text-[11px] font-semibold text-slate-300">Specialisation</span>
+            <span className="text-xs font-semibold text-slate-300">Specialisation</span>
             <Input
               value={form.specialization}
               onChange={(event) => setForm((prev) => ({ ...prev, specialization: event.target.value }))}
@@ -185,7 +185,7 @@ export default function CaProfile() {
             />
           </label>
           <label className="block space-y-1 md:col-span-2">
-            <span className="text-[11px] font-semibold text-slate-300">Professional biography</span>
+            <span className="text-xs font-semibold text-slate-300">Professional biography</span>
             <Textarea
               value={form.bio}
               onChange={(event) => setForm((prev) => ({ ...prev, bio: event.target.value }))}
@@ -196,7 +196,7 @@ export default function CaProfile() {
             />
           </label>
           <div className="md:col-span-2 flex items-center justify-between gap-3 border-t border-slate-800/70 pt-3">
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               Signed in as a verified professional. Editable fields are recorded in the audit trail.
             </p>
             <div className="flex items-center gap-2">
@@ -224,7 +224,7 @@ export default function CaProfile() {
         </form>
       </Panel>
 
-      <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
+      <p className="flex items-center gap-1.5 text-xs text-slate-500">
         <UserCircle2 className="size-3.5" />
         Need to change your legal name or membership number? Contact Prava operations; those fields are administrator-controlled.
       </p>

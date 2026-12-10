@@ -157,7 +157,7 @@ export default function Integrations() {
                 <span className="eyebrow-chip inline-flex items-center gap-1.5 text-cyan-400">
                   <Zap className="size-3" /> Autonomous Ecosystem
                 </span>
-                <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-400">
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-400">
                   All Systems Operational
                 </span>
               </div>
@@ -205,14 +205,14 @@ export default function Integrations() {
                   {/* Top Bar */}
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-mono text-slate-400">
                         {c.category}
                       </span>
                       <h3 className="mt-1 text-lg font-bold text-white tracking-tight">
                         {c.name}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-mono font-medium text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-mono font-medium text-emerald-400">
                       <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       {c.badge}
                     </span>
@@ -226,15 +226,15 @@ export default function Integrations() {
                   <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
                     {c.metrics.map((m, i) => (
                       <div key={i}>
-                        <div className="text-[9px] font-mono text-slate-400">{m.label}</div>
-                        <div className="mt-0.5 text-[11px] font-bold text-white font-mono truncate">
+                        <div className="text-[11px] font-mono text-slate-400">{m.label}</div>
+                        <div className="mt-0.5 text-xs font-bold text-white font-mono truncate">
                           {m.value}
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-slate-400 px-1">
+                  <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
                     <span>Latency: {c.latency}</span>
                     <span>Last Synced: {c.lastSync}</span>
                   </div>
@@ -277,21 +277,21 @@ export default function Integrations() {
             <div>
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="text-[11px] font-mono text-slate-400">
                     Developer API
                   </span>
                   <h3 className="mt-1 text-lg font-bold text-white tracking-tight">
                     Custom Webhooks & REST
                   </h3>
                 </div>
-                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-mono text-cyan-300">
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-mono text-cyan-300">
                   v1.2 Open
                 </span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-slate-400">
                 Connect your proprietary ERP, SAP, or bespoke billing system using Prava’s high-throughput JSON webhook endpoints.
               </p>
-              <div className="mt-4 rounded-xl border border-white/[0.06] bg-[#030712]/60 p-3 font-mono text-[10px] text-slate-300">
+              <div className="mt-4 rounded-xl border border-white/[0.06] bg-[#030712]/60 p-3 font-mono text-[11px] text-slate-300">
                 POST /api/v1/invoices/stream
               </div>
             </div>

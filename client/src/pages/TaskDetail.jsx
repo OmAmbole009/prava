@@ -11,7 +11,7 @@ import ClientAuthorizationPanel from "@/components/approval/ClientAuthorizationP
 import EvidenceReviewPanel from "@/components/approval/EvidenceReviewPanel";
 import NextActionCard from "@/components/approval/NextActionCard";
 import { formatMinorAmount } from "@shared/locale";
-import { AlertCircle, ArrowLeft, CheckCircle2, FileUp, Landmark, Loader2, RefreshCw, Send, ShieldCheck, Sparkles, UserRoundCheck, } from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, FileUp, Landmark, Loader2, RefreshCw, Send, ShieldCheck, MessagesSquare, UserRoundCheck, } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLocation, useRoute } from "wouter";
@@ -33,7 +33,7 @@ function StatusPill({ status }) {
     const isPending = status === "needs_review" ||
         status === "awaiting_review" ||
         status === "professional_review";
-    return (<span className={`w-fit rounded-lg px-2.5 py-1 tabular-nums text-[10px] font-semibold uppercase tracking-wider ${isGood
+    return (<span className={`w-fit rounded-lg px-2.5 py-1 tabular-nums text-[11px] font-semibold ${isGood
             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
             : isPending
                 ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
@@ -211,7 +211,7 @@ export default function TaskDetail() {
         <div className="prava-panel flex flex-col gap-4 p-6 border border-slate-200/80 dark:border-white/10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {task.data.type.replaceAll("_", " ")}
               </span>
             </div>
@@ -229,7 +229,7 @@ export default function TaskDetail() {
         <section className="prava-panel space-y-4 border border-slate-200/80 p-6 dark:border-white/10" aria-labelledby="approval-heading">
           <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-3 sm:flex-row sm:items-start sm:justify-between dark:border-white/[0.06]">
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 Approval &amp; review
               </span>
               <h2 id="approval-heading" className="mt-1 text-xl font-semibold text-slate-900 dark:text-white">
@@ -247,7 +247,7 @@ export default function TaskDetail() {
                   label={approval.data.approvalStatusLabel}
                   tone={approval.data.tone}
                 />
-                <span className=" text-[11px] text-slate-500 dark:text-slate-400">
+                <span className=" text-xs text-slate-500 dark:text-slate-400">
                   Evidence {approval.data.evidenceReference || "—"}
                 </span>
               </div>
@@ -267,7 +267,7 @@ export default function TaskDetail() {
                   <p className="text-xs font-semibold text-red-700 dark:text-red-300">
                     Previous CA approval is no longer valid because the reviewed evidence has changed.
                   </p>
-                  <p className="mt-1 text-[11px] text-red-700/90 dark:text-red-300/90">
+                  <p className="mt-1 text-xs text-red-700/90 dark:text-red-300/90">
                     {approval.data.validityReason || "This task must be reviewed again."}
                   </p>
                 </div>
@@ -293,11 +293,11 @@ export default function TaskDetail() {
               <div className="grid gap-4 lg:grid-cols-2">
                 <CAReviewerCard assignedCa={approval.data.assignedCa} />
                 <div className="rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-white/[0.08] dark:bg-[#0A0F16]">
-                  <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Current professional decision
                   </p>
                   {approval.data.currentApproval ? (
-                    <dl className="mt-2 space-y-1 text-[11px]">
+                    <dl className="mt-2 space-y-1 text-xs">
                       <div className="flex justify-between gap-3">
                         <dt className="text-slate-500 dark:text-slate-400">Reviewer</dt>
                         <dd className="text-right font-medium text-slate-900 dark:text-white">
@@ -323,7 +323,7 @@ export default function TaskDetail() {
                       </div>
                     </dl>
                   ) : (
-                    <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                       No professional decision has been recorded for this task version.
                     </p>
                   )}
@@ -349,7 +349,7 @@ export default function TaskDetail() {
               />
 
               <div>
-                <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Approval history ({approval.data.history?.length ?? 0})
                 </p>
                 <div className="mt-2">
@@ -365,10 +365,10 @@ export default function TaskDetail() {
           {/* Requirements Checklist */}
           <div className="prava-panel p-6 border border-slate-200/80 dark:border-white/10 space-y-4">
             <div className="flex items-center gap-2 border-b border-slate-200/80 dark:border-white/[0.06] pb-3">
-              <Sparkles className="size-4 text-slate-700 dark:text-white"/>
+              <MessagesSquare className="size-4 text-slate-700 dark:text-white"/>
               <div>
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">What Prava still needs</h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Evidence-based checklist, updated as records are processed.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Evidence-based checklist, updated as records are processed.</p>
               </div>
             </div>
 
@@ -380,17 +380,17 @@ export default function TaskDetail() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-slate-900 dark:text-white">{item.label}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{item.note}</p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{item.note}</p>
                     </div>
                   </div>
                   {item.status !== "complete" && optionalRequirements.has(item.requirementKey) && (<Button variant="outline" size="sm" disabled={skipRequirement.isPending} onClick={() => skipRequirement.mutate({
                     taskId,
                     requirementKey: item.requirementKey,
                     resolution: "skipped",
-                })} className="mt-2 h-7 rounded-lg border-slate-200 text-[11px] text-slate-600 dark:border-white/10 dark:text-slate-400">
+                })} className="mt-2 h-7 rounded-lg border-slate-200 text-xs text-slate-600 dark:border-white/10 dark:text-slate-400">
                       Not applicable
                     </Button>)}
-                  {item.status !== "complete" && item.requirementKey === "business_gstin" && (<Button variant="outline" size="sm" onClick={() => setLocation("/onboarding")} className="mt-2 h-7 rounded-lg border-slate-200 text-[11px] text-slate-900 dark:border-white/10 dark:text-white font-semibold">
+                  {item.status !== "complete" && item.requirementKey === "business_gstin" && (<Button variant="outline" size="sm" onClick={() => setLocation("/onboarding")} className="mt-2 h-7 rounded-lg border-slate-200 text-xs text-slate-900 dark:border-white/10 dark:text-white font-semibold">
                       Update business profile
                     </Button>)}
                 </div>))}
@@ -404,7 +404,7 @@ export default function TaskDetail() {
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   {isCashReconciliation ? "Bank-statement source evidence" : "Financial source documents"}
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {isCashReconciliation
             ? "Upload one statement at a time. The file is retained as source evidence only; statement transaction extraction, categorisation, cash balances, and matching remain deliberately inactive."
             : "Upload invoices, credit notes, and debit notes for the selected task. Each document is structured for review before it can shape a preparation."}
@@ -431,18 +431,18 @@ export default function TaskDetail() {
                       <FileUp className="size-4 text-slate-700 dark:text-white mt-0.5"/>
                       <div>
                         <p className="font-semibold text-slate-900 dark:text-white">{row.document.originalName}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           {row.document.status.replaceAll("_", " ")}
                           {row.extraction?.invoiceNumber ? ` · ${row.extraction.invoiceNumber}` : ""}
                         </p>
-                        {row.document.documentType === "bank_statement" ? (<p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                        {row.document.documentType === "bank_statement" ? (<p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                             Source evidence staged. Transaction-level extraction is not activated.
-                          </p>) : row.extraction?.status === "needs_review" ? (<p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+                          </p>) : row.extraction?.status === "needs_review" ? (<p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
                             This record requires review; open it to correct or approve its fields.
                           </p>) : null}
                       </div>
                     </div>
-                    <span className=" text-[11px] text-slate-600 dark:text-slate-300">
+                    <span className=" text-xs text-slate-600 dark:text-slate-300">
                       {row.document.documentType.replaceAll("_", " ")}
                     </span>
                   </button>))) : (<div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400 border border-dashed border-slate-200 dark:border-white/10 rounded-xl">
@@ -460,7 +460,7 @@ export default function TaskDetail() {
             <div>
               <div className="flex items-center gap-2">
                 {isCashReconciliation ? <Landmark className="size-4 text-slate-700 dark:text-white"/> : <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400"/>}
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   {isCashReconciliation ? "Cash-reconciliation boundary" : `${taxName} preparation boundary`}
                 </span>
               </div>
@@ -487,19 +487,19 @@ export default function TaskDetail() {
 
           {preparation && !isCashReconciliation && (<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="prava-card p-4">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Sales Inflow</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Sales Inflow</span>
                 <p className="prava-mono mt-1 text-lg font-semibold text-slate-900 dark:text-white">{formatAmount(preparation.salesMinor)}</p>
               </div>
               <div className="prava-card p-4">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Taxable value</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Taxable value</span>
                 <p className="prava-mono mt-1 text-lg font-semibold text-slate-900 dark:text-white">{formatAmount(preparation.taxableValueMinor)}</p>
               </div>
               <div className="prava-card p-4">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Input tax credit</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Input tax credit</span>
                 <p className="prava-mono mt-1 text-lg font-semibold text-emerald-600 dark:text-emerald-400">{formatAmount(preparation.inputTaxCreditMinor)}</p>
               </div>
               <div className="prava-card p-4">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Estimated net tax</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Estimated net tax</span>
                 <p className="prava-mono mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">{formatAmount(preparation.netTaxPositionMinor)}</p>
               </div>
             </div>)}
@@ -510,7 +510,7 @@ export default function TaskDetail() {
             <div className="flex items-start gap-3">
               <Send className="size-5 text-slate-700 dark:text-white mt-1"/>
               <div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   Authorized submission gate
                 </span>
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -524,7 +524,7 @@ export default function TaskDetail() {
 
             {!submissionRequest ? (<div className="rounded-xl border border-dashed border-slate-300 dark:border-white/10 p-5 space-y-3">
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">No authorized submission request exists.</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">This option unlocks only after evidence and review boundaries are resolved.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">This option unlocks only after evidence and review boundaries are resolved.</p>
                 {task.data.status === "prepared" && (<div className="space-y-3 pt-2">
                     <label className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                       <input type="checkbox" checked={submissionAcknowledged} onChange={(e) => setSubmissionAcknowledged(e.target.checked)} className="mt-0.5 size-4 accent-slate-900 dark:accent-white"/>
@@ -574,7 +574,7 @@ export default function TaskDetail() {
         <section className="prava-panel p-6 border border-slate-200/80 dark:border-white/10 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 dark:border-white/[0.06] pb-3">
             <div>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 {isCashReconciliation ? "Payment Matching Review" : `Tax & ${taxName} Reconciliation`}
               </span>
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">Fix unmatched items & exceptions.</h3>
@@ -596,7 +596,7 @@ export default function TaskDetail() {
                     <StatusPill status={item.status}/>
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white">{item.reference ?? item.itemType}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.reason}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{item.reason}</p>
                     </div>
                   </div>
                   {!["matched", "resolved", "ignored"].includes(item.status) && (<div className="flex gap-2">
@@ -631,7 +631,7 @@ export default function TaskDetail() {
             <p className="text-slate-700 dark:text-[#CBD5E1]">
               The provider failure was recorded without changing this return to submitted. Once an authorized provider is configured and the source issue is resolved, create a fresh request for independent approval before any new dispatch attempt.
             </p>
-            {submissionRequest.failureCode && (<p className=" text-[11px] text-red-600 dark:text-red-400">
+            {submissionRequest.failureCode && (<p className=" text-xs text-red-600 dark:text-red-400">
                 Provider code: {submissionRequest.failureCode}
               </p>)}
           </section>)}

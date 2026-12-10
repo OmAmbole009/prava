@@ -45,7 +45,7 @@ export default function DisclaimerGate({ children }) {
             aria-describedby="prava-disclaimer-body"
             className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
-            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Before you continue
             </p>
             <h2 id="prava-disclaimer-title" className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">

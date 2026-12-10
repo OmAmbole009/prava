@@ -48,7 +48,7 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
   return (
     <div className="rounded-lg border border-slate-200 bg-white/70 p-4 dark:border-white/[0.08] dark:bg-[#0A0F16]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
           <KeyRound className="size-3.5" aria-hidden="true" />
           Client authorization
         </p>
@@ -63,13 +63,13 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
             is a separate decision that only you (or an authorised workspace administrator) can make.
           </p>
           <div className="mt-3 rounded border border-amber-500/30 bg-amber-500/10 p-2.5">
-            <p className="flex items-start gap-1.5 text-[11px] text-amber-900 dark:text-amber-200">
+            <p className="flex items-start gap-1.5 text-xs text-amber-900 dark:text-amber-200">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               Approving authorization does not file anything. Without a configured authorised provider the task stops
               at &ldquo;authorized for execution&rdquo;; no acknowledgement will be invented.
             </p>
           </div>
-          <label className="mt-3 flex items-start gap-2 text-[11px] text-slate-700 dark:text-slate-300">
+          <label className="mt-3 flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
               checked={acknowledged}
@@ -82,7 +82,7 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
             type="button"
             disabled={!acknowledged || requestAuthorization.isPending}
             onClick={() => requestAuthorization.mutate()}
-            className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[11px] font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
+            className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
           >
             <Send className="size-3.5" aria-hidden="true" />
             {requestAuthorization.isPending ? "Recording…" : "Request authorization"}
@@ -92,7 +92,7 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
 
       {status === "awaiting_client_authorization" && (
         <>
-          <dl className="mt-2 space-y-1 text-[11px]">
+          <dl className="mt-2 space-y-1 text-xs">
             <div className="flex justify-between gap-3">
               <dt className="text-slate-500 dark:text-slate-400">Professional approval</dt>
               <dd className="font-medium text-slate-900 dark:text-white">
@@ -112,12 +112,12 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
           </dl>
 
           {!valid ? (
-            <p className="mt-2 rounded border border-red-500/30 bg-red-500/10 p-2 text-[11px] text-red-700 dark:text-red-300">
+            <p className="mt-2 rounded border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-700 dark:text-red-300">
               The professional approval behind this request is no longer valid, so execution actions stay locked. A
               fresh review is required.
             </p>
           ) : user && Number(submission?.requestedByUserId) === Number(user.id) ? (
-            <p className="mt-2 flex items-center gap-1.5 rounded border border-slate-300 bg-slate-50 p-2 text-[11px] text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
+            <p className="mt-2 flex items-center gap-1.5 rounded border border-slate-300 bg-slate-50 p-2 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
               <Lock className="size-3.5" aria-hidden="true" />
               You requested this authorization. A different workspace administrator must confirm it.
             </p>
@@ -129,13 +129,13 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
                 minLength={8}
                 maxLength={1000}
                 placeholder="Independent reviewer note (minimum 8 characters)"
-                className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-[11px] text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-white/10 dark:bg-[#080B0F] dark:text-white"
+                className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-white/10 dark:bg-[#080B0F] dark:text-white"
               />
               <button
                 type="button"
                 disabled={note.trim().length < 8 || approveAuthorization.isPending}
                 onClick={() => approveAuthorization.mutate()}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[11px] font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
               >
                 <KeyRound className="size-3.5" aria-hidden="true" />
                 {approveAuthorization.isPending ? "Recording…" : "Confirm authorization"}
@@ -146,7 +146,7 @@ export default function ClientAuthorizationPanel({ taskId, approvalView, onChang
       )}
 
       {status === "authorized_for_execution" && (
-        <p className="mt-2 text-[11px] leading-5 text-slate-700 dark:text-slate-300">
+        <p className="mt-2 text-xs leading-5 text-slate-700 dark:text-slate-300">
           Authorization is recorded{submission?.approvedAt ? ` on ${new Date(submission.approvedAt).toLocaleString()}` : ""}.{" "}
           {submission?.providerName
             ? `Provider ${submission.providerName} is handling dispatch.`

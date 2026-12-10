@@ -61,7 +61,7 @@ export default function ApprovalStatusBadge({ status, label, tone = "neutral", c
   return (
     <span
       data-approval-status={status}
-      className={`inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold ${toneClass} ${className}`}
+      className={`inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${toneClass} ${className}`}
     >
       <Icon className="size-3.5 shrink-0" aria-hidden="true" />
       {text}

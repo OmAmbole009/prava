@@ -66,7 +66,7 @@ export default function CaApprovalQueue() {
       <div className="prava-panel border border-red-500/20 bg-red-500/10 p-6 text-xs text-red-700 dark:text-red-300">
         <p className="font-semibold">The review queue could not be loaded.</p>
         <p className="mt-1">{queue.error.message}</p>
-        <p className="mt-2 text-[11px]">
+        <p className="mt-2 text-xs">
           Only an active, verified professional with an assignment can see client work.
         </p>
       </div>
@@ -79,7 +79,7 @@ export default function CaApprovalQueue() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Approval queue</h2>
-            <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
               Tasks across your assigned workspaces, derived from stored approval records.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function CaApprovalQueue() {
             variant="outline"
             onClick={() => queue.refetch()}
             disabled={queue.isFetching}
-            className="text-[11px]"
+            className="text-xs"
           >
             <RefreshCw className={`mr-1.5 size-3.5 ${queue.isFetching ? "animate-spin" : ""}`} aria-hidden="true" />
             Refresh
@@ -103,7 +103,7 @@ export default function CaApprovalQueue() {
             { label: "Approved / authorized", value: (counts.approved || 0) + (counts.authorized_for_execution || 0), tone: "text-emerald-600 dark:text-emerald-400" },
           ].map(stat => (
             <div key={stat.label}>
-              <dt className="text-[11px] tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</dt>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</dt>
               <dd className={`prava-mono mt-0.5 text-xl font-semibold ${stat.tone}`}>{stat.value}</dd>
             </div>
           ))}
@@ -117,7 +117,7 @@ export default function CaApprovalQueue() {
             type="button"
             onClick={() => setFilter(item.id)}
             aria-pressed={filter === item.id}
-            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
               filter === item.id
                 ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-black"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-transparent dark:text-slate-300 dark:hover:bg-white/[0.06]"
@@ -131,7 +131,7 @@ export default function CaApprovalQueue() {
       {visible.length === 0 ? (
         <div className="prava-panel border border-dashed border-slate-300 p-8 text-center dark:border-white/10">
           <p className="text-xs font-semibold text-slate-900 dark:text-white">Nothing in this view.</p>
-          <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             {filter === "needs_attention"
               ? "No assigned task is awaiting a professional decision or correction."
               : "No task matches the selected filter."}
@@ -144,19 +144,19 @@ export default function CaApprovalQueue() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
                       {item.businessName || `Business #${item.businessId}`}
                     </span>
                     <ApprovalStatusBadge status={item.approvalStatus} label={item.approvalStatusLabel} tone={item.tone} />
                   </div>
                   <p className="mt-1.5 truncate text-sm font-semibold text-slate-900 dark:text-white">{item.title}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {String(item.type).replaceAll("_", " ")}
                     {item.periodStart ? ` · ${new Date(item.periodStart).toLocaleDateString(undefined, { year: "numeric", month: "short" })}` : ""}
                     {item.evidenceReference ? ` · evidence ${item.evidenceReference}` : ""}
                   </p>
                   {item.invalidationReason && (
-                    <p className="mt-1 flex items-start gap-1 text-[11px] text-red-600 dark:text-red-400">
+                    <p className="mt-1 flex items-start gap-1 text-xs text-red-600 dark:text-red-400">
                       <ShieldAlert className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
                       {item.invalidationReason}
                     </p>
@@ -165,7 +165,7 @@ export default function CaApprovalQueue() {
 
                 <div className="flex shrink-0 items-center gap-2">
                   {item.waitingDays > 0 && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                       <Clock3 className="size-3" aria-hidden="true" />
                       {item.waitingDays}d since update
                     </span>
@@ -174,7 +174,7 @@ export default function CaApprovalQueue() {
                     size="sm"
                     variant="outline"
                     onClick={() => setInspectingId(item.taskId)}
-                    className="text-[11px]"
+                    className="text-xs"
                   >
                     <FileSearch className="mr-1.5 size-3.5" aria-hidden="true" />
                     Inspect evidence
@@ -190,7 +190,7 @@ export default function CaApprovalQueue() {
         <DialogContent className="max-h-[88vh] max-w-3xl overflow-y-auto border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0F1620] dark:text-white">
           <DialogHeader>
             <DialogTitle className="text-base">Evidence review</DialogTitle>
-            <DialogDescription className="text-[11px] text-slate-600 dark:text-slate-400">
+            <DialogDescription className="text-xs text-slate-600 dark:text-slate-400">
               {evidence.data?.task?.title || "Loading task…"}
               {evidence.data?.task?.businessName ? ` · ${evidence.data.task.businessName}` : ""}
             </DialogDescription>
@@ -217,13 +217,13 @@ export default function CaApprovalQueue() {
                   label={evidence.data.approvalStatusLabel}
                   tone={evidence.data.tone}
                 />
-                <span className=" text-[11px] text-slate-500 dark:text-slate-400">
+                <span className=" text-xs text-slate-500 dark:text-slate-400">
                   Evidence {evidence.data.evidenceReference || "—"}
                 </span>
               </div>
 
               {!evidence.data.canDecide && (
-                <p className="rounded border border-slate-300 bg-slate-50 p-2 text-[11px] text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
+                <p className="rounded border border-slate-300 bg-slate-50 p-2 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
                   This task is in a state where a new professional decision cannot be recorded. The server will reject
                   one if attempted.
                 </p>
@@ -238,7 +238,7 @@ export default function CaApprovalQueue() {
               />
 
               <div>
-                <p className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Decision history
                 </p>
                 <div className="mt-2">

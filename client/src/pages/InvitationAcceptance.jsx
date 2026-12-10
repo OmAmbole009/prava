@@ -51,7 +51,7 @@ export default function InvitationAcceptance() {
               <ShieldCheck className="size-5" />
             </div>
             <h1 className="mt-5 text-xl sm:text-2xl font-medium tracking-tight text-white">
-              Sign in to accept this <span className="text-slate-400">workspace invite</span>
+              Sign in to accept this invite
             </h1>
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
               Use the email address that received this invitation. Prava will provision your membership once verified.

@@ -25,7 +25,7 @@ describe("protected Prava route accessibility contracts", () => {
     expect(dashboardLayout).toContain("Sign in to continue");
     expect(dashboardLayout).toContain("startLogin()");
     expect(dashboardLayout).toContain("focus-visible:ring-2");
-    expect(dashboardLayout).toContain('aria-label="Toggle navigation"');
+    expect(dashboardLayout).toContain('href="#workspace-content"');
     expect(dashboardLayout).toContain('setLocation("/billing")');
     expect(apiRoutes).toContain("Choose a plan to activate this workspace before using business modules.");
   });

@@ -12,7 +12,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
           <UserRoundX className="mt-0.5 size-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
           <div>
             <p className="text-xs font-semibold text-slate-900 dark:text-white">No Chartered Accountant assigned</p>
-            <p className="mt-0.5 text-[11px] leading-5 text-slate-600 dark:text-slate-400">
+            <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-400">
               A Prava administrator assigns a professional to this workspace. Review cannot begin until an
               assignment exists, so this task cannot be approved by anyone else.
             </p>
@@ -31,20 +31,20 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{assignedCa.fullName}</p>
-            <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
               {assignedCa.firmName || "Independent practice"}
               {assignedCa.specialization ? ` · ${assignedCa.specialization}` : ""}
             </p>
           </div>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
           <BadgeCheck className="size-3" aria-hidden="true" />
           Active assignment
         </span>
       </div>
 
       {!compact && (
-        <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-200 pt-3 text-[11px] sm:grid-cols-2 dark:border-white/[0.06]">
+        <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-200 pt-3 text-xs sm:grid-cols-2 dark:border-white/[0.06]">
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Membership number</dt>
             <dd className="tabular-nums font-semibold text-slate-900 dark:text-white">{assignedCa.membershipNumber}</dd>
@@ -62,7 +62,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
         </dl>
       )}
 
-      <p className="mt-3 text-[11px] leading-4 text-slate-500 dark:text-slate-400">
+      <p className="mt-3 text-xs leading-4 text-slate-500 dark:text-slate-400">
         Prava records membership details after a documented manual check. This is not an ICAI verification claim.
       </p>
     </div>
