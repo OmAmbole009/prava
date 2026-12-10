@@ -78,7 +78,7 @@ export default function AdminGstSubmissions() {
     return (<AdminLayout title="GST Statutory Submissions" subtitle="Central clearinghouse for statutory GST filing packages, verification states, and export manifests.">
       <div className="mx-auto max-w-6xl py-2 space-y-7">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9 bg-white/[0.03]">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-sm backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
@@ -94,7 +94,7 @@ export default function AdminGstSubmissions() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <Button onClick={exportCsv} disabled={exportQuery.isFetching} className="rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition-all hover:opacity-90">
+              <Button onClick={exportCsv} disabled={exportQuery.isFetching} className="rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition hover:opacity-90">
                 <Download className="mr-1.5 size-3.5"/>
                 CSV Export
               </Button>

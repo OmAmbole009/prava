@@ -82,7 +82,7 @@ export default function AdminBilling() {
         return (<AdminLayout title="Billing & Plans">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-destructive/20 bg-destructive/10 p-7">
           <AlertCircle className="size-5 text-destructive"/>
-          <h1 className="mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
+          <h1 className="mt-3 text-lg font-semibold text-foreground">Administrative access is required.</h1>
           <p className="mt-2 text-xs text-muted-foreground">
             {overview.error?.message ?? "This console is available only to authorized administrators."}
           </p>
@@ -91,7 +91,7 @@ export default function AdminBilling() {
     return (<AdminLayout title="Billing & Plans" subtitle="Subscription tier configurations, enterprise quota gates, and active platform memberships.">
       <div className="mx-auto max-w-6xl py-2 space-y-7">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9 bg-white/[0.03]">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-sm backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
@@ -225,7 +225,7 @@ export default function AdminBilling() {
                 gstWorkflowLimit: draft.gstWorkflowLimit ? Number(draft.gstWorkflowLimit) : null,
                 memberLimit: Number(draft.memberLimit),
                 features: draft.features,
-            })} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition-all hover:opacity-90">
+            })} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition hover:opacity-90">
                   {updatePlan.isPending ? "Saving…" : "Save Audited Configuration"}
                 </Button>
               </div>) : null}

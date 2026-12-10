@@ -70,7 +70,7 @@ function TdsCalculatorWidget({ currency, locale }) {
           <Calculator className="size-4" />
         </span>
         <div>
-          <h3 className="text-sm font-bold text-white">Quick TDS Deduction Checker</h3>
+          <h3 className="text-sm font-semibold text-white">Quick TDS Deduction Checker</h3>
           <p className="text-xs text-slate-400">
             Calculate exactly how much to pay a vendor and how much tax to deduct before transferring money.
           </p>
@@ -79,7 +79,7 @@ function TdsCalculatorWidget({ currency, locale }) {
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="text-[11px] font-bold text-muted-foreground">Invoice Bill Amount (₹)</label>
+          <label className="text-[11px] font-semibold text-muted-foreground">Invoice Bill Amount (₹)</label>
           <input
             type="number"
             value={amount}
@@ -90,7 +90,7 @@ function TdsCalculatorWidget({ currency, locale }) {
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-muted-foreground">Service / Work Type</label>
+          <label className="text-[11px] font-semibold text-muted-foreground">Service / Work Type</label>
           <select
             value={serviceType}
             onChange={(e) => setServiceType(e.target.value)}
@@ -105,7 +105,7 @@ function TdsCalculatorWidget({ currency, locale }) {
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-muted-foreground">Vendor PAN Card</label>
+          <label className="text-[11px] font-semibold text-muted-foreground">Vendor PAN Card</label>
           <div className="mt-1.5 flex items-center gap-3 pt-1">
             <label className="flex items-center gap-1.5 text-xs text-foreground cursor-pointer font-medium">
               <input
@@ -135,22 +135,22 @@ function TdsCalculatorWidget({ currency, locale }) {
         <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#0B0E14] p-4">
           <div className="grid gap-3 sm:grid-cols-3 text-center">
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-bold text-slate-400">Pay to Vendor</p>
-              <p className="mt-1 font-mono text-lg font-bold text-emerald-400">
+              <p className="text-[11px] font-semibold text-slate-400">Pay to Vendor</p>
+              <p className="mt-1 tabular-nums text-lg font-semibold text-emerald-400">
                 ₹{netPayable.toLocaleString("en-IN")}
               </p>
             </div>
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-bold text-slate-400">
+              <p className="text-[11px] font-semibold text-slate-400">
                 Deduct & Deposit (TDS)
               </p>
-              <p className="mt-1 font-mono text-lg font-bold text-sky-400">
+              <p className="mt-1 tabular-nums text-lg font-semibold text-sky-400">
                 ₹{tdsAmount.toLocaleString("en-IN")}
               </p>
             </div>
             <div className="rounded-xl bg-[#07090E] border border-white/[0.06] p-3">
-              <p className="text-[11px] font-bold text-slate-400">Section & Due Date</p>
-              <p className="mt-1 text-xs font-bold text-foreground">
+              <p className="text-[11px] font-semibold text-slate-400">Section & Due Date</p>
+              <p className="mt-1 text-xs font-semibold text-foreground">
                 Section {selectedRule.section} · Due 7th of next month
               </p>
             </div>
@@ -265,7 +265,7 @@ export default function Money() {
                 <TrendingUp className="size-3.5" />
               </span>
             </div>
-            <p className="prava-mono mt-3 text-2xl font-bold text-foreground">{fmt(revenue)}</p>
+            <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(revenue)}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">Verified sales invoices & receipts</p>
           </TiltCard>
 
@@ -278,7 +278,7 @@ export default function Money() {
                 <TrendingDown className="size-3.5" />
               </span>
             </div>
-            <p className="prava-mono mt-3 text-2xl font-bold text-foreground">{fmt(expenses)}</p>
+            <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(expenses)}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">Supplier bills & operational costs</p>
           </TiltCard>
 
@@ -296,7 +296,7 @@ export default function Money() {
               </span>
             </div>
             <p
-              className={`prava-mono mt-3 text-2xl font-bold ${
+              className={`prava-mono mt-3 text-2xl font-semibold ${
                 netIncome >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
               }`}
             >
@@ -314,7 +314,7 @@ export default function Money() {
                 <Landmark className="size-3.5" />
               </span>
             </div>
-            <p className="prava-mono mt-3 text-2xl font-bold text-foreground">{fmt(cash)}</p>
+            <p className="prava-mono mt-3 text-2xl font-semibold text-foreground">{fmt(cash)}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">Verified operating funds available</p>
           </TiltCard>
         </div>
@@ -327,7 +327,7 @@ export default function Money() {
                 <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-500">
                   <ArrowDownLeft className="size-4" />
                 </span>
-                <h2 className="text-lg font-bold text-foreground">Money Customers Still Owe You</h2>
+                <h2 className="text-lg font-semibold text-foreground">Money Customers Still Owe You</h2>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 {arData?.summary?.plainEnglish || "Track open customer invoices and see who is late on payments."}
@@ -335,13 +335,13 @@ export default function Money() {
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <p className="text-[11px] font-bold text-muted-foreground">Total Outstanding</p>
-                <p className="font-mono text-xl font-bold text-foreground">{fmt(receivables)}</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Total Outstanding</p>
+                <p className="tabular-nums text-xl font-semibold text-foreground">{fmt(receivables)}</p>
               </div>
               {overdueReceivables > 0 && (
                 <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-right">
-                  <p className="text-[11px] font-bold text-red-500">Overdue Amount</p>
-                  <p className="font-mono text-sm font-bold text-red-600 dark:text-red-400">
+                  <p className="text-[11px] font-semibold text-red-500">Overdue Amount</p>
+                  <p className="tabular-nums text-sm font-semibold text-red-600 dark:text-red-400">
                     {fmt(overdueReceivables)}
                   </p>
                 </div>
@@ -351,7 +351,7 @@ export default function Money() {
 
           {/* Aging Buckets Grid */}
           <div className="mt-5">
-            <h4 className="text-[11px] font-bold text-muted-foreground">
+            <h4 className="text-[11px] font-semibold text-muted-foreground">
               Payment Aging (When was it due?)
             </h4>
             <div className="mt-2.5 grid gap-2.5 sm:grid-cols-5">
@@ -363,8 +363,8 @@ export default function Money() {
                 { label: "90+ Days Overdue", amount: arAging.over_90, color: "text-red-600", bg: "bg-red-600/15" },
               ].map((bucket, i) => (
                 <div key={i} className={`rounded-2xl border border-border/60 ${bucket.bg} p-3 text-center`}>
-                  <p className="text-[11px] font-bold text-muted-foreground">{bucket.label}</p>
-                  <p className={`font-mono mt-1 text-sm font-bold ${bucket.color}`}>{fmt(bucket.amount)}</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground">{bucket.label}</p>
+                  <p className={`tabular-nums mt-1 text-sm font-semibold ${bucket.color}`}>{fmt(bucket.amount)}</p>
                 </div>
               ))}
             </div>
@@ -372,7 +372,7 @@ export default function Money() {
 
           {/* Customer Invoices List */}
           <div className="mt-6">
-            <h4 className="text-[11px] font-bold text-muted-foreground">
+            <h4 className="text-[11px] font-semibold text-muted-foreground">
               Customer Breakdown ({arData?.customers?.length || 0})
             </h4>
             <div className="mt-3 space-y-2.5">
@@ -389,11 +389,11 @@ export default function Money() {
                         <Users className="size-4 text-emerald-500" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-foreground">{c.customerName}</h4>
+                        <h4 className="text-xs font-semibold text-foreground">{c.customerName}</h4>
                         <p className="text-[11px] text-muted-foreground">
                           {c.invoiceCount} invoice{c.invoiceCount !== 1 ? "s" : ""} ·{" "}
                           {c.overdueCount > 0 ? (
-                            <span className="font-bold text-red-500">{c.overdueCount} overdue</span>
+                            <span className="font-semibold text-red-500">{c.overdueCount} overdue</span>
                           ) : (
                             <span className="text-emerald-500">Current</span>
                           )}
@@ -401,7 +401,7 @@ export default function Money() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-xs font-bold text-foreground">{fmt(c.totalOutstandingMinor)}</p>
+                      <p className="tabular-nums text-xs font-semibold text-foreground">{fmt(c.totalOutstandingMinor)}</p>
                       {c.overdueMinor > 0 && (
                         <p className=" text-[11px] text-red-500 font-semibold">{fmt(c.overdueMinor)} late</p>
                       )}
@@ -421,7 +421,7 @@ export default function Money() {
                 <span className="flex size-7 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
                   <ArrowUpRight className="size-4" />
                 </span>
-                <h2 className="text-lg font-bold text-foreground">Bills You Still Need to Pay</h2>
+                <h2 className="text-lg font-semibold text-foreground">Bills You Still Need to Pay</h2>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 {apData?.summary?.plainEnglish ||
@@ -430,13 +430,13 @@ export default function Money() {
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <p className="text-[11px] font-bold text-muted-foreground">Total Bills Pending</p>
-                <p className="font-mono text-xl font-bold text-foreground">{fmt(payables)}</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Total Bills Pending</p>
+                <p className="tabular-nums text-xl font-semibold text-foreground">{fmt(payables)}</p>
               </div>
               {dueThisMonthPayables > 0 && (
                 <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-right">
-                  <p className="text-[11px] font-bold text-amber-500">Due This Month</p>
-                  <p className="font-mono text-sm font-bold text-amber-600 dark:text-amber-400">
+                  <p className="text-[11px] font-semibold text-amber-500">Due This Month</p>
+                  <p className="tabular-nums text-sm font-semibold text-amber-600 dark:text-amber-400">
                     {fmt(dueThisMonthPayables)}
                   </p>
                 </div>
@@ -457,14 +457,14 @@ export default function Money() {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="text-xs font-bold text-foreground">{v.vendorName}</h4>
+                        <h4 className="text-xs font-semibold text-foreground">{v.vendorName}</h4>
                         {v.tdsApplicable && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300 border border-sky-500/20">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-500/20">
                             <ShieldAlert className="size-3" /> TDS Deduction Required
                           </span>
                         )}
                         {v.overdueCount > 0 && (
-                          <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-[11px] font-bold text-red-400 border border-red-500/20">
+                          <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-[11px] font-semibold text-red-400 border border-red-500/20">
                             Overdue
                           </span>
                         )}
@@ -480,7 +480,7 @@ export default function Money() {
                       )}
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-xs font-bold text-foreground">{fmt(v.totalOutstandingMinor)}</p>
+                      <p className="tabular-nums text-xs font-semibold text-foreground">{fmt(v.totalOutstandingMinor)}</p>
                       <Button
                         size="sm"
                         variant="outline"
@@ -507,7 +507,7 @@ export default function Money() {
             onClick={() => setShowLedgerDetails(!showLedgerDetails)}
           >
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-muted-foreground">
+              <span className="text-xs tabular-nums font-semibold text-muted-foreground">
                 Technical Double-Entry Ledger (For CAs & Accountants)
               </span>
             </div>
@@ -522,7 +522,7 @@ export default function Money() {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="mt-4 border-t border-border/60 pt-4 overflow-hidden text-xs font-mono text-muted-foreground leading-relaxed"
+                className="mt-4 border-t border-border/60 pt-4 overflow-hidden text-xs tabular-nums text-muted-foreground leading-relaxed"
               >
                 <p>• General Ledger Accounts active: 1000 Cash, 1200 Accounts Receivable, 2000 Accounts Payable</p>
                 <p>• Sales Journal: Credit Sales Revenue, Debit Accounts Receivable Control</p>

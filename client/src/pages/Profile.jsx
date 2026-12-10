@@ -558,7 +558,7 @@ export default function Profile() {
                       value={bizForm.gstin}
                       onChange={(e) => setBizForm((prev) => ({ ...prev, gstin: e.target.value.toUpperCase() }))}
                       placeholder="27AABCP8821F1Z2"
-                      className="font-mono uppercase"
+                      className="tabular-nums uppercase"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -567,7 +567,7 @@ export default function Profile() {
                       value={bizForm.currency}
                       onChange={(e) => setBizForm((prev) => ({ ...prev, currency: e.target.value.toUpperCase() }))}
                       placeholder="INR"
-                      className="font-mono uppercase"
+                      className="tabular-nums uppercase"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -624,7 +624,7 @@ export default function Profile() {
               <AlertDialogTitle>Request Account Deletion</AlertDialogTitle>
               <AlertDialogDescription>
                 Financial records, invoices, and statutory audit trails are preserved for compliance. Type{" "}
-                <strong className="font-mono text-foreground">DELETE</strong> to confirm your deletion request.
+                <strong className="tabular-nums text-foreground">DELETE</strong> to confirm your deletion request.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <div className="space-y-3 py-2">

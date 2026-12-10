@@ -71,13 +71,13 @@ export default function ApprovalHistory({ history = [], emptyMessage }) {
               {item.evidenceReference && (
                 <div>
                   <dt className="inline text-slate-500 dark:text-slate-400">Evidence ref: </dt>
-                  <dd className="inline font-mono text-slate-900 dark:text-white">{item.evidenceReference}</dd>
+                  <dd className="inline tabular-nums text-slate-900 dark:text-white">{item.evidenceReference}</dd>
                 </div>
               )}
               {item.certificateReference && (
                 <div>
                   <dt className="inline text-slate-500 dark:text-slate-400">Certificate: </dt>
-                  <dd className="inline font-mono text-slate-900 dark:text-white">{item.certificateReference}</dd>
+                  <dd className="inline tabular-nums text-slate-900 dark:text-white">{item.certificateReference}</dd>
                 </div>
               )}
               {item.invalidatedAt && (

@@ -45,7 +45,7 @@ export default function InvitationAcceptance() {
           <div className="flex justify-center mb-6">
             <PravaMark size="lg" />
           </div>
-          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl bg-white/[0.03]">
+          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-sm backdrop-blur-xl bg-white/[0.03]">
             <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
             <div className="mx-auto flex size-10 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400 shadow-sm">
               <ShieldCheck className="size-5" />
@@ -75,7 +75,7 @@ export default function InvitationAcceptance() {
         <div className="flex justify-center mb-6">
           <PravaMark size="lg" />
         </div>
-        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-2xl backdrop-blur-xl bg-white/[0.03]">
+        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-8 shadow-sm backdrop-blur-xl bg-white/[0.03]">
           <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
           {accept.isSuccess ? (
             <>

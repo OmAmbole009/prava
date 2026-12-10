@@ -159,7 +159,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", damping: 28, stiffness: 280 }}
-                className="relative flex h-full w-full max-w-lg flex-col border-l border-white/[0.08] bg-[#070A12] shadow-2xl"
+                className="relative flex h-full w-full max-w-lg flex-col border-l border-white/[0.08] bg-[#070A12] shadow-sm"
             >
                 {/* Neon Top Rail */}
                 <div className="absolute inset-x-0 top-0 h-1 bg-sky-600" />
@@ -172,7 +172,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h3 className="text-sm font-bold text-white tracking-tight">PRAVA // QUICK COPILOT</h3>
+                                <h3 className="text-sm font-semibold text-white tracking-tight">PRAVA // QUICK COPILOT</h3>
                                 <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-400 border border-sky-500/25">
                                     LEDGER-GROUNDED
                                 </span>
@@ -197,7 +197,7 @@ function QuickCopilotDrawer({ isOpen, onClose }) {
                             <div className="flex size-12 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                                 <Sparkles className="size-6" />
                             </div>
-                            <h4 className="mt-3 text-sm font-bold text-white">Ask anything about invoices & records</h4>
+                            <h4 className="mt-3 text-sm font-semibold text-white">Ask anything about invoices & records</h4>
                             <p className="mt-1 text-xs text-slate-400 max-w-xs">
                                 Grounded directly in your active documents. If an invoice doesn't exist, we state it transparently.
                             </p>
@@ -346,10 +346,10 @@ export default function DashboardLayout({ children }) {
         return (
             <div className="relative flex min-h-screen items-center justify-center bg-[#030712] p-4 text-white overflow-hidden">
                 <ElectricHorizonBackground variant="hero" />
-                <div className="brandgenie-card relative z-10 flex max-w-md w-full flex-col items-center gap-6 p-8 text-center shadow-2xl backdrop-blur-2xl">
+                <div className="brandgenie-card relative z-10 flex max-w-md w-full flex-col items-center gap-6 p-8 text-center shadow-sm backdrop-blur-2xl">
                     <PravaMark size="lg" />
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">Reconnecting to workspace</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight text-white">Reconnecting to workspace</h1>
                         <p className="mt-2 text-xs leading-relaxed text-slate-400">
                             The server is temporarily unavailable or waking up. Your session has not been signed out.
                         </p>
@@ -369,10 +369,10 @@ export default function DashboardLayout({ children }) {
         return (
             <div className="relative flex min-h-screen items-center justify-center bg-[#030712] p-4 text-white overflow-hidden">
                 <ElectricHorizonBackground variant="hero" />
-                <div className="brandgenie-card relative z-10 flex max-w-md w-full flex-col items-center gap-6 p-8 text-center shadow-2xl backdrop-blur-2xl">
+                <div className="brandgenie-card relative z-10 flex max-w-md w-full flex-col items-center gap-6 p-8 text-center shadow-sm backdrop-blur-2xl">
                     <PravaMark size="lg" />
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">Sign in to continue</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight text-white">Sign in to continue</h1>
                         <p className="mt-2 text-xs leading-relaxed text-slate-400">
                             Access your business finances, automated tax compliance engine, and certified Chartered Accountant review desk.
                         </p>
@@ -506,7 +506,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
         <>
             <a
                 href="#workspace-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-black focus:shadow-xl"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-black focus:shadow-sm"
             >
                 Skip to workspace content
             </a>
@@ -525,7 +525,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                 {/* ── HIGH-TECH CINEMATIC SCI-FI SIDEBAR ─────────────────────────────── */}
                 <Sidebar
                     collapsible="icon"
-                    className="border-r border-white/[0.08] bg-[#070A12] text-slate-200 shadow-2xl"
+                    className="border-r border-white/[0.08] bg-[#070A12] text-slate-200 shadow-sm"
                     disableTransition={isResizing}
                 >
                     {/* ── SIDEBAR HUD HEADER ────────────────────────────────────────── */}
@@ -551,7 +551,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                         <PravaLogoIcon size="sm" />
                                         <div className="flex flex-col">
                                             <div className="flex items-baseline gap-1 leading-none">
-                                                <span className="text-sm font-bold tracking-tight text-white">
+                                                <span className="text-sm font-semibold tracking-tight text-white">
                                                     Prava
                                                 </span>
                                             </div>
@@ -639,7 +639,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
 
                                                         {item.badge && !isCollapsed && (
                                                             <span
-                                                                className={`rounded-full px-2 py-0.5 text-[8px] font-mono font-medium lowercase ${
+                                                                className={`rounded-full px-2 py-0.5 text-[8px] tabular-nums font-medium lowercase ${
                                                                     isActive
                                                                         ? "bg-sky-500/20 text-sky-300 border border-sky-500/30"
                                                                         : "bg-white/[0.04] text-slate-400 border border-white/[0.06]"
@@ -699,7 +699,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
 
                     {/* ── FOOTER: CURRENCY MATRIX + AUTHENTICATED IDENTITY ──────────── */}
                     <SidebarFooter
-                        className={`relative z-10 border-t border-white/[0.08] bg-[#070A12] transition-all ${
+                        className={`relative z-10 border-t border-white/[0.08] bg-[#070A12] transition ${
                             isCollapsed ? "p-1.5 flex flex-col items-center gap-2" : "p-3 gap-3"
                         }`}
                     >
@@ -731,7 +731,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                     )}
                                 </button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-56 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-white shadow-2xl backdrop-blur-xl">
+                            <DropdownMenuContent align="end" className="w-56 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-white shadow-sm backdrop-blur-xl">
                                 <div className="px-3 py-2 border-b border-white/[0.06]">
                                     <p className="text-[11px] font-medium text-slate-400">Entity Identity</p>
                                     <p className="text-xs font-medium text-white truncate">{user?.name}</p>

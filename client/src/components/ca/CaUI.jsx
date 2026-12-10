@@ -38,7 +38,7 @@ const TONES = {
 export function StatusBadge({ tone = "neutral", children, className = "" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide ${TONES[tone] ?? TONES.neutral} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase tracking-wide ${TONES[tone] ?? TONES.neutral} ${className}`}
     >
       {children}
     </span>
@@ -109,7 +109,7 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "cyan" }) {
           </span>
         ) : null}
       </div>
-      <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-white">{value ?? 0}</p>
+      <p className="mt-2 tabular-nums text-2xl font-semibold text-white">{value ?? 0}</p>
       {hint ? <p className="mt-1 text-[11px] text-slate-500">{hint}</p> : null}
     </div>
   );

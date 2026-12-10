@@ -192,7 +192,7 @@ export default function Onboarding() {
         return (
             <div className="relative flex min-h-screen items-center justify-center bg-[#030712] p-4 text-white overflow-hidden">
                 <ElectricHorizonBackground variant="hero" />
-                <div className="relative z-10 flex max-w-md w-full flex-col items-center gap-6 rounded-2xl border border-white/[0.08] bg-[#0B0F19] p-8 text-center shadow-2xl backdrop-blur-xl">
+                <div className="relative z-10 flex max-w-md w-full flex-col items-center gap-6 rounded-2xl border border-white/[0.08] bg-[#0B0F19] p-8 text-center shadow-sm backdrop-blur-xl">
                     <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
                     <PravaMark size="lg" />
                     <div>
@@ -221,7 +221,7 @@ export default function Onboarding() {
                         <PravaMark />
                     </button>
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 text-xs font-mono text-sky-400">
+                        <div className="flex items-center gap-2 text-xs tabular-nums text-sky-400">
                             <ShieldCheck className="size-4 text-slate-400" />
                             ISOLATED WORKSPACE CONTEXT
                         </div>
@@ -229,7 +229,7 @@ export default function Onboarding() {
                     </div>
                 </header>
 
-                <main className="relative mt-8 grid overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-2xl lg:grid-cols-[0.75fr_1.25fr] bg-white/[0.03]">
+                <main className="relative mt-8 grid overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] shadow-sm lg:grid-cols-[0.75fr_1.25fr] bg-white/[0.03]">
                     <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
 
                     {/* Left Summary Sidebar */}
@@ -251,7 +251,7 @@ export default function Onboarding() {
                                 { number: 2, title: "Tax & Finance Regime", desc: "Currency, GSTIN, and tax rules" },
                             ].map((s) => (
                                 <div key={s.number} className="flex items-start gap-3">
-                                    <span className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-medium border ${
+                                    <span className={`flex size-7 shrink-0 items-center justify-center rounded-lg tabular-nums text-xs font-medium border ${
                                         step === s.number
                                             ? "border-sky-500/50 bg-sky-500/20 text-sky-300"
                                             : step > s.number
@@ -288,7 +288,7 @@ export default function Onboarding() {
                                             {existingBusiness?.name || form.name}
                                         </h2>
                                         {existingBusiness?.legalName && (
-                                            <p className="text-xs text-slate-400 mt-0.5 font-mono">
+                                            <p className="text-xs text-slate-400 mt-0.5 tabular-nums">
                                                 Legal Entity: {existingBusiness.legalName}
                                             </p>
                                         )}
@@ -316,11 +316,11 @@ export default function Onboarding() {
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Tax Identifier / GSTIN</span>
-                                        <span className="font-mono font-medium text-sky-400">{existingBusiness?.gstin || form.gstin || "Not Registered"}</span>
+                                        <span className="tabular-nums font-medium text-sky-400">{existingBusiness?.gstin || form.gstin || "Not Registered"}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Registration Status</span>
-                                        <span className="font-mono text-slate-300">{existingBusiness?.gstStatus || form.gstStatus}</span>
+                                        <span className="tabular-nums text-slate-300">{existingBusiness?.gstStatus || form.gstStatus}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Tax System</span>
@@ -328,11 +328,11 @@ export default function Onboarding() {
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Operating Currency</span>
-                                        <span className="font-mono font-medium text-white">{existingBusiness?.currency || form.currency}</span>
+                                        <span className="tabular-nums font-medium text-white">{existingBusiness?.currency || form.currency}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
                                         <span className="text-slate-400">Financial Year</span>
-                                        <span className="font-mono text-white">{existingBusiness?.financialYear || form.financialYear}</span>
+                                        <span className="tabular-nums text-white">{existingBusiness?.financialYear || form.financialYear}</span>
                                     </div>
                                     {(existingBusiness?.city || existingBusiness?.state || existingBusiness?.addressLine1) && (
                                         <div className="flex items-center justify-between">
@@ -345,7 +345,7 @@ export default function Onboarding() {
                                     {(existingBusiness?.phone || existingBusiness?.email) && (
                                         <div className="flex items-center justify-between">
                                             <span className="text-slate-400">Contact</span>
-                                            <span className="font-mono text-white">
+                                            <span className="tabular-nums text-white">
                                                 {[existingBusiness?.phone, existingBusiness?.email].filter(Boolean).join(" • ")}
                                             </span>
                                         </div>
@@ -608,7 +608,7 @@ export default function Onboarding() {
                                                         value={form.gstin}
                                                         onChange={(e) => update("gstin", e.target.value)}
                                                         placeholder="e.g. 27AAAAA0000A1Z5"
-                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white uppercase font-mono focus-visible:ring-1 focus-visible:ring-sky-400"
+                                                        className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white uppercase tabular-nums focus-visible:ring-1 focus-visible:ring-sky-400"
                                                     />
                                                 </div>
 

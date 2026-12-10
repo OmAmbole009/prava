@@ -19,7 +19,7 @@ export default function CaReview() {
         {/* Header */}
         <div className="flex flex-col gap-4 border-b border-slate-200/80 dark:border-white/[0.06] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 px-2.5 py-0.5 text-[11px] font-bold">Chartered Accountant Verification Hub</span>
+            <span className="rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 px-2.5 py-0.5 text-[11px] font-semibold">Chartered Accountant Verification Hub</span>
             <h1 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-slate-900 dark:text-white">
               Chartered Accountant & <em className="italic font-normal">Audit Verification</em>
             </h1>
@@ -49,15 +49,15 @@ export default function CaReview() {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                  <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
                     Assigned Prava CA
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-slate-900 dark:text-white">
+                  <span className="inline-flex items-center gap-1 tabular-nums text-xs font-semibold text-slate-900 dark:text-white">
                     <BadgeCheck className="size-3.5 text-slate-400"/>
                     {assignedCa?.membershipNumber || "Membership not recorded"}
                   </span>
                 </div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
                   {assignedCa?.fullName || "No Chartered Accountant assigned"}
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -78,11 +78,11 @@ export default function CaReview() {
 
             <div className="flex flex-col gap-2 text-xs text-slate-700 dark:text-slate-300 shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-white/[0.08] sm:pl-5 pt-3 sm:pt-0">
               <span className=" text-[11px] text-slate-400 dark:text-slate-500">Direct Contact</span>
-              {assignedCa?.email && (<div className="flex items-center gap-1.5 text-xs font-mono text-slate-900 dark:text-white">
+              {assignedCa?.email && (<div className="flex items-center gap-1.5 text-xs tabular-nums text-slate-900 dark:text-white">
                   <Mail className="size-3.5 text-slate-400"/>
                   <span>{assignedCa.email}</span>
                 </div>)}
-              {assignedCa?.phone && (<div className="flex items-center gap-1.5 text-xs font-mono text-slate-900 dark:text-white">
+              {assignedCa?.phone && (<div className="flex items-center gap-1.5 text-xs tabular-nums text-slate-900 dark:text-white">
                   <Phone className="size-3.5 text-slate-400"/>
                   <span>{assignedCa.phone}</span>
                 </div>)}
@@ -97,12 +97,12 @@ export default function CaReview() {
         <div className="prava-panel p-6 border border-slate-200/80 dark:border-white/10">
           <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.06] pb-4">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Workflows Submitted to CA</h3>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Workflows Submitted to CA</h3>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Statutory returns and calculations currently in review
               </p>
             </div>
-            <span className="rounded-full bg-slate-100 dark:bg-white/10 px-3 py-1 font-mono text-xs font-bold text-slate-800 dark:text-white">
+            <span className="rounded-full bg-slate-100 dark:bg-white/10 px-3 py-1 tabular-nums text-xs font-semibold text-slate-800 dark:text-white">
               {professionalReviews.length} in progress
             </span>
           </div>
@@ -112,13 +112,13 @@ export default function CaReview() {
                   <div className="flex items-center gap-3">
                     <Clock className="size-4 text-amber-500 dark:text-amber-400"/>
                     <div>
-                      <p className="font-bold text-slate-900 dark:text-white">{item.task?.title || "Filing Review"}</p>
+                      <p className="font-semibold text-slate-900 dark:text-white">{item.task?.title || "Filing Review"}</p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         Status: {item.status.toUpperCase()} · Submitted on {new Date(item.createdAt).toLocaleDateString()}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-sky-400">Inspect Details →</span>
+                  <span className="text-xs font-semibold text-sky-400">Inspect Details →</span>
                 </div>))) : (<div className="rounded-xl border border-dashed border-slate-300 dark:border-white/10 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                 <CheckCircle2 className="mx-auto size-6 text-emerald-500 dark:text-emerald-400 mb-2"/>
                 All workflows have been reviewed. No returns are currently waiting in the CA queue.
@@ -130,19 +130,19 @@ export default function CaReview() {
         <div className="prava-panel p-6 border border-slate-200/80 dark:border-white/10">
           <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.06] pb-4">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Official Audit Observations</h3>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Official Audit Observations</h3>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 Signed audit findings and statutory observations from your CA
               </p>
             </div>
-            <span className="font-mono text-xs text-sky-300 font-semibold">Certified Records</span>
+            <span className="tabular-nums text-xs text-sky-300 font-semibold">Certified Records</span>
           </div>
 
           <div className="mt-4 space-y-3">
             {caObservations.length > 0 ? (caObservations.map((obs, idx) => (<div key={idx} className="rounded-xl border border-slate-200 bg-white/70 p-4 text-xs shadow-sm dark:border-white/[0.06] dark:bg-[#0A0F16]">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900 dark:text-white">{obs.observationTitle}</span>
-                    <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="font-semibold text-slate-900 dark:text-white">{obs.observationTitle}</span>
+                    <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                       {obs.decision.toUpperCase()}
                     </span>
                   </div>

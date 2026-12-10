@@ -40,12 +40,12 @@ function RoleBadge({ role }) {
   const tone = role === "admin" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
     : role === "ca" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
       : "border-slate-700 bg-slate-800/60 text-slate-300";
-  return <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${tone}`}>{ROLE_LABEL[role] ?? role}</span>;
+  return <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${tone}`}>{ROLE_LABEL[role] ?? role}</span>;
 }
 
 function AccountBadge({ status }) {
   return (
-    <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+    <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${
       status === "suspended"
         ? "border-red-500/30 bg-red-500/10 text-red-300"
         : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
@@ -220,7 +220,7 @@ export default function AdminUsers() {
             className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4 text-left transition hover:border-slate-700"
           >
             <p className="text-[11px] text-slate-400">{label}</p>
-            <p className="mt-1.5 font-mono text-2xl font-bold text-white">{value ?? 0}</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold text-white">{value ?? 0}</p>
           </button>
         ))}
       </div>
@@ -341,7 +341,7 @@ export default function AdminUsers() {
                     <td className="px-3 py-3">
                       <AccountBadge status={user.accountStatus} />
                     </td>
-                    <td className="px-3 py-3 font-mono text-slate-300">{user.businessCount ?? 0}</td>
+                    <td className="px-3 py-3 tabular-nums text-slate-300">{user.businessCount ?? 0}</td>
                     <td className="px-3 py-3 text-[11px] text-slate-500">
                       {user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-IN") : "—"}
                     </td>
@@ -550,7 +550,7 @@ export default function AdminUsers() {
                       required
                       minLength={3}
                       maxLength={64}
-                      className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs text-white"
+                      className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white"
                       placeholder="ICAI #409212"
                     />
                   </Field>

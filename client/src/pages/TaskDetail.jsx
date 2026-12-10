@@ -33,7 +33,7 @@ function StatusPill({ status }) {
     const isPending = status === "needs_review" ||
         status === "awaiting_review" ||
         status === "professional_review";
-    return (<span className={`w-fit rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider ${isGood
+    return (<span className={`w-fit rounded-lg px-2.5 py-1 tabular-nums text-[10px] font-semibold uppercase tracking-wider ${isGood
             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
             : isPending
                 ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
@@ -185,7 +185,7 @@ export default function TaskDetail() {
         return (<DashboardLayout>
         <div className="mx-auto max-w-2xl rounded-2xl border border-red-500/20 bg-red-500/10 p-7 text-center">
           <AlertCircle className="mx-auto size-6 text-red-500 dark:text-red-400"/>
-          <h1 className="mt-3 text-base font-bold text-slate-900 dark:text-white">This task could not be opened.</h1>
+          <h1 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">This task could not be opened.</h1>
           <Button onClick={() => setLocation("/tasks")} className="mt-5 rounded-xl bg-slate-900 text-xs font-semibold text-white dark:bg-white dark:text-black">
             Back to workflows
           </Button>
@@ -211,7 +211,7 @@ export default function TaskDetail() {
         <div className="prava-panel flex flex-col gap-4 p-6 border border-slate-200/80 dark:border-white/10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 {task.data.type.replaceAll("_", " ")}
               </span>
             </div>
@@ -229,10 +229,10 @@ export default function TaskDetail() {
         <section className="prava-panel space-y-4 border border-slate-200/80 p-6 dark:border-white/10" aria-labelledby="approval-heading">
           <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-3 sm:flex-row sm:items-start sm:justify-between dark:border-white/[0.06]">
             <div>
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 Approval &amp; review
               </span>
-              <h2 id="approval-heading" className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              <h2 id="approval-heading" className="mt-1 text-xl font-semibold text-slate-900 dark:text-white">
                 Professional sign-off status
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -264,7 +264,7 @@ export default function TaskDetail() {
             <>
               {approval.data.approvalStatus === "approval_invalidated" && (
                 <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3" role="alert">
-                  <p className="text-xs font-bold text-red-700 dark:text-red-300">
+                  <p className="text-xs font-semibold text-red-700 dark:text-red-300">
                     Previous CA approval is no longer valid because the reviewed evidence has changed.
                   </p>
                   <p className="mt-1 text-[11px] text-red-700/90 dark:text-red-300/90">
@@ -367,7 +367,7 @@ export default function TaskDetail() {
             <div className="flex items-center gap-2 border-b border-slate-200/80 dark:border-white/[0.06] pb-3">
               <Sparkles className="size-4 text-slate-700 dark:text-white"/>
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">What Prava still needs</h3>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">What Prava still needs</h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">Evidence-based checklist, updated as records are processed.</p>
               </div>
             </div>
@@ -379,7 +379,7 @@ export default function TaskDetail() {
                       {item.status === "complete" ? (<CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400"/>) : (<AlertCircle className="size-4 text-amber-600 dark:text-amber-400"/>)}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-slate-900 dark:text-white">{item.label}</p>
+                      <p className="font-semibold text-slate-900 dark:text-white">{item.label}</p>
                       <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{item.note}</p>
                     </div>
                   </div>
@@ -401,7 +401,7 @@ export default function TaskDetail() {
           <div className="prava-panel p-6 border border-slate-200/80 dark:border-white/10 space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 dark:border-white/[0.06] pb-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   {isCashReconciliation ? "Bank-statement source evidence" : "Financial source documents"}
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -430,7 +430,7 @@ export default function TaskDetail() {
                     <div className="flex items-start gap-3">
                       <FileUp className="size-4 text-slate-700 dark:text-white mt-0.5"/>
                       <div>
-                        <p className="font-bold text-slate-900 dark:text-white">{row.document.originalName}</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{row.document.originalName}</p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           {row.document.status.replaceAll("_", " ")}
                           {row.extraction?.invoiceNumber ? ` · ${row.extraction.invoiceNumber}` : ""}
@@ -460,11 +460,11 @@ export default function TaskDetail() {
             <div>
               <div className="flex items-center gap-2">
                 {isCashReconciliation ? <Landmark className="size-4 text-slate-700 dark:text-white"/> : <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400"/>}
-                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   {isCashReconciliation ? "Cash-reconciliation boundary" : `${taxName} preparation boundary`}
                 </span>
               </div>
-              <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="mt-1 text-xl font-semibold text-slate-900 dark:text-white">
                 {isCashReconciliation ? "Stage evidence. Keep financial values unasserted." : "Prepare, validate, then review."}
               </h2>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
@@ -488,19 +488,19 @@ export default function TaskDetail() {
           {preparation && !isCashReconciliation && (<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="prava-card p-4">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Sales Inflow</span>
-                <p className="prava-mono mt-1 text-lg font-bold text-slate-900 dark:text-white">{formatAmount(preparation.salesMinor)}</p>
+                <p className="prava-mono mt-1 text-lg font-semibold text-slate-900 dark:text-white">{formatAmount(preparation.salesMinor)}</p>
               </div>
               <div className="prava-card p-4">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Taxable value</span>
-                <p className="prava-mono mt-1 text-lg font-bold text-slate-900 dark:text-white">{formatAmount(preparation.taxableValueMinor)}</p>
+                <p className="prava-mono mt-1 text-lg font-semibold text-slate-900 dark:text-white">{formatAmount(preparation.taxableValueMinor)}</p>
               </div>
               <div className="prava-card p-4">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Input tax credit</span>
-                <p className="prava-mono mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">{formatAmount(preparation.inputTaxCreditMinor)}</p>
+                <p className="prava-mono mt-1 text-lg font-semibold text-emerald-600 dark:text-emerald-400">{formatAmount(preparation.inputTaxCreditMinor)}</p>
               </div>
               <div className="prava-card p-4">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Estimated net tax</span>
-                <p className="prava-mono mt-1 text-lg font-bold text-amber-600 dark:text-amber-400">{formatAmount(preparation.netTaxPositionMinor)}</p>
+                <p className="prava-mono mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">{formatAmount(preparation.netTaxPositionMinor)}</p>
               </div>
             </div>)}
         </section>
@@ -513,7 +513,7 @@ export default function TaskDetail() {
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   Authorized submission gate
                 </span>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                   Independent approval before provider dispatch.
                 </h3>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
@@ -523,7 +523,7 @@ export default function TaskDetail() {
             </div>
 
             {!submissionRequest ? (<div className="rounded-xl border border-dashed border-slate-300 dark:border-white/10 p-5 space-y-3">
-                <p className="text-xs font-bold text-slate-900 dark:text-white">No authorized submission request exists.</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-white">No authorized submission request exists.</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">This option unlocks only after evidence and review boundaries are resolved.</p>
                 {task.data.status === "prepared" && (<div className="space-y-3 pt-2">
                     <label className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
@@ -543,7 +543,7 @@ export default function TaskDetail() {
               </div>) : (<div className="rounded-xl border border-slate-200 bg-slate-50/80 p-5 space-y-3 dark:border-white/[0.06] dark:bg-[#0A0F16]">
                 <div className="flex items-center gap-3">
                   <StatusPill status={submissionRequest.status}/>
-                  <p className="text-xs font-bold text-slate-900 dark:text-white">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white">
                     {submissionRequest.status === "awaiting_review"
                     ? "Awaiting an independent workspace administrator or CA."
                     : submissionRequest.status === "approved"
@@ -577,7 +577,7 @@ export default function TaskDetail() {
               <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 {isCashReconciliation ? "Payment Matching Review" : `Tax & ${taxName} Reconciliation`}
               </span>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Fix unmatched items & exceptions.</h3>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Fix unmatched items & exceptions.</h3>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                 {isCashReconciliation
             ? "We check your source statement evidence for unmatched items and documents needing human attention."
@@ -595,7 +595,7 @@ export default function TaskDetail() {
                   <div className="flex items-center gap-3">
                     <StatusPill status={item.status}/>
                     <div>
-                      <p className="font-bold text-slate-900 dark:text-white">{item.reference ?? item.itemType}</p>
+                      <p className="font-semibold text-slate-900 dark:text-white">{item.reference ?? item.itemType}</p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.reason}</p>
                     </div>
                   </div>
@@ -625,9 +625,9 @@ export default function TaskDetail() {
         {!isCashReconciliation && submissionRequest?.status === "failed" && (<section className="rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-xs text-red-600 dark:text-red-300 space-y-2">
             <div className="flex items-center gap-2">
               <AlertCircle className="size-5 text-red-500 dark:text-red-400"/>
-              <span className="font-mono font-bold text-red-600 dark:text-red-400">Provider dispatch failed</span>
+              <span className="tabular-nums font-semibold text-red-600 dark:text-red-400">Provider dispatch failed</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">No return was filed.</h3>
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white">No return was filed.</h3>
             <p className="text-slate-700 dark:text-[#CBD5E1]">
               The provider failure was recorded without changing this return to submitted. Once an authorized provider is configured and the source issue is resolved, create a fresh request for independent approval before any new dispatch attempt.
             </p>

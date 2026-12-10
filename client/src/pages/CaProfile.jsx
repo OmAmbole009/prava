@@ -75,7 +75,7 @@ export default function CaProfile() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel title="Professional identity" className="lg:col-span-2">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-sky-500/25 bg-sky-500/10 text-lg font-bold text-sky-300">
+            <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-sky-500/25 bg-sky-500/10 text-lg font-semibold text-sky-300">
               {(data?.fullName || "CA").slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
@@ -100,7 +100,7 @@ export default function CaProfile() {
                 </div>
                 <div>
                   <dt className="text-[11px] text-slate-500">ICAI membership number</dt>
-                  <dd className="mt-0.5 font-mono text-xs text-slate-200">{data?.membershipNumber || "Not recorded"}</dd>
+                  <dd className="mt-0.5 tabular-nums text-xs text-slate-200">{data?.membershipNumber || "Not recorded"}</dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-slate-500">Assigned businesses</dt>

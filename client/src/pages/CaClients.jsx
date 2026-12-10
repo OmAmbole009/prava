@@ -61,7 +61,7 @@ export default function CaClients() {
             aria-pressed={compliance === item.key}
           >
             <p className="text-[11px] text-slate-400">{item.label}</p>
-            <p className="mt-1.5 font-mono text-2xl font-bold text-white">{counts[item.key] ?? 0}</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold text-white">{counts[item.key] ?? 0}</p>
           </button>
         ))}
       </div>
@@ -147,19 +147,19 @@ export default function CaClients() {
                   <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">GSTIN</dt>
-                      <dd className="mt-0.5 truncate font-mono text-slate-300">{client.gstin || "Not recorded"}</dd>
+                      <dd className="mt-0.5 truncate tabular-nums text-slate-300">{client.gstin || "Not recorded"}</dd>
                     </div>
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">PAN</dt>
-                      <dd className="mt-0.5 truncate font-mono text-slate-300">{client.pan || "Not recorded"}</dd>
+                      <dd className="mt-0.5 truncate tabular-nums text-slate-300">{client.pan || "Not recorded"}</dd>
                     </div>
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">Open tasks</dt>
-                      <dd className="mt-0.5 font-mono text-slate-200">{client.openTasks}</dd>
+                      <dd className="mt-0.5 tabular-nums text-slate-200">{client.openTasks}</dd>
                     </div>
                     <div className="rounded-lg border border-slate-800/70 bg-[#06090F] p-2">
                       <dt className="text-slate-500">Missing documents</dt>
-                      <dd className="mt-0.5 font-mono text-slate-200">{client.openRequirements}</dd>
+                      <dd className="mt-0.5 tabular-nums text-slate-200">{client.openRequirements}</dd>
                     </div>
                   </dl>
 

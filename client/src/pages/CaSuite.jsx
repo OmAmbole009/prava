@@ -112,7 +112,7 @@ export default function CaSuite() {
     const noticeMutation = useMutation({
       mutationFn: (body) => api.caEngine.draftNoticeDefense(body),
       onSuccess: () => {
-        toast.success("Legal defense petition generated with statutory citations!");
+        toast.success("Legal defense petition generated with statutory citations");
       },
       onError: (err) => {
         toast.error(err.message || "Failed to generate legal defense petition");
@@ -121,7 +121,7 @@ export default function CaSuite() {
     const gstNoticeDefenseMutation = useMutation({
       mutationFn: (body) => api.caEngine.gstNoticeDefense(body),
       onSuccess: () => {
-        toast.success("Form GST DRC-06 response drafted with Rule 99 & Suncraft Energy citations!");
+        toast.success("Form GST DRC-06 response drafted with Rule 99 & Suncraft Energy citations");
       },
       onError: (err) => {
         toast.error(err.message || "Failed to generate Form GST DRC-06 defense");
@@ -130,7 +130,7 @@ export default function CaSuite() {
     const invoiceAuditMutation = useMutation({
       mutationFn: (body) => api.caEngine.auditInvoice(body),
       onSuccess: () => {
-        toast.success("AI CA Audit Completed: Statutory Voucher generated!");
+        toast.success("AI CA Audit Completed: Statutory Voucher generated");
       },
       onError: (err) => {
         toast.error(err.message || "Failed to audit invoice");
@@ -179,7 +179,7 @@ export default function CaSuite() {
     };
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
-        toast.success("Copied to clipboard!");
+        toast.success("Copied to clipboard");
     };
     const downloadJsonFile = (filename, content) => {
         const blob = new Blob([content], { type: "application/json" });
@@ -191,7 +191,7 @@ export default function CaSuite() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        toast.success(`Downloaded ${filename} ready for upload to gst.gov.in!`);
+        toast.success(`Downloaded ${filename} ready for upload to gst.gov.in`);
     };
     const downloadTextFile = (filename, content) => {
         const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -407,7 +407,7 @@ export default function CaSuite() {
         {/* ========================================================= */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-2">
           <div className="space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
               CA Suite
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -438,12 +438,12 @@ export default function CaSuite() {
               <span className="text-xs font-medium">GST to pay</span>
               <FileCheck className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground">
+            <div className="text-2xl font-semibold tabular-nums text-foreground">
               ₹{formatInr(gstnData?.netCashPayable?.totalCashPayable ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>After ₹{formatInr(gstnData?.itcDetails?.netItcAvailable?.total ?? 0)} Matched ITC</span>
-              <span className="text-sky-400 font-bold hover:underline">Open return →</span>
+              <span className="text-sky-400 font-semibold hover:underline">Open return →</span>
             </div>
           </Card>
 
@@ -452,12 +452,12 @@ export default function CaSuite() {
               <span className="text-xs font-medium">Overdue MSME dues</span>
               <ShieldAlert className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground">
+            <div className="text-2xl font-semibold tabular-nums text-foreground">
               ₹{formatInr(msmeData?.totalDisallowanceAmount ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>{msmeData?.overdueInvoicesCount ?? 0} Invoices Overdue</span>
-              <span className="text-sky-400 font-bold hover:underline">Check dues →</span>
+              <span className="text-sky-400 font-semibold hover:underline">Check dues →</span>
             </div>
           </Card>
 
@@ -466,12 +466,12 @@ export default function CaSuite() {
               <span className="text-xs font-medium">Next advance tax</span>
               <Calculator className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground">
+            <div className="text-2xl font-semibold tabular-nums text-foreground">
               ₹{formatInr(nextInstallment?.quarterInstallment ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>{nextInstallment ? `Due ${nextInstallment.dueDate}` : "Nothing due this year"}</span>
-              <span className="text-sky-400 font-bold hover:underline">See schedule →</span>
+              <span className="text-sky-400 font-semibold hover:underline">See schedule →</span>
             </div>
           </Card>
 
@@ -480,12 +480,12 @@ export default function CaSuite() {
               <span className="text-xs font-medium">Profit after tax</span>
               <Building2 className="size-4"/>
             </div>
-            <div className="text-2xl font-bold font-mono text-foreground">
+            <div className="text-2xl font-semibold tabular-nums text-foreground">
               ₹{formatInr(schedule3Data?.statementOfProfitAndLoss?.profitAfterTax ?? schedule3Data?.profitAndLoss?.profitAfterTax ?? 0)}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>From your books</span>
-              <span className="text-sky-400 font-bold hover:underline">View statements →</span>
+              <span className="text-sky-400 font-semibold hover:underline">View statements →</span>
             </div>
           </Card>
         </div>
@@ -493,7 +493,7 @@ export default function CaSuite() {
             <div>
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader>
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <Calendar className="size-4 text-slate-400"/>
                     Upcoming Statutory Deadlines
                   </CardTitle>
@@ -527,7 +527,7 @@ export default function CaSuite() {
             <div className="max-w-xl">
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <FileCode className="size-4 text-emerald-500"/>
                     GSTR-3B Return Summary ({currentMonthLabel})
                   </CardTitle>
@@ -539,19 +539,19 @@ export default function CaSuite() {
                   <div className="p-3 rounded-xl bg-muted/40 space-y-2 border border-border">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">GSTIN:</span>
-                      <span className="font-mono font-bold">{gstnData?.gstin || activeBiz?.gstin || "Not Registered"}</span>
+                      <span className="tabular-nums font-semibold">{gstnData?.gstin || activeBiz?.gstin || "Not Registered"}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Taxpayer:</span>
-                      <span className="font-bold text-foreground truncate max-w-[180px]">{gstnData?.legalName || activeBiz?.name || "Your Workspace"}</span>
+                      <span className="font-semibold text-foreground truncate max-w-[180px]">{gstnData?.legalName || activeBiz?.name || "Your Workspace"}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Return Period:</span>
-                      <span className="font-mono font-bold">{dynamicReturnPeriodLabel}</span>
+                      <span className="tabular-nums font-semibold">{dynamicReturnPeriodLabel}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Filing Due Date:</span>
-                      <span className="font-mono font-bold text-amber-500">{dynamicDueDateLabel}</span>
+                      <span className="tabular-nums font-semibold text-amber-500">{dynamicDueDateLabel}</span>
                     </div>
                   </div>
 
@@ -559,49 +559,49 @@ export default function CaSuite() {
                       No invoices uploaded for <strong>{activeBiz?.name || "this workspace"}</strong> yet. Upload your sales & purchase bills in Document Vault to auto-generate statutory GSTR-3B filings.
                     </div>) : (<div className="p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-[11px] font-medium flex items-center justify-between">
                       <span>Live statutory computation ({gstnData?.salesCount ?? 0} sales, {gstnData?.purchaseCount ?? 0} purchases)</span>
-                      <span className=" text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20">Verified</span>
+                      <span className=" text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20">Verified</span>
                     </div>)}
 
                   <div className="space-y-2 border-t border-border pt-3">
-                    <h5 className="font-bold text-foreground text-xs">Table 3.1 Outward Tax</h5>
+                    <h5 className="font-semibold text-foreground text-xs">Table 3.1 Outward Tax</h5>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Taxable Supplies:</span>
-                      <span className="font-mono text-foreground font-bold">₹{formatInr(gstnData?.outwardSupplies?.taxableSupplies ?? 0)}</span>
+                      <span className="tabular-nums text-foreground font-semibold">₹{formatInr(gstnData?.outwardSupplies?.taxableSupplies ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>CGST:</span>
-                      <span className="font-mono text-foreground">₹{formatInr(gstnData?.outwardSupplies?.cgst ?? 0)}</span>
+                      <span className="tabular-nums text-foreground">₹{formatInr(gstnData?.outwardSupplies?.cgst ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>SGST:</span>
-                      <span className="font-mono text-foreground">₹{formatInr(gstnData?.outwardSupplies?.sgst ?? 0)}</span>
+                      <span className="tabular-nums text-foreground">₹{formatInr(gstnData?.outwardSupplies?.sgst ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>IGST:</span>
-                      <span className="font-mono text-foreground">₹{formatInr(gstnData?.outwardSupplies?.igst ?? 0)}</span>
+                      <span className="tabular-nums text-foreground">₹{formatInr(gstnData?.outwardSupplies?.igst ?? 0)}</span>
                     </div>
                   </div>
 
                   <div className="space-y-2 border-t border-border pt-3">
-                    <h5 className="font-bold text-foreground text-xs">Table 4 ITC Breakdown</h5>
+                    <h5 className="font-semibold text-foreground text-xs">Table 4 ITC Breakdown</h5>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Matched GSTR-2B ITC:</span>
-                      <span className="font-mono text-emerald-500 font-bold">+ ₹{formatInr(gstnData?.itcDetails?.allOtherItc?.total ?? 0)}</span>
+                      <span className="tabular-nums text-emerald-500 font-semibold">+ ₹{formatInr(gstnData?.itcDetails?.allOtherItc?.total ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Reversed u/s 17(5) Blocked:</span>
-                      <span className="font-mono text-rose-500 font-bold">- ₹{formatInr(gstnData?.itcDetails?.ineligible17_5?.total ?? 0)}</span>
+                      <span className="tabular-nums text-rose-500 font-semibold">- ₹{formatInr(gstnData?.itcDetails?.ineligible17_5?.total ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Net Eligible ITC:</span>
-                      <span className="font-mono text-foreground font-bold">₹{formatInr(gstnData?.itcDetails?.netItcAvailable?.total ?? 0)}</span>
+                      <span className="tabular-nums text-foreground font-semibold">₹{formatInr(gstnData?.itcDetails?.netItcAvailable?.total ?? 0)}</span>
                     </div>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 space-y-1">
                     <div className="flex justify-between items-center">
-                      <span className="font-bold text-foreground">Net Cash Tax Payable:</span>
-                      <span className="font-mono font-bold text-base text-emerald-600 dark:text-emerald-400">
+                      <span className="font-semibold text-foreground">Net Cash Tax Payable:</span>
+                      <span className="tabular-nums font-semibold text-base text-emerald-600 dark:text-emerald-400">
                         ₹{formatInr(gstnData?.netCashPayable?.totalCashPayable ?? 0)}
                       </span>
                     </div>
@@ -612,7 +612,7 @@ export default function CaSuite() {
             if (gstnData?.jsonString && gstnData?.filename) {
                 downloadJsonFile(gstnData.filename, gstnData.jsonString);
             }
-        }} className="w-full text-xs h-10 bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1.5 shadow-md">
+        }} className="w-full text-xs h-10 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold gap-1.5 shadow-md">
                     <Download className="size-4"/>
                     Download file for GST portal
                   </Button>
@@ -630,7 +630,7 @@ export default function CaSuite() {
               {/* Left Column: Interactive Invoice Inputs */}
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <Search className="size-4 text-slate-400"/>
                     Audit Vendor Tax Invoice
                   </CardTitle>
@@ -642,7 +642,7 @@ export default function CaSuite() {
                   {/* Dynamic Invoices from Vault */}
                   {userDocsQuery.data && userDocsQuery.data.length > 0 && (<div className="space-y-1.5 p-2.5 rounded-xl border border-sky-500/20 bg-sky-500/5">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[11px] font-bold text-sky-400">
+                        <Label className="text-[11px] font-semibold text-sky-400">
                           Invoices from Document Vault:
                         </Label>
                         <span className="text-[11px] text-muted-foreground">{userDocsQuery.data.length} Available</span>
@@ -672,7 +672,7 @@ export default function CaSuite() {
                         });
                     }} className="text-[11px] h-7 px-2.5 border-sky-500/20 hover:bg-sky-500/10 flex items-center gap-1.5">
                               <FileText className="size-3 text-slate-400"/>
-                              <span className="font-bold text-foreground truncate max-w-[130px]">{invNum}</span>
+                              <span className="font-semibold text-foreground truncate max-w-[130px]">{invNum}</span>
                               <span className="text-muted-foreground">₹{formatInr(taxable)}</span>
                             </Button>);
             })}
@@ -687,22 +687,22 @@ export default function CaSuite() {
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <Label className="text-xs">Vendor GSTIN</Label>
-                      <Input value={auditVendorGstin} onChange={(e) => setAuditVendorGstin(e.target.value)} placeholder="e.g. 27AABCA1234F1Z8" className="text-xs h-8 font-mono bg-background"/>
+                      <Input value={auditVendorGstin} onChange={(e) => setAuditVendorGstin(e.target.value)} placeholder="e.g. 27AABCA1234F1Z8" className="text-xs h-8 tabular-nums bg-background"/>
                     </div>
                     <div className="space-y-1">
                       <Label className="text-xs">Invoice Number</Label>
-                      <Input value={auditInvoiceNumber} onChange={(e) => setAuditInvoiceNumber(e.target.value)} placeholder="e.g. INV-2026-001" className="text-xs h-8 font-mono bg-background"/>
+                      <Input value={auditInvoiceNumber} onChange={(e) => setAuditInvoiceNumber(e.target.value)} placeholder="e.g. INV-2026-001" className="text-xs h-8 tabular-nums bg-background"/>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <Label className="text-xs">Taxable Value (₹)</Label>
-                      <Input type="number" value={auditTaxableAmount || ""} onChange={(e) => setAuditTaxableAmount(Number(e.target.value) || 0)} placeholder="0.00" className="text-xs h-8 font-mono bg-background"/>
+                      <Input type="number" value={auditTaxableAmount || ""} onChange={(e) => setAuditTaxableAmount(Number(e.target.value) || 0)} placeholder="0.00" className="text-xs h-8 tabular-nums bg-background"/>
                     </div>
                     <div className="space-y-1">
                       <Label className="text-xs">GST Rate (%)</Label>
-                      <Input type="number" value={auditGstRate} onChange={(e) => setAuditGstRate(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                      <Input type="number" value={auditGstRate} onChange={(e) => setAuditGstRate(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                     </div>
                   </div>
 
@@ -732,7 +732,7 @@ export default function CaSuite() {
                     </div>
                   </div>
 
-                  <Button type="button" onClick={handleAuditInvoice} disabled={invoiceAuditMutation.isPending} className="w-full text-xs h-9 font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm mt-2">
+                  <Button type="button" onClick={handleAuditInvoice} disabled={invoiceAuditMutation.isPending} className="w-full text-xs h-9 font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm mt-2">
                     <Sparkles className="size-3.5 mr-1"/>
                     Run AI CA Statutory Audit
                   </Button>
@@ -744,7 +744,7 @@ export default function CaSuite() {
                 <Card className="border-border bg-card/95 shadow-md">
                   <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                     <div>
-                      <CardTitle className="text-xs font-bold flex items-center gap-2">
+                      <CardTitle className="text-xs font-semibold flex items-center gap-2">
                         <ShieldCheck className="size-4 text-slate-400"/>
                         AI CA Audit Certification & Voucher
                       </CardTitle>
@@ -784,7 +784,7 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                           <div className="flex items-center gap-3">
                             {invoiceAuditMutation.data.auditStatus === "REJECT_ITC" ? (<ShieldAlert className="size-6 shrink-0"/>) : (<ShieldCheck className="size-6 shrink-0"/>)}
                             <div>
-                              <h4 className="font-bold text-sm">
+                              <h4 className="font-semibold text-sm">
                                 {invoiceAuditMutation.data.auditStatus === "REJECT_ITC"
                 ? "ITC BLOCKED UNDER SECTION 17(5)"
                 : invoiceAuditMutation.data.auditStatus === "COMPLIANT_WITH_MSME_WATCH"
@@ -792,11 +792,11 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                     : "STATUTORILY CLEARED FOR ITC FILING"}
                               </h4>
                               <p className="text-[11px] opacity-90">
-                                Voucher: <code className="font-mono font-bold">{invoiceAuditMutation.data.certificateId}</code>
+                                Voucher: <code className="tabular-nums font-semibold">{invoiceAuditMutation.data.certificateId}</code>
                               </p>
                             </div>
                           </div>
-                          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-background/80 border">
+                          <span className="tabular-nums text-xs font-semibold px-2.5 py-1 rounded-md bg-background/80 border">
                             {invoiceAuditMutation.data.auditStatus}
                           </span>
                         </div>
@@ -804,8 +804,8 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                         {/* Audit Points Grid */}
                         <div className="grid sm:grid-cols-2 gap-3">
                           <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1.5">
-                            <span className="text-[11px] font-bold text-muted-foreground">GST & Supply Classification</span>
-                            <p className="font-bold text-foreground">{invoiceAuditMutation.data.taxSupplyType}</p>
+                            <span className="text-[11px] font-semibold text-muted-foreground">GST & Supply Classification</span>
+                            <p className="font-semibold text-foreground">{invoiceAuditMutation.data.taxSupplyType}</p>
                             <div className="text-[11px] text-muted-foreground">
                               CGST: ₹{formatInr(invoiceAuditMutation.data.cgst)} | SGST: ₹
                               {formatInr(invoiceAuditMutation.data.sgst)} | IGST: ₹
@@ -814,8 +814,8 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                           </div>
 
                           <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1.5">
-                            <span className="text-[11px] font-bold text-muted-foreground">Section 17(5) ITC Verdict</span>
-                            <p className={`font-bold ${invoiceAuditMutation.data.itcEligible ? "text-emerald-500" : "text-rose-500"}`}>
+                            <span className="text-[11px] font-semibold text-muted-foreground">Section 17(5) ITC Verdict</span>
+                            <p className={`font-semibold ${invoiceAuditMutation.data.itcEligible ? "text-emerald-500" : "text-rose-500"}`}>
                               {invoiceAuditMutation.data.itcEligible ? "Eligible for Credit in Table 4(A)(5)" : "Ineligible / Reversal in Table 4(B)(1)"}
                             </p>
                             {invoiceAuditMutation.data.blockedReason && (<p className="text-[11px] text-rose-500 leading-tight">
@@ -824,8 +824,8 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                           </div>
 
                           <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1.5">
-                            <span className="text-[11px] font-bold text-muted-foreground">Section 43B(h) MSME Horizon</span>
-                            <p className="font-bold text-foreground">
+                            <span className="text-[11px] font-semibold text-muted-foreground">Section 43B(h) MSME Horizon</span>
+                            <p className="font-semibold text-foreground">
                               {(invoiceAuditMutation.data.msmeAudit?.msmeStatus || "non_msme").toUpperCase()} ENTERPRISE ({invoiceAuditMutation.data.msmeAudit?.daysAllowed ?? 0} Days Window)
                             </p>
                             <p className="text-[11px] text-amber-500 leading-tight">
@@ -834,8 +834,8 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
                           </div>
 
                           <div className="p-3 rounded-xl bg-muted/40 border border-border space-y-1.5">
-                            <span className="text-[11px] font-bold text-muted-foreground">TDS Deduction (Direct Tax)</span>
-                            <p className="font-bold text-foreground">
+                            <span className="text-[11px] font-semibold text-muted-foreground">TDS Deduction (Direct Tax)</span>
+                            <p className="font-semibold text-foreground">
                               {invoiceAuditMutation.data.tdsAudit ? invoiceAuditMutation.data.tdsAudit.section : "No TDS Threshold Triggered"}
                             </p>
                             {invoiceAuditMutation.data.tdsAudit && (<p className="text-[11px] text-sky-400 leading-tight">
@@ -862,7 +862,7 @@ Certified by Prava Autonomous Chartered Accountant Engine`;
           <TabsContent value="schedule-3" className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-card border border-border">
               <div>
-                <h3 className="text-sm font-bold text-foreground">
+                <h3 className="text-sm font-semibold text-foreground">
                   Schedule III Division II Financial Statements — Companies Act, 2013
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -906,53 +906,53 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3 border-b border-border">
                   <div className="flex justify-between items-center">
-                    <CardTitle className="text-xs font-bold text-sky-500">
+                    <CardTitle className="text-xs font-semibold text-sky-500">
                       Part I — Balance Sheet (Schedule III)
                     </CardTitle>
-                    <span className="text-[11px] text-emerald-500 font-bold">
+                    <span className="text-[11px] text-emerald-500 font-semibold">
                       Balanced: ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.totalEquityAndLiabilities ?? 0)}
                     </span>
                   </div>
                 </CardHeader>
                 <CardContent className="p-4 space-y-4 text-xs">
                   <div className="space-y-1.5">
-                    <h5 className="font-bold text-foreground text-xs">I. Equity and Liabilities</h5>
+                    <h5 className="font-semibold text-foreground text-xs">I. Equity and Liabilities</h5>
                     <div className="pl-2 space-y-1 border-l-2 border-primary/30 text-muted-foreground">
                       <div className="flex justify-between">
                         <span>1. Shareholders Funds (Capital & Reserves):</span>
-                        <span className="font-mono text-foreground font-bold">
+                        <span className="tabular-nums text-foreground font-semibold">
                           ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.shareholdersFunds?.totalShareholdersFunds ?? 0)}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>2. Non-Current Liabilities (Borrowings):</span>
-                        <span className="font-mono text-foreground">
+                        <span className="tabular-nums text-foreground">
                           ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.nonCurrentLiabilities?.totalNonCurrentLiabilities ?? 0)}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>3. Current Liabilities:</span>
-                        <span className="font-mono text-foreground">
+                        <span className="tabular-nums text-foreground">
                           ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.currentLiabilities?.totalCurrentLiabilities ?? 0)}
                         </span>
                       </div>
                       <div className="pl-3 text-[11px] space-y-0.5 text-muted-foreground/80">
                         <div className="flex justify-between">
                           <span>- Dues to MSME Enterprises (Sec 43B(h)):</span>
-                          <span className="font-mono text-amber-500">
+                          <span className="tabular-nums text-amber-500">
                             ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.currentLiabilities?.tradePayablesMsme ?? 0)}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span>- Other Trade Payables:</span>
-                          <span className="font-mono">
+                          <span className="tabular-nums">
                             ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.currentLiabilities?.tradePayablesNonMsme ?? 0)}
                           </span>
                         </div>
                       </div>
-                      <div className="flex justify-between pt-1 border-t font-bold text-foreground">
+                      <div className="flex justify-between pt-1 border-t font-semibold text-foreground">
                         <span>Total Equity & Liabilities:</span>
-                        <span className="font-mono text-emerald-500">
+                        <span className="tabular-nums text-emerald-500">
                           ₹{formatInr(schedule3Data?.balanceSheet?.equityAndLiabilities?.totalEquityAndLiabilities ?? 0)}
                         </span>
                       </div>
@@ -960,37 +960,37 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                   </div>
 
                   <div className="space-y-1.5 pt-2 border-t border-border">
-                    <h5 className="font-bold text-foreground text-xs">II. Assets</h5>
+                    <h5 className="font-semibold text-foreground text-xs">II. Assets</h5>
                     <div className="pl-2 space-y-1 border-l-2 border-sky-500/30 text-muted-foreground">
                       <div className="flex justify-between">
                         <span>1. Non-Current Assets (PPE & Intangibles):</span>
-                        <span className="font-mono text-foreground font-bold">
+                        <span className="tabular-nums text-foreground font-semibold">
                           ₹{formatInr(schedule3Data?.balanceSheet?.assets?.nonCurrentAssets?.totalNonCurrentAssets ?? 0)}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>2. Current Assets:</span>
-                        <span className="font-mono text-foreground">
+                        <span className="tabular-nums text-foreground">
                           ₹{formatInr(schedule3Data?.balanceSheet?.assets?.currentAssets?.totalCurrentAssets ?? 0)}
                         </span>
                       </div>
                       <div className="pl-3 text-[11px] space-y-0.5 text-muted-foreground/80">
                         <div className="flex justify-between">
                           <span>- Trade Receivables:</span>
-                          <span className="font-mono">
+                          <span className="tabular-nums">
                             ₹{formatInr(schedule3Data?.balanceSheet?.assets?.currentAssets?.tradeReceivables ?? 0)}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span>- Cash & Bank Balances:</span>
-                          <span className="font-mono text-emerald-500 font-bold">
+                          <span className="tabular-nums text-emerald-500 font-semibold">
                             ₹{formatInr(schedule3Data?.balanceSheet?.assets?.currentAssets?.cashAndCashEquivalents ?? 0)}
                           </span>
                         </div>
                       </div>
-                      <div className="flex justify-between pt-1 border-t font-bold text-foreground">
+                      <div className="flex justify-between pt-1 border-t font-semibold text-foreground">
                         <span>Total Assets:</span>
-                        <span className="font-mono text-emerald-500">
+                        <span className="tabular-nums text-emerald-500">
                           ₹{formatInr(schedule3Data?.balanceSheet?.assets?.totalAssets ?? 0)}
                         </span>
                       </div>
@@ -1003,50 +1003,50 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
               <div className="space-y-6">
                 <Card className="border-border bg-card/95 shadow-md">
                   <CardHeader className="pb-3 border-b border-border">
-                    <CardTitle className="text-xs font-bold text-sky-500">
+                    <CardTitle className="text-xs font-semibold text-sky-500">
                       Part II — Statement of Profit and Loss
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-4 space-y-2 text-xs">
                     <div className="flex justify-between text-muted-foreground">
                       <span>Revenue from Operations (Turnover):</span>
-                      <span className="font-mono text-foreground font-bold">
+                      <span className="tabular-nums text-foreground font-semibold">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.revenue?.revenueFromOperations ?? 0)}
                       </span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Other Operating Income:</span>
-                      <span className="font-mono text-foreground">
+                      <span className="tabular-nums text-foreground">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.revenue?.otherIncome ?? 0)}
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-foreground border-b border-border pb-1">
+                    <div className="flex justify-between font-semibold text-foreground border-b border-border pb-1">
                       <span>Total Revenue:</span>
-                      <span className="font-mono">
+                      <span className="tabular-nums">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.revenue?.totalIncome ?? 0)}
                       </span>
                     </div>
                     <div className="flex justify-between text-muted-foreground pt-1">
                       <span>Total Operating Expenses:</span>
-                      <span className="font-mono text-foreground">
+                      <span className="tabular-nums text-foreground">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.expenses?.totalExpenses ?? 0)}
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-foreground border-b border-border pb-1">
+                    <div className="flex justify-between font-semibold text-foreground border-b border-border pb-1">
                       <span>Profit Before Tax (PBT):</span>
-                      <span className="font-mono text-emerald-500">
+                      <span className="tabular-nums text-emerald-500">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.profitBeforeTax ?? 0)}
                       </span>
                     </div>
                     <div className="flex justify-between text-muted-foreground pt-1">
                       <span>Current Tax (Sec 115BAA @ 22.88%):</span>
-                      <span className="font-mono text-rose-500">
+                      <span className="tabular-nums text-rose-500">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.taxExpense?.totalTax ?? 0)}
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-sm text-foreground pt-1 border-t border-border">
+                    <div className="flex justify-between font-semibold text-sm text-foreground pt-1 border-t border-border">
                       <span>Profit After Tax (PAT):</span>
-                      <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                      <span className="tabular-nums text-emerald-600 dark:text-emerald-400">
                         ₹{formatInr(schedule3Data?.profitAndLoss?.profitAfterTax ?? 0)}
                       </span>
                     </div>
@@ -1056,7 +1056,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 {/* Analytical Financial Ratios */}
                 <Card className="border-border bg-card/95 shadow-md">
                   <CardHeader className="pb-2 border-b border-border">
-                    <CardTitle className="text-xs font-bold text-sky-400">
+                    <CardTitle className="text-xs font-semibold text-sky-400">
                       Mandatory Analytical Accounting Ratios (Rule 11)
                     </CardTitle>
                   </CardHeader>
@@ -1064,7 +1064,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                       {schedule3Data?.ratios?.map((r, i) => (<div key={i} className="p-2.5 rounded-lg bg-muted/40 border border-border space-y-0.5">
                           <span className="text-[11px] text-muted-foreground font-medium">{r.ratioName}</span>
-                          <div className="font-mono font-bold text-sm text-foreground">{r.value}</div>
+                          <div className="tabular-nums font-semibold text-sm text-foreground">{r.value}</div>
                           <span className="text-[11px] font-semibold text-emerald-500">{r.status}</span>
                         </div>))}
                     </div>
@@ -1082,7 +1082,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
               {/* Left Column: Interactive Inputs */}
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <Calculator className="size-4 text-primary"/>
                     Income & Operating Parameters
                   </CardTitle>
@@ -1109,33 +1109,33 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <Label>Annual Gross Revenue (₹)</Label>
-                      <span className="font-mono font-bold">₹{formatInr(grossRevenue)}</span>
+                      <span className="tabular-nums font-semibold">₹{formatInr(grossRevenue)}</span>
                     </div>
-                    <Input type="number" value={grossRevenue} onChange={(e) => setGrossRevenue(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input type="number" value={grossRevenue} onChange={(e) => setGrossRevenue(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <Label>Operating Expenses (₹)</Label>
-                      <span className="font-mono">₹{formatInr(operatingExpenses)}</span>
+                      <span className="tabular-nums">₹{formatInr(operatingExpenses)}</span>
                     </div>
-                    <Input type="number" value={operatingExpenses} onChange={(e) => setOperatingExpenses(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input type="number" value={operatingExpenses} onChange={(e) => setOperatingExpenses(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <Label>Depreciation u/s 32 (₹)</Label>
-                      <span className="font-mono">₹{formatInr(depreciation)}</span>
+                      <span className="tabular-nums">₹{formatInr(depreciation)}</span>
                     </div>
-                    <Input type="number" value={depreciation} onChange={(e) => setDepreciation(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input type="number" value={depreciation} onChange={(e) => setDepreciation(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <Label>TDS in 26AS / AIS (₹)</Label>
-                      <span className="font-mono text-emerald-500 font-bold">₹{formatInr(tdsDeducted)}</span>
+                      <span className="tabular-nums text-emerald-500 font-semibold">₹{formatInr(tdsDeducted)}</span>
                     </div>
-                    <Input type="number" value={tdsDeducted} onChange={(e) => setTdsDeducted(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input type="number" value={tdsDeducted} onChange={(e) => setTdsDeducted(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
                 </CardContent>
               </Card>
@@ -1146,7 +1146,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div className="p-3.5 rounded-xl border border-border bg-card/90 shadow-sm">
                     <span className="text-[11px] text-muted-foreground">Estimated Net Profit</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">
+                    <div className="text-base font-semibold tabular-nums text-foreground mt-0.5">
                       ₹{formatInr(advanceTaxData?.netTaxableIncome)}
                     </div>
                     <span className="text-[11px] text-muted-foreground">PBT before tax</span>
@@ -1154,7 +1154,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
 
                   <div className="p-3.5 rounded-xl border border-border bg-card/90 shadow-sm">
                     <span className="text-[11px] text-muted-foreground">Sec 115BAA Tax (22.88%)</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">
+                    <div className="text-base font-semibold tabular-nums text-foreground mt-0.5">
                       ₹{formatInr(advanceTaxData?.newRegimeTax)}
                     </div>
                     <span className="text-[11px] text-emerald-500 font-medium">Optimal Regime</span>
@@ -1162,7 +1162,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
 
                   <div className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 shadow-sm col-span-2 sm:col-span-1">
                     <span className="text-[11px] text-muted-foreground">Net Advance Tax (Post TDS)</span>
-                    <div className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <div className="text-base font-semibold tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">
                       ₹{formatInr(advanceTaxData?.netPayableAfterTds)}
                     </div>
                     <span className="text-[11px] text-muted-foreground">Challan 280</span>
@@ -1173,7 +1173,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 <Card className="border-border bg-card/95 shadow-md">
                   <CardHeader className="py-3 px-4 border-b border-border">
                     <div className="flex justify-between items-center">
-                      <CardTitle className="text-xs font-bold">
+                      <CardTitle className="text-xs font-semibold">
                         Statutory Advance Tax Installment Schedule ({advanceTaxData?.financialYear || "Current FY"})
                       </CardTitle>
                       <div className="flex items-center gap-2">
@@ -1189,8 +1189,8 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                       {advanceTaxData?.installments?.map((inst) => (<div key={inst.quarter} className="flex items-center justify-between p-3 px-4 hover:bg-accent/40">
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-foreground">{inst.quarter} Installment</span>
-                              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${inst.status === "paid"
+                              <span className="font-semibold text-foreground">{inst.quarter} Installment</span>
+                              <span className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${inst.status === "paid"
                 ? "bg-secondary text-muted-foreground"
                 : inst.status === "due_soon"
                     ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 animate-pulse"
@@ -1201,7 +1201,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                             <p className="text-[11px] text-muted-foreground">Due Date: {inst.dueDate}</p>
                           </div>
                           <div className="text-right">
-                            <div className="font-mono font-bold text-sm text-foreground">
+                            <div className="tabular-nums font-semibold text-sm text-foreground">
                               ₹{formatInr(inst.quarterInstallment)}
                             </div>
                             <span className="text-[11px] text-muted-foreground">
@@ -1223,14 +1223,14 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
             <div className="grid gap-5 lg:grid-cols-3">
               <Card className="border-border bg-card/95 shadow-md lg:col-span-1">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
                     <ShieldAlert className="size-4 text-rose-500"/>
                     Section 43B(h) Audit Rulebook
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-xs leading-relaxed text-muted-foreground">
                   <div className="p-3 rounded-lg border border-rose-500/20 bg-rose-500/5 space-y-1">
-                    <span className="font-bold text-rose-600 dark:text-rose-400 text-xs">Statutory Mandate:</span>
+                    <span className="font-semibold text-rose-600 dark:text-rose-400 text-xs">Statutory Mandate:</span>
                     <p>
                       Payments to Micro & Small enterprises registered under Udyam MUST be settled within:
                     </p>
@@ -1241,7 +1241,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                   </div>
 
                   <div className="p-3 rounded-lg border border-amber-500/20 bg-amber-500/5 space-y-1">
-                    <span className="font-bold text-amber-600 dark:text-amber-400 text-xs">Disallowance Impact:</span>
+                    <span className="font-semibold text-amber-600 dark:text-amber-400 text-xs">Disallowance Impact:</span>
                     <p>
                       Unpaid amounts at year-end are <strong>added back to company taxable profit</strong> and taxed at 25% + mandatory compound interest at 3x RBI bank rate!
                     </p>
@@ -1254,12 +1254,12 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 <Card className="border-border bg-card/95 shadow-md">
                   <CardHeader className="py-3 px-4 border-b border-border">
                     <div className="flex justify-between items-center">
-                      <CardTitle className="text-xs font-bold">Active MSME Vendor Payables Register</CardTitle>
+                      <CardTitle className="text-xs font-semibold">Active MSME Vendor Payables Register</CardTitle>
                       <div className="flex items-center gap-2">
                         <Button size="sm" variant="outline" onClick={downloadMsmeReportCsv} className="text-xs h-7 px-2.5 gap-1.5 font-semibold border-rose-500/30 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400">
                           <Download className="size-3"/> Export MSME Schedule (CSV)
                         </Button>
-                        <span className="text-[11px] text-rose-500 font-bold">
+                        <span className="text-[11px] text-rose-500 font-semibold">
                           {(msmeData?.overdueInvoicesCount ?? 0)} Overdue
                         </span>
                       </div>
@@ -1269,15 +1269,15 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                     <div className="divide-y divide-border text-xs">
                       {!msmeData?.invoices || msmeData.invoices.length === 0 ? (<div className="p-8 text-center text-muted-foreground">
                           <ShieldCheck className="size-8 mx-auto text-emerald-500 mb-2 opacity-80"/>
-                          <p className="font-bold text-foreground">100% Section 43B(h) Compliant</p>
+                          <p className="font-semibold text-foreground">100% Section 43B(h) Compliant</p>
                           <p className="text-[11px] text-muted-foreground mt-1">
                             No overdue MSME vendor payables flagged for {activeBiz?.name || "this workspace"}.
                           </p>
                         </div>) : (msmeData.invoices.map((inv) => (<div key={inv.id || inv.invoiceNumber} className="flex items-center justify-between p-3 px-4 hover:bg-accent/40">
                             <div className="space-y-0.5">
                               <div className="flex items-center gap-2">
-                                <span className="font-bold text-foreground">{inv.vendorName}</span>
-                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${inv.isDisallowedUnder43Bh
+                                <span className="font-semibold text-foreground">{inv.vendorName}</span>
+                                <span className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${inv.isDisallowedUnder43Bh
                 ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
                 : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"}`}>
                                   {inv.isDisallowedUnder43Bh ? "OVERDUE U/S 43B(h)" : "WITHIN LIMIT"}
@@ -1288,7 +1288,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                               </p>
                             </div>
                             <div className="text-right">
-                              <div className="font-mono font-bold text-sm text-foreground">
+                              <div className="tabular-nums font-semibold text-sm text-foreground">
                                 ₹{formatInr(inv.invoiceAmount || inv.amount || 0)}
                               </div>
                               <span className="text-[11px] text-rose-500">
@@ -1310,7 +1310,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
             <Card className="border-border bg-card/95 shadow-md">
               <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-xs font-bold">
+                  <CardTitle className="text-xs font-semibold">
                     Section 16(2)(aa) GSTR-2B Matching Register — {gstr2bData?.period}
                   </CardTitle>
                   <CardDescription className="text-[11px]">
@@ -1319,7 +1319,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] text-muted-foreground">ITC at Risk: </span>
-                  <span className="font-mono font-bold text-rose-500 text-xs">
+                  <span className="tabular-nums font-semibold text-rose-500 text-xs">
                     ₹{formatInr(gstr2bData?.itcAtRisk)}
                   </span>
                 </div>
@@ -1328,15 +1328,15 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                 <div className="divide-y divide-border text-xs">
                   {!gstr2bData?.reconciliationRows || gstr2bData.reconciliationRows.length === 0 ? (<div className="p-8 text-center text-muted-foreground">
                       <FileCheck className="size-8 mx-auto text-emerald-500 mb-2 opacity-80"/>
-                      <p className="font-bold text-foreground">GSTR-2B Fully Reconciled</p>
+                      <p className="font-semibold text-foreground">GSTR-2B Fully Reconciled</p>
                       <p className="text-[11px] text-muted-foreground mt-1">
                         No purchase discrepancies found for {activeBiz?.name || "this workspace"}.
                       </p>
                     </div>) : (gstr2bData.reconciliationRows.map((row) => (<div key={row.invoiceNumber} className="flex items-center justify-between p-3 px-4 hover:bg-accent/40">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-foreground">{row.vendorName}</span>
-                            <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${row.matchStatus === "matched" || row.matchStatus === "perfect_match"
+                            <span className="font-semibold text-foreground">{row.vendorName}</span>
+                            <span className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${row.matchStatus === "matched" || row.matchStatus === "perfect_match"
                 ? "bg-secondary text-muted-foreground"
                 : "bg-rose-500/15 text-rose-600 dark:text-rose-400"}`}>
                               {row.matchStatus === "matched" || row.matchStatus === "perfect_match" ? "2B MATCHED" : "MISSING IN 2B"}
@@ -1347,7 +1347,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                           </p>
                         </div>
                         <div className="text-right">
-                          <div className="font-mono font-bold text-sm text-foreground">
+                          <div className="tabular-nums font-semibold text-sm text-foreground">
                             ₹{formatInr(row.taxableAmount || row.taxableValueInBooks || 0)}
                           </div>
                           <span className="text-[11px] text-muted-foreground">
@@ -1367,7 +1367,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
             <Card className="border-border bg-card/95 shadow-md">
               <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-xs font-bold">
+                  <CardTitle className="text-xs font-semibold">
                     Statutory TDS Deduction Matrix (Challan 281 & Form 26Q)
                   </CardTitle>
                   <CardDescription className="text-[11px]">
@@ -1380,7 +1380,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                   </Button>
                   <div className="text-right hidden sm:block">
                     <span className="text-[11px] text-muted-foreground">Total TDS Due (7th Sep): </span>
-                    <span className="font-mono font-bold text-emerald-500 text-xs">
+                    <span className="tabular-nums font-semibold text-emerald-500 text-xs">
                       ₹{formatInr(tdsData?.totalTdsDue)}
                     </span>
                   </div>
@@ -1391,7 +1391,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                   {tdsData?.sections?.map((s) => (<div key={s.section} className="flex items-center justify-between p-3.5 px-4 hover:bg-accent/40">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-foreground">{s.section} — {s.nature}</span>
+                          <span className="font-semibold text-foreground">{s.section} — {s.nature}</span>
                           <span className="text-[11px] px-1.5 py-0.5 rounded bg-secondary text-muted-foreground">
                             Rate: {s.rate}
                           </span>
@@ -1401,7 +1401,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
                         </p>
                       </div>
                       <div className="text-right">
-                        <div className="font-mono font-bold text-sm text-foreground">
+                        <div className="tabular-nums font-semibold text-sm text-foreground">
                           ₹{formatInr(s.tdsDueThisMonth)}
                         </div>
                         <span className="text-[11px] text-muted-foreground">
@@ -1421,7 +1421,7 @@ ${schedule3Data?.ratios?.map((r) => `- ${r.ratioName}: ${r.value} (Benchmark: ${
             <Card className="border-border bg-card/95 shadow-md">
               <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-xs font-bold">
+                  <CardTitle className="text-xs font-semibold">
                     Section 44AB Form 3CD Autonomous Audit Clauses
                   </CardTitle>
                   <CardDescription className="text-[11px]">
@@ -1455,15 +1455,15 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                   {form3CdData?.clauses?.map((cl) => (<div key={cl.clause} className="p-3.5 px-4 hover:bg-accent/40 space-y-1">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-foreground">{cl.clause}</span>
+                          <span className="font-semibold text-foreground">{cl.clause}</span>
                           <span className="text-muted-foreground font-semibold">— {cl.title}</span>
-                          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${cl.status === "Clean" || cl.status === "Compliant"
+                          <span className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${cl.status === "Clean" || cl.status === "Compliant"
                 ? "bg-secondary text-muted-foreground"
                 : "bg-amber-500/15 text-amber-600 dark:text-amber-400"}`}>
                             {cl.status}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-foreground">
+                        <span className="tabular-nums font-semibold text-foreground">
                           ₹{formatInr(cl.amountInvolved)}
                         </span>
                       </div>
@@ -1485,7 +1485,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
               <Card className="border-border bg-card/95 shadow-md">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-bold flex items-center gap-2">
+                    <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <Scale className="size-4 text-slate-400"/>
                       Notice Parameters
                     </CardTitle>
@@ -1542,19 +1542,19 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
 
                   <div className="space-y-1">
                     <Label className="text-xs">Notice DIN / Number</Label>
-                    <Input value={noticeRef} onChange={(e) => setNoticeRef(e.target.value)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input value={noticeRef} onChange={(e) => setNoticeRef(e.target.value)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
 
                   <div className="space-y-1">
                     <Label className="text-xs">Disputed Tax Amount (₹)</Label>
-                    <Input type="number" value={disputedAmount} onChange={(e) => setDisputedAmount(Number(e.target.value) || 0)} className="text-xs h-8 font-mono bg-background"/>
+                    <Input type="number" value={disputedAmount} onChange={(e) => setDisputedAmount(Number(e.target.value) || 0)} className="text-xs h-8 tabular-nums bg-background"/>
                   </div>
 
                   <Button
                     type="button"
                     onClick={handleGenerateNotice}
                     disabled={noticeMutation.isPending || gstNoticeDefenseMutation.isPending}
-                    className="w-full text-xs h-9 font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm mt-2"
+                    className="w-full text-xs h-9 font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm mt-2"
                   >
                     <Sparkles className="size-3.5 mr-1"/>
                     {gstNoticeMode === "drc06" ? "Draft Form GST DRC-06" : "Generate Legal Reply Petition"}
@@ -1568,7 +1568,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                     <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <CardTitle className="text-xs font-bold">
+                          <CardTitle className="text-xs font-semibold">
                             {gstNoticeDefenseMutation.data.statutoryForm} Reply Under Rule 99
                           </CardTitle>
                           <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -1594,7 +1594,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                       </div>
 
                       <div>
-                        <h5 className="font-bold text-foreground text-xs mb-1">Statutory & Judicial Citations:</h5>
+                        <h5 className="font-semibold text-foreground text-xs mb-1">Statutory & Judicial Citations:</h5>
                         <ul className="list-disc list-inside text-[11px] text-muted-foreground space-y-0.5">
                           {gstNoticeDefenseMutation.data.legalCitations.map((c, i) => (
                             <li key={i}>{c}</li>
@@ -1603,7 +1603,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                       </div>
 
                       <div>
-                        <h5 className="font-bold text-foreground text-xs mb-1">Defense Grounds on Merits:</h5>
+                        <h5 className="font-semibold text-foreground text-xs mb-1">Defense Grounds on Merits:</h5>
                         <div className="space-y-1.5">
                           {gstNoticeDefenseMutation.data.defenseArguments.map((g, i) => (
                             <p key={i} className="p-2.5 rounded bg-muted/40 text-[11px]">{g}</p>
@@ -1612,7 +1612,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                       </div>
 
                       <div>
-                        <h5 className="font-bold text-foreground text-xs mb-1">Form GST DRC-06 Text Preview:</h5>
+                        <h5 className="font-semibold text-foreground text-xs mb-1">Form GST DRC-06 Text Preview:</h5>
                         <pre className="p-3 rounded-lg bg-background/80 border border-border text-[11px] text-muted-foreground whitespace-pre-wrap max-h-48 overflow-y-auto">
                           {gstNoticeDefenseMutation.data.draftReplyText}
                         </pre>
@@ -1623,7 +1623,7 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                   <Card className="border-border bg-card/95 shadow-md">
                     <CardHeader className="py-3 px-4 border-b border-border flex flex-row items-center justify-between">
                       <div>
-                        <CardTitle className="text-xs font-bold">
+                        <CardTitle className="text-xs font-semibold">
                           {noticeMutation.data?.title || "Legal Petition Draft (Ready to File)"}
                         </CardTitle>
                         <CardDescription className="text-[11px]">
@@ -1644,19 +1644,19 @@ Remarks: ${c.remarks}`).join("\n\n")}`;
                       {noticeMutation.data ? (
                         <div className="space-y-3">
                           <div>
-                            <h5 className="font-bold text-foreground text-xs mb-1">Judicial Citations:</h5>
+                            <h5 className="font-semibold text-foreground text-xs mb-1">Judicial Citations:</h5>
                             <ul className="list-disc list-inside text-[11px] text-muted-foreground">
                               {noticeMutation.data.citations.map((c, i) => (<li key={i}>{c}</li>))}
                             </ul>
                           </div>
                           <div>
-                            <h5 className="font-bold text-foreground text-xs mb-1">Legal Grounds:</h5>
+                            <h5 className="font-semibold text-foreground text-xs mb-1">Legal Grounds:</h5>
                             <div className="space-y-1.5">
                               {noticeMutation.data.legalGrounds.map((g, i) => (<p key={i} className="p-2 rounded bg-muted/40 text-[11px]">{g}</p>))}
                             </div>
                           </div>
                           <div className="p-3 rounded-lg border border-sky-500/20 bg-sky-500/5">
-                            <h5 className="font-bold text-sky-400 text-xs mb-1">Prayer to Officer:</h5>
+                            <h5 className="font-semibold text-sky-400 text-xs mb-1">Prayer to Officer:</h5>
                             <p className="italic text-foreground text-xs">"{noticeMutation.data.prayerText}"</p>
                           </div>
                         </div>

@@ -78,7 +78,7 @@ export default function CaApprovalQueue() {
       <div className="prava-panel border border-slate-200/80 p-5 dark:border-white/10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Approval queue</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Approval queue</h2>
             <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
               Tasks across your assigned workspaces, derived from stored approval records.
             </p>
@@ -104,7 +104,7 @@ export default function CaApprovalQueue() {
           ].map(stat => (
             <div key={stat.label}>
               <dt className="text-[11px] tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</dt>
-              <dd className={`prava-mono mt-0.5 text-xl font-bold ${stat.tone}`}>{stat.value}</dd>
+              <dd className={`prava-mono mt-0.5 text-xl font-semibold ${stat.tone}`}>{stat.value}</dd>
             </div>
           ))}
         </dl>
@@ -144,7 +144,7 @@ export default function CaApprovalQueue() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-800 dark:bg-white/[0.08] dark:text-slate-200">
                       {item.businessName || `Business #${item.businessId}`}
                     </span>
                     <ApprovalStatusBadge status={item.approvalStatus} label={item.approvalStatusLabel} tone={item.tone} />

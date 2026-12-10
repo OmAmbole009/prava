@@ -68,7 +68,7 @@ function DisclosureModal({ isOpen, onClose, title, level1, level2, level3, curre
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/20 bg-card p-6 shadow-2xl backdrop-blur-2xl"
+        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/20 bg-card p-6 shadow-sm backdrop-blur-2xl"
       >
         <button
           onClick={onClose}
@@ -81,7 +81,7 @@ function DisclosureModal({ isOpen, onClose, title, level1, level2, level3, curre
           <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/15 text-sky-500">
             <Info className="size-4" />
           </span>
-          <h3 className="text-lg font-bold text-foreground">{title}</h3>
+          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
         </div>
 
         {/* 3-Level Tabs */}
@@ -128,11 +128,11 @@ function DisclosureModal({ isOpen, onClose, title, level1, level2, level3, curre
           {activeTab === "how" && (
             <div className="space-y-3 rounded-2xl bg-secondary/30 p-4">
               <p className="font-medium text-muted-foreground">Calculation Breakdown:</p>
-              <div className="space-y-2 font-mono text-xs">{level2}</div>
+              <div className="space-y-2 tabular-nums text-xs">{level2}</div>
             </div>
           )}
           {activeTab === "technical" && (
-            <div className="space-y-3 rounded-2xl bg-secondary/30 p-4 font-mono text-xs">
+            <div className="space-y-3 rounded-2xl bg-secondary/30 p-4 tabular-nums text-xs">
               <p className="font-medium text-muted-foreground font-sans">Statutory Sections & Double-Entry Codes:</p>
               <div>{level3}</div>
             </div>
@@ -159,7 +159,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="relative w-full max-w-xl rounded-3xl border border-white/20 bg-card p-6 shadow-2xl backdrop-blur-2xl"
+        className="relative w-full max-w-xl rounded-3xl border border-white/20 bg-card p-6 shadow-sm backdrop-blur-2xl"
       >
         <button
           onClick={onClose}
@@ -173,7 +173,7 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
             <Zap className="size-5" />
           </span>
           <div>
-            <h3 className="text-lg font-bold text-foreground">What should I do today?</h3>
+            <h3 className="text-lg font-semibold text-foreground">What should I do today?</h3>
             <p className="text-xs text-muted-foreground">
               Prioritized checklist based on real invoices, tax obligations, and cashflow.
             </p>
@@ -246,14 +246,14 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
                 className="flex items-start justify-between gap-4 rounded-2xl border border-border/80 bg-secondary/40 p-4 transition hover:bg-secondary/70"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                     {idx + 1}
                   </span>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">{item.action || item.title}</h4>
+                    <h4 className="text-xs font-semibold text-foreground">{item.action || item.title}</h4>
                     <p className="mt-0.5 text-[11px] text-muted-foreground leading-relaxed">{item.why || item.plainEnglish}</p>
                     {item.amountLabel && (
-                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                      <span className="mt-1.5 inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                         {item.amountLabel}
                       </span>
                     )}
@@ -511,7 +511,7 @@ function WorkspaceOverview({ business }) {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-5">
             {/* Visual Health Gauge Badge */}
-            <div className="relative flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-950/20 shadow-lg">
+            <div className="relative flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-950/20 shadow-sm">
               <span className="text-3xl font-semibold tabular-nums text-white tracking-tight">
                 {intelData?.healthScore ?? 75}
               </span>
@@ -570,7 +570,7 @@ function WorkspaceOverview({ business }) {
               exit={{ height: 0, opacity: 0 }}
               className="mt-6 border-t border-white/[0.08] pt-5 overflow-hidden"
             >
-              <h4 className="text-xs font-mono text-slate-400">
+              <h4 className="text-xs tabular-nums text-slate-400">
                 Verifiable Score Components (7 Factors)
               </h4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -578,11 +578,11 @@ function WorkspaceOverview({ business }) {
                   <div key={i} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 backdrop-blur-md">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium text-white">{c.plainLabel || c.name}</span>
-                      <span className="font-mono text-xs font-semibold text-sky-400">{c.score}%</span>
+                      <span className="tabular-nums text-xs font-semibold text-sky-400">{c.score}%</span>
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${
+                        className={`h-full rounded-full transition duration-500 ${
                           c.score >= 80 ? "bg-emerald-400" : c.score >= 50 ? "bg-amber-400" : "bg-rose-400"
                         }`}
                         style={{ width: `${c.score}%` }}
@@ -717,7 +717,7 @@ function WorkspaceOverview({ business }) {
             variant="ghost"
             size="sm"
             onClick={() => setLocation("/money")}
-            className="text-xs font-bold text-primary hover:underline"
+            className="text-xs font-semibold text-primary hover:underline"
           >
             Full Money Ledger →
           </Button>
@@ -811,7 +811,7 @@ function WorkspaceOverview({ business }) {
             onExplain={() =>
               setDisclosureModal({
                 title: "Bills You Need to Pay (Accounts Payable)",
-                level1: `You have ${fmt(payables)} in purchase bills and contractor invoices uploaded to Prava that are pending payment. Make sure to deduct applicable TDS before paying!`,
+                level1: `You have ${fmt(payables)} in purchase bills and contractor invoices uploaded to Prava that are pending payment. Make sure to deduct applicable TDS before paying`,
                 level2: (
                   <div>
                     <p>• Total Purchase Invoices: {fmt(expenses)}</p>
@@ -970,14 +970,14 @@ export default function Dashboard() {
     <DashboardLayout>
       <AnimatePresence mode="wait">
         {businesses.isLoading ? (
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-xs font-bold text-muted-foreground">
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-xs font-semibold text-muted-foreground">
             <Loader2 className="size-6 animate-spin text-primary" />
             <span>Opening financial command center…</span>
           </div>
         ) : businesses.error ? (
           <div className="mx-auto mt-20 max-w-lg rounded-3xl border border-red-500/20 bg-red-500/10 p-7 text-center">
             <AlertCircle className="mx-auto size-6 text-red-500" />
-            <h2 className="mt-4 text-base font-bold text-foreground">Could not initialize command center</h2>
+            <h2 className="mt-4 text-base font-semibold text-foreground">Could not initialize command center</h2>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{businesses.error.message}</p>
             <Button onClick={() => businesses.refetch()} className="mt-5 rounded-xl font-semibold text-xs">
               Retry Connection

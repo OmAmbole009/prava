@@ -192,7 +192,7 @@ export default function AdminAuditLog() {
                         <p className="text-slate-200">{entry.actorName || "Administrator"}</p>
                         <p className="text-[11px] text-slate-500">{entry.actorEmail || "—"}</p>
                       </td>
-                      <td className={`px-3 py-3 font-mono text-[10px] font-semibold ${actionTone(event.action ?? "")}`}>
+                      <td className={`px-3 py-3 tabular-nums text-[10px] font-semibold ${actionTone(event.action ?? "")}`}>
                         {String(event.action || "").replaceAll("_", " ")}
                       </td>
                       <td className="px-3 py-3">

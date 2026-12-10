@@ -21,7 +21,7 @@ function MetricCard({ icon: Icon, label, value, hint, tone = "text-white", href 
         <p className="text-[11px] text-slate-400">{label}</p>
         <Icon className="size-4 text-slate-600 transition group-hover:text-slate-400" aria-hidden="true" />
       </div>
-      <p className={`mt-2 font-mono text-3xl font-bold tracking-tight ${tone}`}>{value ?? 0}</p>
+      <p className={`mt-2 tabular-nums text-3xl font-semibold tracking-tight ${tone}`}>{value ?? 0}</p>
       {hint ? <p className="mt-1 text-[11px] text-slate-500">{hint}</p> : null}
     </div>
   );
@@ -144,7 +144,7 @@ export default function AdminDashboard() {
                     <p className="truncate text-[11px] text-slate-500">{user.email}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`rounded-full border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
+                    <span className={`rounded-full border px-1.5 py-0.5 tabular-nums text-[9px] uppercase ${
                       user.role === "admin" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
                         : user.role === "ca" ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
                           : "border-slate-700 bg-slate-800/60 text-slate-300"
@@ -178,7 +178,7 @@ export default function AdminDashboard() {
                 <li key={biz.id} className="px-4 py-2.5">
                   <p className="text-[11px] font-medium text-slate-100">{biz.name}</p>
                   <p className="text-[11px] text-slate-500">
-                    {biz.ownerName || "No owner"} · <span className="font-mono">{biz.status}</span>
+                    {biz.ownerName || "No owner"} · <span className="tabular-nums">{biz.status}</span>
                   </p>
                 </li>
               ))}

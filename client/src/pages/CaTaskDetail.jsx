@@ -411,7 +411,7 @@ export default function CaTaskDetail() {
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-xl border border-slate-800/70 bg-[#06090F] p-3">
                     <p className="text-[11px] text-slate-500">{label}</p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-white">{inr(value)}</p>
+                    <p className="mt-1 tabular-nums text-sm font-semibold text-white">{inr(value)}</p>
                   </div>
                 ))}
                 <p className="sm:col-span-3 text-[11px] text-slate-500">

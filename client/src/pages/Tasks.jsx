@@ -81,7 +81,7 @@ export default function Tasks() {
         <DashboardLayout>
             <div className="relative mx-auto max-w-5xl space-y-6 py-2">
                 {/* Header Banner */}
-                <AnimatedSection className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-xl bg-white/[0.03]">
+                <AnimatedSection className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-sm bg-white/[0.03]">
                     <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
                     <div className="flex items-center gap-2">
                         <span className="eyebrow-chip inline-flex items-center gap-1.5 border-sky-500/30 text-sky-400 bg-sky-500/10">
@@ -119,7 +119,7 @@ export default function Tasks() {
                                             key={type}
                                             type="button"
                                             onClick={() => setWorkflowType(type)}
-                                            className={`rounded-xl border p-4 text-left transition-all ${
+                                            className={`rounded-xl border p-4 text-left transition ${
                                                 active
                                                     ? "border-sky-500/50 bg-[#0E1424] text-white shadow-md"
                                                     : "border-white/[0.06] bg-[#0B0F19]/60 text-slate-400 hover:border-white/[0.14] hover:bg-[#0E1424]"

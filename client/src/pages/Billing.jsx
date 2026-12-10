@@ -223,7 +223,7 @@ export default function Billing() {
                                     return (
                                         <div key={metric} className="rounded-xl border border-border bg-muted/40 p-4">
                                             <p className="text-[11px] text-muted-foreground">{label}</p>
-                                            <p className="mt-1.5 font-mono text-xl font-semibold text-foreground">{record?.quantity ?? 0}</p>
+                                            <p className="mt-1.5 tabular-nums text-xl font-semibold text-foreground">{record?.quantity ?? 0}</p>
                                             <p className="mt-0.5 text-[11px] text-muted-foreground">Current billing period</p>
                                         </div>
                                     );
@@ -256,7 +256,7 @@ export default function Billing() {
                                         return (
                                     <article
                                         key={plan.id}
-                                        className={`rounded-2xl border p-6 transition-all bg-card shadow-xs ${
+                                        className={`rounded-2xl border p-6 transition bg-card shadow-xs ${
                                             plan.id === data.currentPlan.id
                                                 ? "border-primary ring-1 ring-primary/20"
                                                 : "border-border"
@@ -265,7 +265,7 @@ export default function Billing() {
                                         <div className="flex items-center justify-between">
                                             <p className="text-base font-semibold text-foreground">{plan.name}</p>
                                             {plan.priceMinor != null ? (
-                                                <span className="font-mono text-sm font-semibold text-foreground">
+                                                <span className="tabular-nums text-sm font-semibold text-foreground">
                                                     {formatMinorAmount(plan.priceMinor, plan.currency ?? currency, locale)} {plan.billingPeriod === "yearly" ? "/ yr" : plan.billingPeriod === "monthly" ? "/ mo" : "/ custom"}
                                                 </span>
                                             ) : (

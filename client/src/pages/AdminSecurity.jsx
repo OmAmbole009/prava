@@ -96,7 +96,7 @@ export default function AdminSecurity() {
         return (<AdminLayout title="Security Operations & Audit Trail">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-7">
           <AlertCircle className="size-5 text-red-500"/>
-          <h1 className="mt-3 text-lg font-bold text-foreground">Administrative access is required.</h1>
+          <h1 className="mt-3 text-lg font-semibold text-foreground">Administrative access is required.</h1>
           <p className="mt-2 text-xs text-muted-foreground">
             {overview.error?.message ?? "This console is available only to authorized administrators."}
           </p>
@@ -105,7 +105,7 @@ export default function AdminSecurity() {
     return (<AdminLayout title="Security Operations & Audit Trail" subtitle="Platform threat defense, cryptographic telemetry, and immutable audit logs.">
       <div className="mx-auto max-w-6xl py-2 space-y-7">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9 bg-white/[0.03]">
+        <section className="relative overflow-hidden rounded-3xl border border-border/60 to-card/90 p-7 shadow-sm backdrop-blur-xl sm:p-9 bg-white/[0.03]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/60 px-3 py-1 text-[11px] font-medium text-muted-foreground">
@@ -193,7 +193,7 @@ export default function AdminSecurity() {
                 </div>
               </div>
 
-              <Button disabled={invite.isPending || !workspaceId || !inviteEmail} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition-all hover:opacity-90">
+              <Button disabled={invite.isPending || !workspaceId || !inviteEmail} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition hover:opacity-90">
                 {invite.isPending ? ("Preparing…") : (<>
                     <Send className="mr-2 size-4"/>
                     Prepare Secure Invite
@@ -206,7 +206,7 @@ export default function AdminSecurity() {
                   <CheckCircle2 className="size-4"/>
                   Secure Join Link Ready
                 </div>
-                <Input aria-label="Prepared invitation link" readOnly value={latestLink} className="mt-3 border-border/60 bg-background/80 font-mono text-xs text-foreground"/>
+                <Input aria-label="Prepared invitation link" readOnly value={latestLink} className="mt-3 border-border/60 bg-background/80 tabular-nums text-xs text-foreground"/>
                 <Button variant="outline" type="button" className="mt-3 rounded-xl border-border/60 bg-secondary/50 text-xs text-foreground hover:bg-secondary" onClick={() => void navigator.clipboard?.writeText(latestLink).then(() => toast.success("Invitation link copied."))}>
                   <Clipboard className="mr-2 size-4 text-foreground"/>
                   Copy Link
@@ -244,7 +244,7 @@ export default function AdminSecurity() {
                 </p>
               </div>
 
-              <Button disabled={rotate.isPending || !currentPassword || newPassword.length < 12} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition-all hover:opacity-90">
+              <Button disabled={rotate.isPending || !currentPassword || newPassword.length < 12} className="mt-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md transition hover:opacity-90">
                 {rotate.isPending ? ("Rotating…") : (<>
                     <KeyRound className="mr-2 size-4"/>
                     Rotate Password
@@ -300,11 +300,11 @@ export default function AdminSecurity() {
                   {audit.data?.length ? (audit.data.map(({ event, actorName, actorEmail }) => (<tr key={event.id} className="border-b border-border/40 transition-colors hover:bg-secondary/30 last:border-none">
                         <td className="px-3 py-3 font-medium text-foreground">{readable(event.action)}</td>
                         <td className="px-3 py-3 text-muted-foreground">{actorName || actorEmail || "Administrator"}</td>
-                        <td className="px-3 py-3 font-mono text-muted-foreground">
+                        <td className="px-3 py-3 tabular-nums text-muted-foreground">
                           {event.entityType}
                           {event.entityId ? ` #${event.entityId}` : ""}
                         </td>
-                        <td className="px-3 py-3 font-mono text-muted-foreground/80">
+                        <td className="px-3 py-3 tabular-nums text-muted-foreground/80">
                           {new Date(event.createdAt).toLocaleString()}
                         </td>
                       </tr>))) : (<tr>
@@ -324,7 +324,7 @@ export default function AdminSecurity() {
             {overview.data.invitations.length ? (overview.data.invitations.map(({ invitation, businessName }) => (<div key={invitation.id} className="flex flex-col gap-3 rounded-xl border border-border/60 bg-card/40 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-sm font-semibold text-foreground">{invitation.email}</p>
-                    <p className="mt-1 font-mono text-xs text-muted-foreground">
+                    <p className="mt-1 tabular-nums text-xs text-muted-foreground">
                       {businessName} · {invitation.role} · {invitation.status} · expires{" "}
                       {new Date(invitation.expiresAt).toLocaleDateString()}
                     </p>
@@ -391,8 +391,8 @@ export default function AdminSecurity() {
                         <div className="font-medium text-foreground">{u.name || "User"}</div>
                         <div className=" text-[11px] text-muted-foreground">{u.email || u.phone || `#${u.id}`}</div>
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-muted-foreground">{u.role}</td>
-                      <td className="px-3 py-2.5 font-mono text-muted-foreground">{u.status}</td>
+                      <td className="px-3 py-2.5 tabular-nums text-muted-foreground">{u.role}</td>
+                      <td className="px-3 py-2.5 tabular-nums text-muted-foreground">{u.status}</td>
                       <td className="px-3 py-2.5 text-right space-x-1.5">
                         <Button
                           size="sm"

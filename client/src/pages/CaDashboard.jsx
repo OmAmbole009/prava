@@ -41,7 +41,7 @@ function WorkloadRow({ label, value, total, tone }) {
     <div>
       <div className="flex items-center justify-between text-[11px]">
         <span className="font-medium text-slate-300">{label}</span>
-        <span className="font-mono tabular-nums text-slate-400">{value}</span>
+        <span className="tabular-nums text-slate-400">{value}</span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-800" role="presentation">
         <div className={`h-full rounded-full ${bar}`} style={{ width: `${pct}%` }} />
@@ -91,7 +91,7 @@ export default function CaDashboard() {
               {profile?.fullName || "Professional profile not recorded"}
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-              <span className="font-mono font-semibold text-white">{profile?.membershipNumber || "Membership not recorded"}</span>
+              <span className="tabular-nums font-semibold text-white">{profile?.membershipNumber || "Membership not recorded"}</span>
               <span className="text-slate-600">·</span>
               <span>{profile?.firmName || "No firm recorded"}</span>
               <span className="text-slate-600">·</span>
@@ -103,7 +103,7 @@ export default function CaDashboard() {
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-2">
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-center">
-              <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-wide text-emerald-300">
+              <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-wide text-emerald-300">
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
                 {data?.verification?.verified ? "Professionally verified" : "Verification pending"}
               </p>

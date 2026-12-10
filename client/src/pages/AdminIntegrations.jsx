@@ -61,7 +61,7 @@ export default function AdminIntegrations() {
         return (<AdminLayout title="Integration Gateway">
         <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-7">
           <AlertCircle className="size-5 text-red-500 dark:text-red-400"/>
-          <h1 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">Integration readiness is unavailable.</h1>
+          <h1 className="mt-3 text-lg font-semibold text-slate-900 dark:text-white">Integration readiness is unavailable.</h1>
           <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">{settings.error?.message ?? "Administrative access is required."}</p>
         </div>
       </AdminLayout>);
@@ -100,8 +100,8 @@ export default function AdminIntegrations() {
                       {ready ? <CheckCircle2 className="size-5"/> : <CircleDashed className="size-5"/>}
                     </div>
                     <div>
-                      <h2 className="text-sm font-bold text-slate-900 dark:text-white">{labels[type]}</h2>
-                      <p className={`mt-0.5 font-mono text-[10px] uppercase tracking-wider ${ready ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
+                      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{labels[type]}</h2>
+                      <p className={`mt-0.5 tabular-nums text-[10px] uppercase tracking-wider ${ready ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
                         {ready ? "Ready for verification" : "Not ready for activation"}
                       </p>
                     </div>

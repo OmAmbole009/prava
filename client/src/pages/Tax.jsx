@@ -128,18 +128,18 @@ export default function Tax() {
           {/* GST Position Card */}
           <div className="rounded-3xl border border-amber-500/30 bg-amber-500/[0.04] p-5 backdrop-blur-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-muted-foreground">Estimated GST to Pay</span>
-              <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+              <span className="text-[11px] font-semibold text-muted-foreground">Estimated GST to Pay</span>
+              <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                 GSTR-3B
               </span>
             </div>
-            <p className="font-mono mt-3 text-2xl font-bold text-amber-600 dark:text-amber-400">{fmt(netTaxMinor)}</p>
+            <p className="tabular-nums mt-3 text-2xl font-semibold text-amber-600 dark:text-amber-400">{fmt(netTaxMinor)}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               Net tax liability after claiming your input credit on purchase bills.
             </p>
             <button
               onClick={() => setShowCalculationDetails(!showCalculationDetails)}
-              className="mt-3 flex items-center gap-1 text-[11px] font-bold text-sky-600 hover:underline dark:text-sky-400"
+              className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-sky-600 hover:underline dark:text-sky-400"
             >
               {showCalculationDetails ? "Hide breakdown" : "See how this is calculated"} →
             </button>
@@ -149,14 +149,14 @@ export default function Tax() {
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
             <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-400">
                 TDS Deductions Pending
               </span>
-              <span className="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300 border border-sky-500/20">
+              <span className="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-500/20">
                 Challan 281
               </span>
             </div>
-            <p className="font-mono mt-3 text-2xl font-bold text-sky-400">{fmt(totalTdsMinor)}</p>
+            <p className="tabular-nums mt-3 text-2xl font-semibold text-sky-400">{fmt(totalTdsMinor)}</p>
             <p className="mt-1 text-xs text-slate-400">
               {tdsData?.vendorsWithTdsObligation
                 ? `Required for ${tdsData.vendorsWithTdsObligation} vendor${tdsData.vendorsWithTdsObligation !== 1 ? "s" : ""}. Deposit by 7th of next month.`
@@ -164,7 +164,7 @@ export default function Tax() {
             </p>
             <button
               onClick={() => setLocation("/money")}
-              className="mt-3 flex items-center gap-1 text-[11px] font-bold text-sky-400 hover:underline"
+              className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-sky-400 hover:underline"
             >
               Check vendor payments →
             </button>
@@ -173,20 +173,20 @@ export default function Tax() {
           {/* Advance Tax Card */}
           <div className="rounded-3xl border border-sky-500/30 bg-sky-500/[0.04] p-5 backdrop-blur-xl">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-muted-foreground">
+              <span className="text-[11px] font-semibold text-muted-foreground">
                 Advance Income Tax
               </span>
-              <span className="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
+              <span className="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400">
                 Quarterly
               </span>
             </div>
-            <p className="font-mono mt-3 text-2xl font-bold text-sky-600 dark:text-sky-400">Estimated on Profits</p>
+            <p className="tabular-nums mt-3 text-2xl font-semibold text-sky-600 dark:text-sky-400">Estimated on Profits</p>
             <p className="mt-1 text-xs text-muted-foreground">
               Due on 15th Jun, 15th Sep, 15th Dec, 15th Mar if yearly tax exceeds ₹10,000.
             </p>
             <button
               onClick={() => setLocation("/ca-suite")}
-              className="mt-3 flex items-center gap-1 text-[11px] font-bold text-sky-600 hover:underline dark:text-sky-400"
+              className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-sky-600 hover:underline dark:text-sky-400"
             >
               Run Advance Tax estimate →
             </button>
@@ -207,7 +207,7 @@ export default function Tax() {
                   <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/15 text-sky-500">
                     <Info className="size-4" />
                   </span>
-                  <h3 className="text-sm font-bold text-foreground">How Prava Calculates Your GST</h3>
+                  <h3 className="text-sm font-semibold text-foreground">How Prava Calculates Your GST</h3>
                 </div>
                 <button
                   onClick={() => setShowCalculationDetails(false)}
@@ -220,20 +220,20 @@ export default function Tax() {
               {/* Step by step */}
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-border/60 bg-secondary/30 p-4">
-                  <p className="text-[11px] font-bold text-muted-foreground">
+                  <p className="text-[11px] font-semibold text-muted-foreground">
                     Step 1: GST You Collected
                   </p>
-                  <p className="font-mono mt-1 text-lg font-bold text-foreground">{fmt(salesTaxMinor)}</p>
+                  <p className="tabular-nums mt-1 text-lg font-semibold text-foreground">{fmt(salesTaxMinor)}</p>
                   <p className="mt-1 text-[11px] text-muted-foreground">
                     Tax charged to customers on outward sales invoices.
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-border/60 bg-secondary/30 p-4">
-                  <p className="text-[11px] font-bold text-muted-foreground">
+                  <p className="text-[11px] font-semibold text-muted-foreground">
                     Step 2: GST You Can Claim Back
                   </p>
-                  <p className="font-mono mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                  <p className="tabular-nums mt-1 text-lg font-semibold text-emerald-600 dark:text-emerald-400">
                     - {fmt(inputCreditMinor)}
                   </p>
                   <p className="mt-1 text-[11px] text-muted-foreground">
@@ -242,10 +242,10 @@ export default function Tax() {
                 </div>
 
                 <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
-                  <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                  <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                     Step 3: What You Actually Pay
                   </p>
-                  <p className="font-mono mt-1 text-lg font-bold text-amber-600 dark:text-amber-400">
+                  <p className="tabular-nums mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">
                     = {fmt(netTaxMinor)}
                   </p>
                   <p className="mt-1 text-[11px] text-muted-foreground">
@@ -265,7 +265,7 @@ export default function Tax() {
                 </button>
 
                 {showTechnicalDetails && (
-                  <div className="mt-3 rounded-2xl bg-secondary/40 p-4 font-mono text-xs text-muted-foreground leading-relaxed">
+                  <div className="mt-3 rounded-2xl bg-secondary/40 p-4 tabular-nums text-xs text-muted-foreground leading-relaxed">
                     <p>• Output Tax: GSTR-3B Table 3.1(a) Outward Taxable Supplies</p>
                     <p>• Input Tax Credit: GSTR-3B Table 4(A)(5) All Other ITC</p>
                     <p>• Ineligible / Blocked Credits: Filtered per Section 17(5) of CGST Act</p>
@@ -285,15 +285,15 @@ export default function Tax() {
                 <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
                   <Receipt className="size-4" />
                 </span>
-                <h2 className="text-lg font-bold text-white">Tax Deducted at Source (TDS) Status</h2>
+                <h2 className="text-lg font-semibold text-white">Tax Deducted at Source (TDS) Status</h2>
               </div>
               <p className="mt-1 text-xs text-slate-400">
                 TDS must be deducted from vendor payments and deposited to the government by the 7th of each month.
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[11px] font-bold text-slate-400">Monthly Deposit Deadline</p>
-              <p className="font-mono text-sm font-bold text-sky-400">7th of Next Month</p>
+              <p className="text-[11px] font-semibold text-slate-400">Monthly Deposit Deadline</p>
+              <p className="tabular-nums text-sm font-semibold text-sky-400">7th of Next Month</p>
             </div>
           </div>
 
@@ -311,8 +311,8 @@ export default function Tax() {
             ].map((sec, i) => (
               <div key={i} className="rounded-2xl border border-border/60 bg-secondary/30 p-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-foreground">Section {sec.section}</span>
-                  <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                  <span className="tabular-nums text-xs font-semibold text-foreground">Section {sec.section}</span>
+                  <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">
                     {sec.rate}
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export default function Tax() {
               <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/15 text-sky-500">
                 <Calendar className="size-4" />
               </span>
-              <h3 className="text-base font-bold text-foreground">Upcoming Statutory Filing Deadlines</h3>
+              <h3 className="text-base font-semibold text-foreground">Upcoming Statutory Filing Deadlines</h3>
             </div>
             <span className="text-xs text-muted-foreground">Next 30 Days</span>
           </div>
@@ -354,10 +354,10 @@ export default function Tax() {
               },
             ].map((event, i) => (
               <div key={i} className="rounded-2xl border border-border/60 bg-secondary/30 p-4">
-                <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
+                <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                   {event.date}
                 </span>
-                <h4 className="mt-2 text-xs font-bold text-foreground">{event.title}</h4>
+                <h4 className="mt-2 text-xs font-semibold text-foreground">{event.title}</h4>
                 <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">{event.desc}</p>
               </div>
             ))}
@@ -367,7 +367,7 @@ export default function Tax() {
         {/* ── 5. Full CA GST Filing & Invoice Workbench (Spreadsheet) ──────── */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-foreground font-mono">
+            <h3 className="text-sm font-semibold text-foreground tabular-nums">
               GSTR-1 & 3B Invoice Spreadsheet Workbench
             </h3>
             <span className="text-xs text-muted-foreground">Interactive line-item audit</span>

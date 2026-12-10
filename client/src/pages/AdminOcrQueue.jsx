@@ -74,29 +74,29 @@ export default function AdminOcrQueue() {
         <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">Total Ingested</div>
-            <div className="mt-1 text-xl font-bold text-white">{stats.totalDocuments}</div>
+            <div className="mt-1 text-xl font-semibold text-white">{stats.totalDocuments}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">In Flight</div>
-            <div className="mt-1 text-xl font-bold text-sky-400">
+            <div className="mt-1 text-xl font-semibold text-sky-400">
               {stats.queued + stats.processing}
             </div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">Needs Review</div>
-            <div className="mt-1 text-xl font-bold text-amber-400">{stats.needsReview}</div>
+            <div className="mt-1 text-xl font-semibold text-amber-400">{stats.needsReview}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">Approved</div>
-            <div className="mt-1 text-xl font-bold text-emerald-400">{stats.approved}</div>
+            <div className="mt-1 text-xl font-semibold text-emerald-400">{stats.approved}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">Failed Extraction</div>
-            <div className="mt-1 text-xl font-bold text-red-400">{stats.failed}</div>
+            <div className="mt-1 text-xl font-semibold text-red-400">{stats.failed}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#0B0F19] p-3.5">
             <div className="text-[11px] font-semibold text-slate-500">Failure Rate</div>
-            <div className="mt-1 text-xl font-bold text-slate-200">{stats.failureRate}</div>
+            <div className="mt-1 text-xl font-semibold text-slate-200">{stats.failureRate}</div>
           </div>
         </div>
 
@@ -219,7 +219,7 @@ export default function AdminOcrQueue() {
                             </Badge>
                           )}
                         </TableCell>
-                        <TableCell className="text-xs text-slate-300 font-mono">
+                        <TableCell className="text-xs text-slate-300 tabular-nums">
                           {item.documentType || "—"}
                         </TableCell>
                         <TableCell className="text-xs text-slate-400 max-w-[240px]">
@@ -275,7 +275,7 @@ export default function AdminOcrQueue() {
         <Dialog open={!!selectedJob} onOpenChange={(open) => !open && setSelectedJob(null)}>
           <DialogContent className="max-w-xl bg-[#0B0F19] border-slate-800 text-slate-200">
             <DialogHeader>
-              <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
+              <DialogTitle className="text-sm font-semibold text-white flex items-center gap-2">
                 <FileCode className="size-4 text-slate-400" />
                 OCR Diagnostic Snapshot: {selectedJob?.fileName}
               </DialogTitle>
@@ -289,7 +289,7 @@ export default function AdminOcrQueue() {
                 <div className="grid grid-cols-2 gap-3 rounded-lg border border-slate-800 bg-[#06090F] p-3">
                   <div>
                     <span className="text-slate-500">Document ID:</span>
-                    <p className="font-mono text-slate-300 mt-0.5">{selectedJob.id}</p>
+                    <p className="tabular-nums text-slate-300 mt-0.5">{selectedJob.id}</p>
                   </div>
                   <div>
                     <span className="text-slate-500">Business Tenant:</span>
@@ -297,11 +297,11 @@ export default function AdminOcrQueue() {
                   </div>
                   <div>
                     <span className="text-slate-500">Current Status:</span>
-                    <p className="font-mono text-slate-300 mt-0.5">{selectedJob.status}</p>
+                    <p className="tabular-nums text-slate-300 mt-0.5">{selectedJob.status}</p>
                   </div>
                   <div>
                     <span className="text-slate-500">Document Type:</span>
-                    <p className="font-mono text-slate-300 mt-0.5">{selectedJob.documentType || "Unknown"}</p>
+                    <p className="tabular-nums text-slate-300 mt-0.5">{selectedJob.documentType || "Unknown"}</p>
                   </div>
                 </div>
 

@@ -136,7 +136,7 @@ export default function ReviewActionDialog({ open, onOpenChange, task, onSubmitt
               onChange={event => setCertificateReference(event.target.value)}
               maxLength={128}
               placeholder="Auto-generated when left blank"
-              className="mt-1 h-9 font-mono text-xs"
+              className="mt-1 h-9 tabular-nums text-xs"
             />
           </div>
 

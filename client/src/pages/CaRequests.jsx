@@ -88,7 +88,7 @@ export default function CaRequests() {
             }`}
           >
             <p className="text-[11px] text-slate-400">{label}</p>
-            <p className="mt-1.5 font-mono text-2xl font-bold text-white">{counts[key] ?? 0}</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold text-white">{counts[key] ?? 0}</p>
           </button>
         ))}
       </div>

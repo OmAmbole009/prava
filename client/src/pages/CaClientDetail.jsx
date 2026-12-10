@@ -297,7 +297,7 @@ export default function CaClientDetail() {
         ].map((item) => (
           <div key={item.label} className="rounded-2xl border border-slate-800/80 bg-[#0A0F16] p-4">
             <p className="text-[11px] text-slate-400">{item.label}</p>
-            <p className="mt-1.5 font-mono text-xl font-bold text-white">{item.value ?? 0}</p>
+            <p className="mt-1.5 tabular-nums text-xl font-semibold text-white">{item.value ?? 0}</p>
             {item.hint ? <p className="mt-1 text-[11px] text-slate-500">{item.hint}</p> : null}
           </div>
         ))}
@@ -507,12 +507,12 @@ export default function CaClientDetail() {
                         <td className="px-2 py-3">
                           <StatusBadge tone={prep.status === "prepared" ? "emerald" : "amber"}>{prep.status?.replaceAll("_", " ")}</StatusBadge>
                         </td>
-                        <td className="px-2 py-3 text-right font-mono text-slate-200">{inr(prep.taxableValueMinor)}</td>
-                        <td className="px-2 py-3 text-right font-mono text-slate-200">{inr(prep.cgstMinor)}</td>
-                        <td className="px-2 py-3 text-right font-mono text-slate-200">{inr(prep.sgstMinor)}</td>
-                        <td className="px-2 py-3 text-right font-mono text-slate-200">{inr(prep.igstMinor)}</td>
-                        <td className="px-2 py-3 text-right font-mono text-slate-200">{inr(prep.inputTaxCreditMinor)}</td>
-                        <td className="px-2 py-3 text-right font-mono font-semibold text-white">{inr(prep.netTaxPositionMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums text-slate-200">{inr(prep.taxableValueMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums text-slate-200">{inr(prep.cgstMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums text-slate-200">{inr(prep.sgstMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums text-slate-200">{inr(prep.igstMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums text-slate-200">{inr(prep.inputTaxCreditMinor)}</td>
+                        <td className="px-2 py-3 text-right tabular-nums font-semibold text-white">{inr(prep.netTaxPositionMinor)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -601,7 +601,7 @@ export default function CaClientDetail() {
                             {task.status?.replaceAll("_", " ")}
                           </StatusBadge>
                         </td>
-                        <td className="px-2 py-3 font-mono text-slate-300">{task.requirementsMissing}</td>
+                        <td className="px-2 py-3 tabular-nums text-slate-300">{task.requirementsMissing}</td>
                         <td className="px-2 py-3 text-[11px] text-slate-500">{formatDate(task.updatedAt)}</td>
                         <td className="px-2 py-3 text-right">
                           <Link href={`/ca/tasks/${task.id}`} className="text-[11px] font-semibold text-sky-300 hover:text-sky-200">
@@ -647,7 +647,7 @@ export default function CaClientDetail() {
                     ) : null}
                     <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-slate-800/70 pt-2 text-[11px] text-slate-500">
                       <span>{formatDateTime(review.createdAt)}</span>
-                      {review.certificateReference ? <span className="font-mono">Cert {review.certificateReference}</span> : null}
+                      {review.certificateReference ? <span className="tabular-nums">Cert {review.certificateReference}</span> : null}
                       <Link href={`/ca/tasks/${review.taskId}`} className="font-semibold text-sky-300 hover:text-sky-200">
                         Open task
                       </Link>

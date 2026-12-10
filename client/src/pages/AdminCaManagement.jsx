@@ -46,7 +46,7 @@ function StatusBadge({ status }) {
       : status === "suspended"
         ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
         : "border-red-500/30 bg-red-500/10 text-red-300";
-  return <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${tone}`}>{status}</span>;
+  return <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${tone}`}>{status}</span>;
 }
 
 const emptyCreate = {
@@ -207,7 +207,7 @@ export default function AdminCaManagement() {
         ].map(([label, value, tone]) => (
           <div key={label} className="rounded-2xl border border-slate-800/80 bg-[#0B0F19] p-4">
             <p className="text-[11px] text-slate-400">{label}</p>
-            <p className={`mt-1.5 font-mono text-2xl font-bold ${tone}`}>{value}</p>
+            <p className={`mt-1.5 tabular-nums text-2xl font-semibold ${tone}`}>{value}</p>
           </div>
         ))}
       </div>
@@ -279,14 +279,14 @@ export default function AdminCaManagement() {
               <li key={ca.userId} className="p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex min-w-0 gap-3">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-xs font-bold text-sky-300">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-xs font-semibold text-sky-300">
                       {(ca.fullName || "CA").slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-semibold text-white">{ca.fullName}</p>
                         <StatusBadge status={ca.status} />
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${
                           ca.verified
                             ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                             : "border-amber-500/30 bg-amber-500/10 text-amber-300"
@@ -468,7 +468,7 @@ export default function AdminCaManagement() {
                 <Input value={createForm.phone} onChange={(event) => setCreateForm((prev) => ({ ...prev, phone: event.target.value }))} maxLength={32} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
               </Field>
               <Field label="ICAI membership number">
-                <Input value={createForm.membershipNumber} onChange={(event) => setCreateForm((prev) => ({ ...prev, membershipNumber: event.target.value }))} required minLength={3} maxLength={64} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs text-white" placeholder="ICAI #409212" />
+                <Input value={createForm.membershipNumber} onChange={(event) => setCreateForm((prev) => ({ ...prev, membershipNumber: event.target.value }))} required minLength={3} maxLength={64} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" placeholder="ICAI #409212" />
               </Field>
               <Field label="Firm / practice">
                 <Input value={createForm.firmName} onChange={(event) => setCreateForm((prev) => ({ ...prev, firmName: event.target.value }))} maxLength={160} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
@@ -526,7 +526,7 @@ export default function AdminCaManagement() {
                 <Input value={editForm.phone} onChange={(event) => setEditForm((prev) => ({ ...prev, phone: event.target.value }))} maxLength={32} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
               </Field>
               <Field label="Membership number">
-                <Input value={editForm.membershipNumber} onChange={(event) => setEditForm((prev) => ({ ...prev, membershipNumber: event.target.value }))} required minLength={3} maxLength={64} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs text-white" />
+                <Input value={editForm.membershipNumber} onChange={(event) => setEditForm((prev) => ({ ...prev, membershipNumber: event.target.value }))} required minLength={3} maxLength={64} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs text-white" />
               </Field>
               <Field label="Firm / practice">
                 <Input value={editForm.firmName} onChange={(event) => setEditForm((prev) => ({ ...prev, firmName: event.target.value }))} maxLength={160} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />

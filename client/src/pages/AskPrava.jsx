@@ -142,7 +142,7 @@ export default function AskPrava() {
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-sm font-bold text-white tracking-tight">Ask Prava AI Co-Pilot</h1>
+                                <h1 className="text-sm font-semibold text-white tracking-tight">Ask Prava AI Co-Pilot</h1>
                                 <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-400 border border-sky-500/25">
                                     INVOICES & LEDGER GROUNDED
                                 </span>
@@ -167,7 +167,7 @@ export default function AskPrava() {
                 {/* Chat History Viewport */}
                 <div
                     ref={scrollRef}
-                    className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070A12] flex-1 overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-5"
+                    className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070A12] flex-1 overflow-y-auto p-4 sm:p-6 shadow-sm space-y-5"
                 >
                     <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
                     <div className="pointer-events-none absolute left-1/2 -top-12 h-24 w-2/3 -translate-x-1/2 rounded-full bg-sky-500/[0.05] blur-xl" />
@@ -177,7 +177,7 @@ export default function AskPrava() {
                             <div className="flex size-14 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                                 <Sparkles className="size-7" />
                             </div>
-                            <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                            <h2 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                                 What would you like to know about{" "}
                                 <span className="text-sky-400 font-semibold">{business?.name || "your business"}</span>?
                             </h2>
@@ -234,7 +234,7 @@ export default function AskPrava() {
                                                 : msg.isOutOfScope
                                                 ? "rounded-tl-none border border-amber-500/30 bg-amber-950/20 text-slate-200"
                                                 : isMissingDataNotice
-                                                ? "rounded-tl-none border border-sky-500/30 bg-[#0B0F19] text-slate-200 shadow-lg"
+                                                ? "rounded-tl-none border border-sky-500/30 bg-[#0B0F19] text-slate-200 shadow-sm"
                                                 : "rounded-tl-none border border-white/[0.08] bg-[#0B0F19] text-slate-200 shadow-md"
                                         }`}
                                     >
@@ -286,7 +286,7 @@ export default function AskPrava() {
                                         {/* Sources Grounding Bar */}
                                         {msg.sources && msg.sources.length > 0 && (
                                             <div className="mt-3 border-t border-white/[0.06] pt-2 text-[11px] text-slate-400">
-                                                <span className="font-mono text-slate-300 font-semibold">
+                                                <span className="tabular-nums text-slate-300 font-semibold">
                                                     Verified Sources:{" "}
                                                 </span>
                                                 <div className="mt-1 flex flex-wrap gap-1.5">
@@ -357,7 +357,7 @@ export default function AskPrava() {
                             e.preventDefault();
                             handleSend();
                         }}
-                        className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#070A12] p-2 px-4 shadow-2xl focus-within:border-sky-500/50 transition"
+                        className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#070A12] p-2 px-4 shadow-sm focus-within:border-sky-500/50 transition"
                     >
                         <input
                             type="text"

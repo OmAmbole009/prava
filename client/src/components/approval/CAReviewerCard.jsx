@@ -47,7 +47,7 @@ export default function CAReviewerCard({ assignedCa, compact = false }) {
         <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-200 pt-3 text-[11px] sm:grid-cols-2 dark:border-white/[0.06]">
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Membership number</dt>
-            <dd className="font-mono font-semibold text-slate-900 dark:text-white">{assignedCa.membershipNumber}</dd>
+            <dd className="tabular-nums font-semibold text-slate-900 dark:text-white">{assignedCa.membershipNumber}</dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Assigned since</dt>

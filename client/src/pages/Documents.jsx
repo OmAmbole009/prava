@@ -331,13 +331,13 @@ export default function Documents() {
               <div className="flex size-8 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
                 <FileCheck className="size-4.5" />
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
                 Document & Invoice Intelligence Vault
               </h1>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-400 border border-emerald-500/20">
+              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/20">
                 GST Verified
               </span>
-              <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-400 border border-sky-500/25 flex items-center gap-1.5">
+              <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-400 border border-sky-500/25 flex items-center gap-1.5">
                 <span className={`size-1.5 rounded-full ${ocrReady ? "bg-emerald-400 animate-pulse" : ocrStatus ? "bg-rose-400" : "bg-slate-400"}`} />
                 {ocrStatus?.label || (ocrReady ? "AI Vision Online" : ocrStatus ? "Gemini OCR Unavailable" : "Checking OCR…")}
               </span>
@@ -410,7 +410,7 @@ export default function Documents() {
               <span className="text-xs font-medium">Total Invoices Ingested</span>
               <FileText className="size-4 text-slate-400" />
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-white">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-white">
               {rawDocs.length}
             </div>
             <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
@@ -425,7 +425,7 @@ export default function Documents() {
               <span className="text-xs font-medium">Gross Invoiced Volume</span>
               <TrendingUp className="size-4 text-emerald-400" />
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-white">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-white">
               {fmt(totalGrossVolumeMinor)}
             </div>
             <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
@@ -440,7 +440,7 @@ export default function Documents() {
               <span className="text-xs font-medium">Claimable ITC (GSTR-2B)</span>
               <ShieldCheck className="size-4 text-slate-400" />
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-sky-400">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-sky-400">
               {fmt(totalItcClaimableMinor)}
             </div>
             <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
@@ -455,7 +455,7 @@ export default function Documents() {
               <span className="text-xs font-medium">Reconciled Documents</span>
               <CheckCircle2 className="size-4 text-emerald-400" />
             </div>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-400">
+            <div className="text-xl sm:text-2xl font-semibold tabular-nums text-emerald-400">
               {reconciledCount}/{rawDocs.length}
             </div>
             <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
@@ -472,7 +472,7 @@ export default function Documents() {
           onDragOver={onDragOver}
           onDragLeave={onDragLeave}
           onDrop={onDrop}
-          className={`relative overflow-hidden rounded-2xl border-2 transition-all p-6 sm:p-8 backdrop-blur-xl ${
+          className={`relative overflow-hidden rounded-2xl border-2 transition p-6 sm:p-8 backdrop-blur-xl ${
             isDragging
               ? "border-sky-500 bg-sky-500/10"
               : "border-dashed border-white/[0.12] bg-[#07090E] hover:border-sky-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
@@ -483,7 +483,7 @@ export default function Documents() {
             <div className="flex items-center gap-4 text-center md:text-left">
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400 cursor-pointer shadow-inner hover:scale-105 transition"
+                className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-400 cursor-pointer shadow-inner transition"
               >
                 {upload.isPending ? (
                   <Loader2 className="size-7 animate-spin" />
@@ -492,7 +492,7 @@ export default function Documents() {
                 )}
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-white">
+                <h3 className="text-base font-semibold text-white">
                   Drop Tax Invoices or Supporting Documents Here
                 </h3>
                 <p className="text-xs text-slate-400 max-w-xl">
@@ -671,16 +671,16 @@ export default function Documents() {
                         {/* Party & Document Name */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 font-bold text-xs border border-sky-500/20">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 font-semibold text-xs border border-sky-500/20">
                               {ext?.vendorName ? ext.vendorName.charAt(0).toUpperCase() : "D"}
                             </div>
                             <div className="min-w-0">
-                              <p className="font-bold text-foreground truncate max-w-[220px]">
+                              <p className="font-semibold text-foreground truncate max-w-[220px]">
                                 {ext?.vendorName || doc.originalName}
                               </p>
                               <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                                 {ext?.gstin ? (
-                                  <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                                  <span className="tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">
                                     {ext.gstin}
                                   </span>
                                 ) : (
@@ -699,7 +699,7 @@ export default function Documents() {
                         {/* Invoice Number & Date */}
                         <td className="py-3.5 px-4">
                           <div className="space-y-0.5">
-                            <span className="font-mono font-bold text-foreground">
+                            <span className="tabular-nums font-semibold text-foreground">
                               {ext?.invoiceNumber ? `#${ext.invoiceNumber}` : "Pending Review"}
                             </span>
                             <p className="text-[11px] text-muted-foreground">
@@ -717,7 +717,7 @@ export default function Documents() {
                         {/* Direction Badge */}
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold font-mono uppercase ${
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums uppercase ${
                               isSales
                                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                                 : "bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20"
@@ -736,13 +736,13 @@ export default function Documents() {
                         </td>
 
                         {/* Taxable Value */}
-                        <td className="py-3.5 px-4 text-right font-mono text-foreground font-semibold">
+                        <td className="py-3.5 px-4 text-right tabular-nums text-foreground font-semibold">
                           {ext?.taxableValueMinor != null ? fmt(ext.taxableValueMinor) : "—"}
                         </td>
 
                         {/* GST Breakdown */}
                         <td className="py-3.5 px-4 text-right">
-                          <div className="font-mono text-muted-foreground">
+                          <div className="tabular-nums text-muted-foreground">
                             {taxMinor > 0 ? fmt(taxMinor) : "₹0.00"}
                           </div>
                           {ext?.igstMinor ? (
@@ -753,14 +753,14 @@ export default function Documents() {
                         </td>
 
                         {/* Grand Total */}
-                        <td className="py-3.5 px-4 text-right font-mono font-bold text-foreground text-sm">
+                        <td className="py-3.5 px-4 text-right tabular-nums font-semibold text-foreground text-sm">
                           {ext?.totalMinor != null ? fmt(ext.totalMinor) : "—"}
                         </td>
 
                         {/* Status Chip */}
                         <td className="py-3.5 px-4 text-center">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase ${
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] tabular-nums font-semibold uppercase ${
                               doc.status === "extracted"
                                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
                                 : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
@@ -813,7 +813,7 @@ export default function Documents() {
             <div className="p-16 text-center text-xs text-muted-foreground space-y-3">
               <FileSearch className="mx-auto size-10 text-muted-foreground/60" />
               <div>
-                <p className="font-bold text-foreground text-sm">No documents found matching filters</p>
+                <p className="font-semibold text-foreground text-sm">No documents found matching filters</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   Drop a PDF or image above to scan your first tax invoice with instant verification.
                 </p>

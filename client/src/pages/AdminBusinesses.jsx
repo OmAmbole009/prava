@@ -40,7 +40,7 @@ const STATUS_TONES = {
 
 function StatusBadge({ status }) {
   return (
-    <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${STATUS_TONES[status] ?? STATUS_TONES.active}`}>
+    <span className={`inline-flex rounded-full border px-2 py-0.5 tabular-nums text-[10px] font-semibold uppercase ${STATUS_TONES[status] ?? STATUS_TONES.active}`}>
       {status}
     </span>
   );
@@ -248,7 +248,7 @@ export default function AdminBusinesses() {
             aria-pressed={status === key}
           >
             <p className="text-[11px] text-slate-400">{label}</p>
-            <p className={`mt-1.5 font-mono text-2xl font-bold ${tone}`}>{value ?? 0}</p>
+            <p className={`mt-1.5 tabular-nums text-2xl font-semibold ${tone}`}>{value ?? 0}</p>
           </button>
         ))}
       </div>
@@ -367,7 +367,7 @@ export default function AdminBusinesses() {
                         <span className="text-[11px] italic text-slate-500">Unassigned</span>
                       )}
                     </td>
-                    <td className="px-3 py-3 font-mono text-slate-300">{biz.documentCount ?? 0}</td>
+                    <td className="px-3 py-3 tabular-nums text-slate-300">{biz.documentCount ?? 0}</td>
                     <td className="px-3 py-3"><StatusBadge status={biz.status} /></td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -561,7 +561,7 @@ export default function AdminBusinesses() {
                 ].map(([label, value, hint]) => (
                   <div key={label} className="rounded-xl border border-slate-800 bg-[#06090F] p-3">
                     <p className="text-[11px] text-slate-500">{label}</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-white">{value}</p>
+                    <p className="mt-1 tabular-nums text-lg font-semibold text-white">{value}</p>
                     <p className="text-[11px] text-slate-500">{hint}</p>
                   </div>
                 ))}
@@ -765,10 +765,10 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
               </select>
             </Field>
             <Field label="GSTIN" hint="15 characters, validated server-side.">
-              <Input value={form.gstin} onChange={update("gstin")} maxLength={15} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs uppercase text-white" placeholder="27AABCP8821F1Z2" />
+              <Input value={form.gstin} onChange={update("gstin")} maxLength={15} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" placeholder="27AABCP8821F1Z2" />
             </Field>
             <Field label="PAN" hint="Format ABCDE1234F.">
-              <Input value={form.pan} onChange={update("pan")} maxLength={10} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs uppercase text-white" placeholder="AABCP8821F" />
+              <Input value={form.pan} onChange={update("pan")} maxLength={10} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" placeholder="AABCP8821F" />
             </Field>
             <Field label="Financial year">
               <Input value={form.financialYear} onChange={update("financialYear")} maxLength={32} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
@@ -786,10 +786,10 @@ function BusinessFormDialog({ open, onOpenChange, mode, form, setForm, owners, p
               <Input value={form.postalCode} onChange={update("postalCode")} maxLength={24} className="h-9 border-slate-800 bg-[#06090F] text-xs text-white" />
             </Field>
             <Field label="Country (ISO-2)">
-              <Input value={form.country} onChange={update("country")} maxLength={2} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs uppercase text-white" />
+              <Input value={form.country} onChange={update("country")} maxLength={2} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" />
             </Field>
             <Field label="Currency (ISO-3)">
-              <Input value={form.currency} onChange={update("currency")} maxLength={3} className="h-9 border-slate-800 bg-[#06090F] font-mono text-xs uppercase text-white" />
+              <Input value={form.currency} onChange={update("currency")} maxLength={3} className="h-9 border-slate-800 bg-[#06090F] tabular-nums text-xs uppercase text-white" />
             </Field>
           </div>
 

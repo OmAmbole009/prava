@@ -320,7 +320,7 @@ export default function InvoiceStudio() {
     <DashboardLayout>
       <div className="mx-auto max-w-6xl space-y-6 py-2">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-xl sm:p-8 bg-white/[0.03]">
+        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] to-[#070A12] p-6 shadow-sm sm:p-8 bg-white/[0.03]">
           <div className="absolute inset-x-0 -top-px h-px pointer-events-none bg-white/[0.03]" />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -562,7 +562,7 @@ export default function InvoiceStudio() {
                               className={inputClass}
                             />
                           </div>
-                          <span className="mt-2 text-right text-xs font-mono text-white lg:mt-0 lg:block">
+                          <span className="mt-2 text-right text-xs tabular-nums text-white lg:mt-0 lg:block">
                             {computed ? fmt(computed.lineTotalMinor) : fmt(0)}
                           </span>
                           <Button
@@ -686,36 +686,36 @@ export default function InvoiceStudio() {
                 <div className="space-y-2.5 px-5 py-4 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-400">Subtotal</span>
-                    <span className="font-mono text-white">{fmt(totals.subtotalMinor)}</span>
+                    <span className="tabular-nums text-white">{fmt(totals.subtotalMinor)}</span>
                   </div>
                   {totals.discountMinor > 0 ? (
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400">Discount</span>
-                      <span className="font-mono text-rose-300">-{fmt(totals.discountMinor)}</span>
+                      <span className="tabular-nums text-rose-300">-{fmt(totals.discountMinor)}</span>
                     </div>
                   ) : null}
                   {totals.cgstMinor > 0 ? (
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400">CGST</span>
-                      <span className="font-mono text-white">{fmt(totals.cgstMinor)}</span>
+                      <span className="tabular-nums text-white">{fmt(totals.cgstMinor)}</span>
                     </div>
                   ) : null}
                   {totals.sgstMinor > 0 ? (
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400">SGST</span>
-                      <span className="font-mono text-white">{fmt(totals.sgstMinor)}</span>
+                      <span className="tabular-nums text-white">{fmt(totals.sgstMinor)}</span>
                     </div>
                   ) : null}
                   {totals.igstMinor > 0 ? (
                     <div className="flex items-center justify-between">
                       <span className="text-slate-400">IGST</span>
-                      <span className="font-mono text-white">{fmt(totals.igstMinor)}</span>
+                      <span className="tabular-nums text-white">{fmt(totals.igstMinor)}</span>
                     </div>
                   ) : null}
 
                   <div className="mt-3 flex items-end justify-between border-t border-white/[0.08] pt-3">
                     <span className="text-xs font-medium text-white">Total</span>
-                    <span className="font-mono text-xl font-medium text-sky-300">{fmt(totals.totalMinor)}</span>
+                    <span className="tabular-nums text-xl font-medium text-sky-300">{fmt(totals.totalMinor)}</span>
                   </div>
                 </div>
 
@@ -793,7 +793,7 @@ export default function InvoiceStudio() {
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-sky-300">{document_.invoiceNumber}</span>
+                        <span className="tabular-nums text-xs text-sky-300">{document_.invoiceNumber}</span>
                         <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] tracking-wide text-slate-400">
                           {document_.documentKind}
                         </span>
@@ -817,7 +817,7 @@ export default function InvoiceStudio() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm text-white">
+                      <span className="tabular-nums text-sm text-white">
                         {formatMinorAmount(document_.totalMinor, document_.currency ?? currency, locale)}
                       </span>
                       <Button

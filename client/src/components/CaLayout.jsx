@@ -58,11 +58,11 @@ export default function CaLayout({ children, title, subtitle }) {
   if (!loading && user && !isProfessional) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#05080D] px-6 text-center text-slate-300">
-        <div className="max-w-md rounded-2xl border border-amber-500/30 bg-[#0A0F16] p-8 shadow-2xl">
+        <div className="max-w-md rounded-2xl border border-amber-500/30 bg-[#0A0F16] p-8 shadow-sm">
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-400">
             <ShieldAlert className="size-6" />
           </div>
-          <h1 className="mt-4 text-lg font-bold text-white">Chartered Accountant Portal</h1>
+          <h1 className="mt-4 text-lg font-semibold text-white">Chartered Accountant Portal</h1>
           <p className="mt-2 text-xs leading-5 text-slate-400">
             This workspace is restricted to verified professional accounts provisioned by a Prava administrator.
           </p>
@@ -117,8 +117,8 @@ export default function CaLayout({ children, title, subtitle }) {
           <Link href="/ca/dashboard" className="flex items-center gap-2.5">
             <PravaLogoIcon size="sm" />
             <div className="flex flex-col">
-              <span className="text-sm font-bold tracking-tight text-white">Prava</span>
-              <span className="mt-0.5 text-[11px] font-bold text-sky-400">
+              <span className="text-sm font-semibold tracking-tight text-white">Prava</span>
+              <span className="mt-0.5 text-[11px] font-semibold text-sky-400">
                 CA Practice Desk
               </span>
             </div>
@@ -162,7 +162,7 @@ export default function CaLayout({ children, title, subtitle }) {
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded border border-sky-500/20 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-bold text-sky-400">
+                <span className="rounded border border-sky-500/20 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-sky-400">
                   CA PORTAL
                 </span>
                 {title ? <span className="hidden text-xs font-semibold text-slate-200 sm:inline">{title}</span> : null}
@@ -184,7 +184,7 @@ export default function CaLayout({ children, title, subtitle }) {
                   className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-1.5 pr-3 text-xs text-slate-300 transition hover:border-slate-700"
                 >
                   <Avatar className="size-7 rounded-lg border border-slate-700">
-                    <AvatarFallback className="bg-sky-600 text-xs font-bold text-white">
+                    <AvatarFallback className="bg-sky-600 text-xs font-semibold text-white">
                       {user?.name?.slice(0, 2).toUpperCase() || "CA"}
                     </AvatarFallback>
                   </Avatar>
@@ -222,7 +222,7 @@ export default function CaLayout({ children, title, subtitle }) {
           <div className="mx-auto max-w-7xl space-y-6">
             {title || subtitle ? (
               <div className="border-b border-slate-800/70 pb-4">
-                {title ? <h1 className="text-xl font-bold tracking-tight text-white">{title}</h1> : null}
+                {title ? <h1 className="text-xl font-semibold tracking-tight text-white">{title}</h1> : null}
                 {subtitle ? <p className="mt-1 text-xs text-slate-400">{subtitle}</p> : null}
               </div>
             ) : null}
