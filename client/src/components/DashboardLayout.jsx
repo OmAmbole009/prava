@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { PravaLogoIcon, PravaMark } from "@/components/PravaMark";
+import { PravaMark, PravaWordmark } from "@/components/PravaMark";
 import { ElectricHorizonBackground } from "@/components/ElectricHorizonBackground";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -525,11 +525,11 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                 {/* ── HIGH-TECH CINEMATIC SCI-FI SIDEBAR ─────────────────────────────── */}
                 <Sidebar
                     collapsible="icon"
-                    className="border-r border-white/[0.08] bg-[#070A12] text-slate-200 shadow-sm"
+                    className="border-r-0 bg-[#070A12] text-slate-200"
                     disableTransition={isResizing}
                 >
                     {/* ── SIDEBAR HUD HEADER ────────────────────────────────────────── */}
-                    <SidebarHeader className="relative h-14 justify-center border-b border-white/[0.08] px-3 z-10 bg-[#070A12]">
+                    <SidebarHeader className="relative h-14 justify-center px-3 z-10 bg-[#070A12]">
                         <div className="flex items-center gap-3 w-full">
                             <motion.button
                                 onClick={toggleSidebar}
@@ -547,19 +547,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                     animate={{ opacity: 1, x: 0 }}
                                     className="flex items-center justify-between min-w-0 flex-1"
                                 >
-                                    <div className="flex items-center gap-2.5">
-                                        <PravaLogoIcon size="sm" />
-                                        <div className="flex flex-col">
-                                            <div className="flex items-baseline gap-1 leading-none">
-                                                <span className="text-sm font-semibold tracking-tight text-white">
-                                                    Prava
-                                                </span>
-                                            </div>
-                                            <span className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                                                Financial Compliance
-                                            </span>
-                                        </div>
-                                    </div>
+                                    <PravaWordmark size="md" className="pl-1" />
                                 </motion.div>
                             )}
                         </div>
@@ -699,7 +687,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
 
                     {/* ── FOOTER: CURRENCY MATRIX + AUTHENTICATED IDENTITY ──────────── */}
                     <SidebarFooter
-                        className={`relative z-10 border-t border-white/[0.08] bg-[#070A12] transition ${
+                        className={`relative z-10 bg-[#070A12] transition ${
                             isCollapsed ? "p-1.5 flex flex-col items-center gap-2" : "p-3 gap-3"
                         }`}
                     >
@@ -777,9 +765,9 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
             </div>
 
             {/* ── MAIN CONTENT AREA (Futuristic HUD Top Navbar & Canvas) ── */}
-            <SidebarInset className="bg-[#030712] relative z-10 min-h-screen text-white">
+            <SidebarInset className="bg-[#070A12] relative z-10 min-h-screen text-white">
                 {/* ── FUTURISTIC HUD TOP BAR ─────────────────────────────────────── */}
-                <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-white/[0.08] bg-[#030712]/75 px-4 sm:px-6 backdrop-blur-2xl">
+                <div className="sticky top-0 z-40 flex h-14 items-center justify-between bg-[#070A12] px-4 sm:px-6">
                     <div className="flex items-center gap-3">
                         <SidebarTrigger
                             aria-label="Toggle navigation"
@@ -857,7 +845,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                     </div>
                 </div>
 
-                {/* Global Planetary Horizon Effect */}
+                <div className="relative flex flex-1 flex-col overflow-hidden bg-[#030712] md:mr-2 md:mb-2 md:rounded-2xl md:border md:border-white/[0.07]">
                 <ElectricHorizonBackground variant={location === "/dashboard" ? "hero" : "header"} />
 
                 {/* Dynamic Page Content with Spring Transition */}
@@ -876,6 +864,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         {children}
                     </motion.main>
                 </AnimatePresence>
+                </div>
 
                 <nav
                     aria-label="Main"

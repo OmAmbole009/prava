@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { PravaLogoIcon, PravaMark } from "@/components/PravaMark";
+import { PravaWordmark, PravaMark } from "@/components/PravaMark";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -116,18 +116,8 @@ export default function AdminLayout({ children, title, subtitle }) {
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <PravaLogoIcon size="sm" />
-            <div className="flex flex-col">
-              <div className="flex items-baseline gap-1 leading-none">
-                <span className="text-sm font-semibold tracking-tight text-white">Prava</span>
-                <span className="text-[11px] font-semibold text-emerald-400">
-                  OS
-                </span>
-              </div>
-              <span className="text-[11px] font-semibold text-sky-400 mt-1">
-                ADMIN CONSOLE
-              </span>
-            </div>
+            <PravaWordmark size="md" />
+            <span className="text-xs text-slate-400">Admin</span>
           </Link>
           <span className="flex size-2 rounded-full bg-emerald-400" title="System Operational" />
         </div>

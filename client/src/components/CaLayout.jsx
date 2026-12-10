@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { PravaLogoIcon } from "@/components/PravaMark";
+import { PravaWordmark } from "@/components/PravaMark";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -115,13 +115,8 @@ export default function CaLayout({ children, title, subtitle }) {
       <aside className="hidden w-64 flex-col border-r border-slate-800/70 bg-[#080D14] lg:flex">
         <div className="flex h-16 items-center border-b border-slate-800/70 px-5">
           <Link href="/ca/dashboard" className="flex items-center gap-2.5">
-            <PravaLogoIcon size="sm" />
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-white">Prava</span>
-              <span className="mt-0.5 text-[11px] font-semibold text-sky-400">
-                CA Practice Desk
-              </span>
-            </div>
+            <PravaWordmark size="md" />
+            <span className="text-xs text-slate-400">CA desk</span>
           </Link>
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-4">{nav}</nav>
