@@ -157,6 +157,19 @@ export default function Home() {
     later(() => setPhase("hero"), 2100);
   };
 
+  // Hero -> intro: the camera pushes back in and "What is Prava" fades up again.
+  const backToIntro = (e) => {
+    if (e && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+    e?.preventDefault();
+    if (phase !== "hero") return;
+    setOpen(false);
+    setAnim(false);
+    setPlay(false);
+    setFromIntro(false);
+    setPhase("intro");
+    later(() => document.querySelector(".intro-cta")?.focus({ preventScroll: true }), 60);
+  };
+
   // Hero -> sign-in: dive into the Earth, fade to the night colour login opens on,
   // then navigate. Modified clicks (new tab, etc.) are left to the browser.
   const onStageClick = (e) => {
@@ -249,11 +262,11 @@ export default function Home() {
       <div className="ui">
         <header className="navbar">
           <div className="navrow" data-open={open ? "true" : "false"}>
-            <a className="logo" href="/">prava<i>.</i></a>
+            <a className="logo" href="/" aria-label="prava, about" onClick={backToIntro}>prava<i>.</i></a>
             <nav className="links" id="site-nav" ref={linksRef} onClick={(e) => { if (e.target.closest("a")) setOpen(false); }}>
               {/* Desktop: these three sit in a centred glass pill; in the burger panel they flow as rows. */}
               <span className="links-mid">
-                <a href="/" aria-current="page">Product</a>
+                <a href="/" onClick={backToIntro}>About</a>
                 <a href="/ca/login">For CAs</a>
                 <a href="/privacy.html">Privacy</a>
               </span>
@@ -401,7 +414,7 @@ body{background:#04101f;color:#fff;font-family:'Instrument Sans',system-ui,-appl
   color:rgba(255,255,255,.72);text-decoration:none;white-space:nowrap;
   transition:color .15s ease, background-color .15s ease}
 .links a:hover{color:#fff}
-.links-mid a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+.links-mid a:hover{background:rgba(255,255,255,.08)}
 .links a.enroll{margin-left:calc(4 * var(--u));padding:0 calc(22 * var(--u));font-weight:600;color:var(--btn-ink);
   background:linear-gradient(180deg,#ffffff 0%,#d8ecfe 9%,#dceefe 72%,#f4f9ff 100%);
   box-shadow:0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(255,255,255,.2),
@@ -618,6 +631,8 @@ p.lede{top:calc(342 * var(--u));font-size:calc(19 * var(--u));font-weight:400;
 .intro-cta{margin-top:calc(44 * var(--u));border:0;cursor:pointer;font-family:inherit}
 .intro-hint{margin-top:calc(14 * var(--u));font-size:calc(13.5 * var(--u));line-height:1;color:rgba(255,255,255,.45)}
 
+@keyframes intro-in{from{opacity:0}to{opacity:1}}
+.is-intro .intro{animation:intro-in .9s ease .2s both}
 .is-enter .intro{opacity:0;pointer-events:none}
 .is-enter .intro-body{opacity:0;transform:translateY(calc(-18 * var(--u))) scale(.985)}
 .is-enter .intro-logo{opacity:0}
@@ -649,5 +664,6 @@ p.lede{top:calc(342 * var(--u));font-size:calc(19 * var(--u));font-weight:400;
 
 @media (prefers-reduced-motion:reduce){
   .sky,.intro,.intro-body,.intro-logo,.veil,.is-leave .sky,.is-leave .veil{transition:none}
+  .is-intro .intro{animation:none}
 }
 `;

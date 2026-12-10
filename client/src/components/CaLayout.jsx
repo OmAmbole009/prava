@@ -21,7 +21,7 @@ export default function CaLayout({ children, title, subtitle }) {
 
   if (!loading && user && !isProfessional) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#05080D] px-6 text-center text-slate-300">
+      <div className="space-scene flex min-h-screen flex-col items-center justify-center px-6 text-center text-slate-300">
         <div className="max-w-md rounded-2xl border border-amber-500/30 bg-[#0A0F16] p-8 shadow-sm">
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-400">
             <ShieldAlert className="size-6" />
@@ -44,7 +44,8 @@ export default function CaLayout({ children, title, subtitle }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#05080D] text-slate-200 antialiased">
+    <div className="space-scene min-h-screen text-slate-200 antialiased">
+      <div className="space-sky" aria-hidden="true" />
       <TopNav
         home="/ca/dashboard"
         context="CA desk"

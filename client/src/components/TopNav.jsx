@@ -1,4 +1,3 @@
-import { PravaWordmark } from "@/components/PravaMark";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
     DropdownMenu,
@@ -22,7 +21,7 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
                 href={item.path}
                 aria-current={active ? "page" : undefined}
                 className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors duration-150 ${ring} ${extra} ${
-                    active ? "bg-white/[0.09] font-medium text-white" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+                    active ? "bg-white/[0.12] font-medium text-white" : "text-white/65 hover:text-white"
                 }`}
             >
                 {item.label}
@@ -30,19 +29,21 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
         );
     });
     return (
-        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#05080F]/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 bg-[#04101f]/70 backdrop-blur-xl">
             <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-                <div className="flex h-16 items-center gap-6">
+                <div className="flex h-16 items-center gap-4 lg:gap-6">
                     <div className="flex shrink-0 items-center gap-3">
                         <Link href={home} className={`rounded-md ${ring}`} aria-label="Prava home">
-                            <PravaWordmark size="md" />
+                            <span className="font-['Poppins'] text-[19px] font-semibold tracking-[-0.01em] text-white">
+                                prava<span className="text-emerald-400">.</span>
+                            </span>
                         </Link>
                         {context ? (
                             <span className="border-l border-white/10 pl-3 text-[13px] text-slate-400">{context}</span>
                         ) : null}
                     </div>
 
-                    <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] md:flex [&::-webkit-scrollbar]:hidden">
+                    <nav aria-label="Main" className="mx-auto hidden min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-white/[0.12] bg-[rgba(9,21,42,0.42)] p-1 backdrop-blur-md [scrollbar-width:none] md:flex [&::-webkit-scrollbar]:hidden">
                         {links("")}
                     </nav>
 
@@ -83,7 +84,7 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
                 </div>
 
                 {/* phones: the same links, one scrolling row under the logo */}
-                <nav aria-label="Main" className="-mx-1 flex gap-0.5 overflow-x-auto pb-2.5 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+                <nav aria-label="Main" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-3 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
                     {links("")}
                 </nav>
             </div>

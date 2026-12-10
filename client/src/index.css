@@ -773,3 +773,17 @@ body, [data-slot="sidebar-inner"], header {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Space scene: the landing page's night sky and Earth limb, shared by sign-in and the app ── */
+.space-scene { isolation: isolate; background-color: #04101f; }
+/* The sky sits behind content (z -1 inside the isolated root), fixed so it stays put while pages scroll. */
+.space-sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(160% 70% at 50% 140%, #0b3560 0 48%, rgba(121, 220, 232, 0.34) 49.4%, rgba(46, 120, 200, 0.12) 52.5%, transparent 62%),
+    radial-gradient(90% 55% at 50% -10%, rgba(30, 70, 140, 0.28), transparent 70%),
+    #04101f;
+}
+.workspace-type .space-scene main h1,
+.space-serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.workspace-type .space-scene main h1.text-2xl { font-size: 2.125rem; line-height: 1.1; }

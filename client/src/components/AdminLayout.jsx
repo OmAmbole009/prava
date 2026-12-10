@@ -60,7 +60,8 @@ export default function AdminLayout({ children, title, subtitle }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A11] text-slate-200 antialiased">
+    <div className="space-scene min-h-screen text-slate-200 antialiased">
+      <div className="space-sky" aria-hidden="true" />
       <TopNav
         home="/admin"
         context="Admin"

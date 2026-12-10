@@ -1,10 +1,9 @@
-import { PravaMark } from "@/components/PravaMark";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { SCENE_CSS } from "@/lib/scene";
+import { LockKeyhole, Mail } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
@@ -32,89 +31,77 @@ export default function AdminLogin() {
     login.mutate({ email, password });
   };
 
+  // Same night sky as the other sign-in pages; no video here, this is an internal tool.
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-[#030712] p-4 text-white overflow-hidden">
-      {/* Background glow lines */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+    <div className="lg relative flex min-h-screen flex-col bg-[#04101f] text-white [overflow-x:clip]">
+      <style>{SCENE_CSS}</style>
+      <div className="lg-sky" aria-hidden="true" />
+      <div className="lg-shade" aria-hidden="true" />
 
-      <main className="relative z-10 w-full max-w-md">
-        <div className="flex justify-center mb-6">
-          <PravaMark size="lg" />
+      <header className="relative z-10 px-5 sm:px-8">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4">
+          <a href="/" className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#79dce8]">
+            <span className="font-['Poppins'] text-[20px] font-semibold tracking-[-0.01em] text-white">
+              prava<span className="text-emerald-400">.</span>
+            </span>
+            <span className="rounded-full border border-white/[0.16] px-2.5 py-0.5 text-[12px] text-white/75">Admin</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setLocation("/ca/login")}
+            className="rounded-full border border-white/[0.16] bg-[rgba(9,21,42,0.42)] px-4 py-2 text-[14px] text-white/85 backdrop-blur-md transition-colors hover:text-white"
+          >
+            CA portal
+          </button>
         </div>
+      </header>
 
-        <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0B0F19] to-[#070A12] shadow-2xl backdrop-blur-xl">
-          <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+      <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-4 sm:px-6">
+        <section className="w-full max-w-[420px] rounded-[28px] border border-white/[0.14] bg-[rgba(9,21,42,0.62)] p-6 backdrop-blur-xl sm:p-9">
+          <p className="text-[13px] font-medium text-[#79dce8]">Administration</p>
+          <h1 className="lg-title mt-2 text-[40px] leading-[1.05]">Admin sign in</h1>
+          <p className="mt-2 text-[15px] text-white/65">Sessions last eight hours and are recorded in the audit log.</p>
 
-          <div className="border-b border-white/[0.06] px-7 py-7 bg-white/[0.01]">
-            <h1 className="mt-3 text-2xl font-medium tracking-tight text-white">
-              Admin sign in
-            </h1>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              Use designated administrator credentials to access audited security controls and CA governance.
-            </p>
-          </div>
-
-          <form onSubmit={submit} className="space-y-4 px-7 py-7" noValidate>
-            <div className="grid gap-1.5">
-              <Label htmlFor="admin-email" className="text-xs font-medium text-slate-300">
-                Administrator Email
-              </Label>
-              <Input
-                id="admin-email"
-                type="email"
-                autoComplete="username"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
-                required
-              />
+          <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
+            <div className="space-y-1.5">
+              <Label htmlFor="admin-email" className="text-[13px] text-white/75">Email</Label>
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" />
+                <Input
+                  id="admin-email"
+                  type="email"
+                  autoComplete="username"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="h-12 pl-10"
+                  required
+                />
+              </div>
             </div>
 
-            <div className="grid gap-1.5">
-              <Label htmlFor="admin-password" className="text-xs font-medium text-slate-300">
-                Password
-              </Label>
-              <Input
-                id="admin-password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className="h-10 rounded-xl border border-white/[0.08] bg-[#0E1424] text-xs text-white focus-visible:ring-1 focus-visible:ring-cyan-400"
-                required
-              />
-              <p className="text-xs leading-relaxed text-slate-400">
-                This session is limited to eight hours and is logged in the administrator audit trail.
-              </p>
+            <div className="space-y-1.5">
+              <Label htmlFor="admin-password" className="text-[13px] text-white/75">Password</Label>
+              <div className="relative">
+                <LockKeyhole className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/45" />
+                <Input
+                  id="admin-password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="h-12 pl-10"
+                  required
+                />
+              </div>
             </div>
 
-            <Button
+            <button
               type="submit"
               disabled={login.isPending || !email || !password}
-              className="w-full rounded-full bg-white text-xs font-semibold text-black hover:bg-slate-200 shadow-md transition mt-2"
+              className="mt-2 inline-flex w-full items-center justify-center disabled:opacity-50"
             >
-              {login.isPending ? (
-                "Checking access…"
-              ) : (
-                <>
-                  <LockKeyhole className="mr-2 size-3.5" />
-                  Open Administration <ArrowRight className="ml-2 size-3.5" />
-                </>
-              )}
-            </Button>
-
-            <div className="mt-4 border-t border-white/[0.06] pt-4 text-center text-xs text-slate-400">
-              <p>
-                Are you a Chartered Accountant?{" "}
-                <button
-                  type="button"
-                  onClick={() => setLocation("/ca/login")}
-                  className="font-medium text-cyan-400 underline hover:text-cyan-300"
-                >
-                  Sign in to CA Portal
-                </button>
-              </p>
-            </div>
+              {login.isPending ? "Checking access…" : "Sign in"}
+            </button>
           </form>
         </section>
       </main>

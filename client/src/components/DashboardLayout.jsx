@@ -1,6 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { PravaMark } from "@/components/PravaMark";
-import { ElectricHorizonBackground } from "@/components/ElectricHorizonBackground";
 import TopNav from "@/components/TopNav";
 import { startLogin } from "@/const";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -255,8 +254,8 @@ export default function DashboardLayout({ children }) {
     if (!user) {
         const offline = Boolean(error);
         return (
-            <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#030712] p-4 text-white">
-                <ElectricHorizonBackground variant="hero" />
+            <div className="space-scene relative flex min-h-screen items-center justify-center overflow-hidden p-4 text-white">
+                <div className="space-sky" aria-hidden="true" />
                 <div className="brandgenie-card relative z-10 flex w-full max-w-md flex-col items-center gap-6 p-8 text-center backdrop-blur-2xl">
                     <PravaMark size="lg" />
                     <div>
@@ -369,7 +368,8 @@ function DashboardLayoutContent({ children, user, logout }) {
     };
 
     return (
-        <div className="relative min-h-screen bg-[#030712] text-white">
+        <div className="space-scene relative min-h-screen text-white">
+            <div className="space-sky" aria-hidden="true" />
             <a
                 href="#workspace-content"
                 className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
@@ -410,8 +410,7 @@ function DashboardLayoutContent({ children, user, logout }) {
                 }
             />
 
-            <div className="relative overflow-hidden">
-                <ElectricHorizonBackground variant={location === "/dashboard" ? "hero" : "header"} />
+            <div className="relative [overflow-x:clip]">
                 <AnimatePresence mode="wait">
                     <motion.main
                         key={location}
