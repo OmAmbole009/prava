@@ -296,25 +296,25 @@ function PlainStatCard({
 }) {
   return (
     <div
-      className="brandgenie-card group relative cursor-pointer p-5 transition-all duration-300 hover:scale-[1.01]"
+      className="brandgenie-card group relative cursor-pointer p-5 transition-colors hover:border-white/15"
       onClick={onClick}
     >
       <div className="relative z-10 flex items-center justify-between">
-        <span className="text-[11px] font-semibold text-slate-400">
+        <span className="text-xs font-medium text-slate-400">
           {label}
         </span>
         <div className="flex items-center gap-1.5">
           {tag && (
-            <span className={`rounded-full px-2 py-0.5 text-[9px] font-semibold font-mono border ${tagColor || "bg-sky-500/15 text-sky-300 border-sky-500/25"}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium border ${tagColor || "bg-sky-500/15 text-sky-300 border-sky-500/25"}`}>
               {tag}
             </span>
           )}
-          <span className="flex size-7 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-400 group-hover:bg-sky-500/20 group-hover:text-white transition">
+          <span className="flex size-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-400 transition-colors group-hover:text-white">
             <Icon className="size-3.5" />
           </span>
         </div>
       </div>
-      <p className="relative z-10 mt-3 text-2xl font-bold tabular-nums tracking-tight text-white font-mono">
+      <p className="relative z-10 mt-3 text-[28px] font-semibold tabular-nums tracking-tight text-white">
         {value}
       </p>
       <div className="relative z-10 mt-1.5 flex items-center justify-between text-[11px]">
@@ -356,7 +356,7 @@ function AskBox() {
         className="brandgenie-card p-4 focus-within:border-sky-500/40 sm:p-5"
       >
         <textarea
-          rows={2}
+          rows={1}
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={(e) => {
@@ -366,7 +366,7 @@ function AskBox() {
           placeholder="Ask about your money, GST or deadlines"
           className="w-full resize-none bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none"
         />
-        <div className="mt-2 flex items-center justify-between border-t border-white/[0.06] pt-3">
+        <div className="mt-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => setLocation("/documents")}
@@ -433,7 +433,8 @@ function WorkspaceOverview({ business }) {
 
   const currency = business.currency || "INR";
   const locale = business.locale || "en-IN";
-  const fmt = (minor) => formatMinor(minor, currency, locale);
+  // whole rupees read calmer on the overview; paise stay on the ledgers
+  const fmt = (minor) => String(formatMinor(minor, currency, locale)).replace(/.00$/, "");
 
   const revenue = summaryData?.revenueMinor ?? 0;
   const expenses = summaryData?.expensesMinor ?? 0;
@@ -511,12 +512,12 @@ function WorkspaceOverview({ business }) {
           <div className="flex items-start gap-5">
             {/* Visual Health Gauge Badge */}
             <div className="relative flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-950/20 shadow-lg">
-              <span className="font-mono text-3xl font-bold text-white tracking-tight">
+              <span className="text-3xl font-semibold tabular-nums text-white tracking-tight">
                 {intelData?.healthScore ?? 75}
               </span>
               <span className="text-[11px] font-medium text-slate-400">/ 100</span>
               <span
-                className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-[9px] font-mono font-bold uppercase border shadow-sm ${
+                className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-[11px] font-medium border ${
                   (intelData?.healthScore ?? 75) >= 80
                     ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
                     : (intelData?.healthScore ?? 75) >= 60
@@ -531,7 +532,7 @@ function WorkspaceOverview({ business }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-slate-400">
-                  Business Health Standing
+                  Business health
                 </span>
                 <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-semibold text-sky-300">
                   {intelData?.healthGradeLabel ?? "Good Standing"}
@@ -554,7 +555,7 @@ function WorkspaceOverview({ business }) {
               onClick={() => setShowScoreDetails(!showScoreDetails)}
               className="rounded-full border border-white/[0.12] bg-white/[0.04] text-white hover:border-sky-500/40 hover:bg-sky-500/10 text-xs font-medium backdrop-blur-md"
             >
-              {showScoreDetails ? "Hide Breakdown" : "See How Score is Calculated"}
+              {showScoreDetails ? "Hide breakdown" : "How the score works"}
               {showScoreDetails ? <ChevronUp className="ml-1.5 size-3.5 text-slate-400" /> : <ChevronDown className="ml-1.5 size-3.5 text-slate-400" />}
             </Button>
           </div>
@@ -600,9 +601,9 @@ function WorkspaceOverview({ business }) {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">Here is what needs your attention</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">Needs your attention</h2>
           </div>
-          <span className="text-xs text-slate-400 font-mono">
+          <span className="text-xs text-slate-400 tabular-nums">
             {criticalFindings.length} critical · {warningFindings.length} worth reviewing
           </span>
         </div>
@@ -710,7 +711,7 @@ function WorkspaceOverview({ business }) {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-bold text-foreground">Your Financial Snapshot</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">Money snapshot</h2>
           </div>
           <Button
             variant="ghost"
