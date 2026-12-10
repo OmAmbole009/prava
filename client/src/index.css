@@ -506,7 +506,7 @@ html:not(.dark) [data-sidebar="sidebar"] {
 }
 
 /* Sidebar content area text */
-.dark [data-sidebar="sidebar"] * {
+:where(.dark [data-sidebar="sidebar"] *) {
   border-color: rgba(255, 255, 255, 0.07);
 }
 

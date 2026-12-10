@@ -82,9 +82,9 @@ const accountItems = [
     { icon: CreditCard, label: "Billing and plans", path: "/billing" },
 ];
 
-const SIDEBAR_WIDTH_KEY = "prava-sidebar-width";
-const DEFAULT_WIDTH = 290;
-const MIN_WIDTH = 240;
+const SIDEBAR_WIDTH_KEY = "prava-sidebar-width-v2";
+const DEFAULT_WIDTH = 232;
+const MIN_WIDTH = 208;
 const MAX_WIDTH = 420;
 
 
@@ -585,9 +585,9 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                 isActive={isActive}
                                                 onClick={() => setLocation(item.path)}
                                                 tooltip={item.label}
-                                                className={`relative h-10 gap-3 rounded-lg px-3 transition-colors ${
+                                                className={`relative h-9 gap-2.5 rounded-lg px-2.5 transition-colors ${
                                                     isActive
-                                                        ? "bg-white/[0.08] text-white font-medium border border-white/10"
+                                                        ? "bg-white/[0.07] text-white font-medium"
                                                         : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                                                 }`}
                                             >
@@ -601,7 +601,7 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                         ) : (
                             // High-Tech Grouped Menu for Standard/Admin Users
                             navGroups.map((group) => (
-                                <div key={group.category} className="space-y-1">
+                                <div key={group.category} className="space-y-0.5">
                                     {!isCollapsed && group.category && (
                                         <div className="flex items-center justify-between px-3 py-1">
                                             <span className="text-[11px] font-semibold text-slate-400">
@@ -620,15 +620,15 @@ function DashboardLayoutContent({ children, user, logout, setSidebarWidth }) {
                                                         isActive={isActive}
                                                         onClick={() => setLocation(item.path)}
                                                         tooltip={item.label}
-                                                        className={`relative h-10 gap-3 rounded-lg px-3 transition-colors ${
+                                                        className={`relative h-9 gap-2.5 rounded-lg px-2.5 transition-colors ${
                                                             isActive
-                                                                ? "bg-white/[0.08] text-white font-medium border border-white/10"
-                                                                : "text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
+                                                                ? "bg-white/[0.07] text-white font-medium"
+                                                                : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                                                         }`}
                                                     >
 
                                                         <Icon
-                                                            className={`size-[18px] shrink-0 ${
+                                                            className={`size-4 shrink-0 ${
                                                                 isActive ? "text-sky-400" : "text-slate-400 group-hover:text-white"
                                                             }`}
                                                         />
