@@ -604,32 +604,32 @@ export default function Login() {
   const cardTitle =
     mode === "forgot"
       ? forgotStep === "reset"
-        ? "Set New Password"
+        ? "Choose a new password"
         : forgotStep === "verify"
-        ? "Verify Reset Code"
-        : "Reset Password"
+        ? "Check your inbox"
+        : "Reset your password"
       : loginStep === "otp"
-      ? "Verify One-Time Code"
+      ? "Enter your code"
       : mode === "register"
-      ? "Register Business"
+      ? "Create your account"
       : isSuperAdmin
-      ? "Administrator Console"
-      : "Business Sign In";
+      ? "Admin sign in"
+      : "Welcome back";
 
   const cardSubtitle =
     mode === "forgot"
       ? forgotStep === "reset"
-        ? "Enter your new secure password (minimum 8 characters)"
+        ? "At least 8 characters."
         : forgotStep === "verify"
-        ? `Enter the 6-digit code dispatched to ${maskedTarget}`
-        : "Enter your registered email or mobile number to receive a verification code"
+        ? `We sent a 6-digit code to ${maskedTarget}.`
+        : "We'll send a code to your email or mobile."
       : loginStep === "otp"
-      ? `Enter the 6-digit verification code sent to ${maskedTarget}`
+      ? `We sent a 6-digit code to ${maskedTarget}.`
       : mode === "register"
-      ? "Create your business workspace to get started with Prava"
+      ? "Set up your business on Prava."
       : isSuperAdmin
-      ? "Elevated system operator credentials detected"
-      : "Sign in with your registered email or mobile number";
+      ? "You are signing in as an administrator."
+      : "Sign in to your books, GST and your CA.";
 
   const activeViewKey =
     mode === "forgot"
@@ -640,12 +640,12 @@ export default function Login() {
 
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#05070a] text-[#F3F4F6] font-['Inter',sans-serif] overflow-x-hidden selection:bg-white/20 selection:text-white">
+    <div className="relative flex min-h-screen flex-col bg-[#05070a] text-[#F3F4F6] [overflow-x:clip] selection:bg-white/20 selection:text-white">
       <ElectricHorizonBackground variant="hero" />
 
       {/* Top Navbar */}
-      <header className="relative z-10 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:px-10 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+      <header className="relative z-10 px-5 py-5 sm:px-8">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setLocation("/")}
@@ -654,81 +654,36 @@ export default function Login() {
             <PravaMark size="md" inverse={true} />
           </button>
 
-          <div className="flex items-center gap-3">
+          <nav className="flex items-center gap-1 text-[13px]">
             <button
               type="button"
               onClick={() => setLocation("/")}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:text-white"
+              className="rounded-full px-3 py-1.5 text-slate-400 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
             >
-              <ArrowLeft className="size-3.5" />
-              <span>Overview</span>
+              Home
             </button>
             <button
               type="button"
               onClick={() => setLocation("/ca/login")}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
+              className="rounded-full border border-white/10 px-3.5 py-1.5 text-slate-200 transition-colors duration-150 hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
             >
-              <GraduationCap className="size-3.5 text-sky-300/80" />
-              <span>CA Verification Portal</span>
+              For accountants
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 
-      {/* Main Two-Column Auth Layout */}
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* LEFT SECTION — BRAND EXPERIENCE */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="space-y-6 lg:space-y-9"
-          >
-            <div className="space-y-4">
-              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
-                Your books and GST,
-                <br />
-                checked by a real CA
-              </h1>
-
-              <p className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
-                Upload your bills, see what you owe, and send it to your Chartered Accountant from one place.
-              </p>
-            </div>
-
-            {/* what the product looks like once you are in; sample figures, labelled as such */}
-            <div className="hidden max-w-md rounded-2xl border border-white/10 bg-[#0B0F19]/80 p-5 backdrop-blur-xl lg:block">
-              <div className="flex items-baseline justify-between">
-                <p className="text-sm font-medium text-white">December at a glance</p>
-                <p className="text-xs text-slate-500">Sample</p>
-              </div>
-              <dl className="mt-3 divide-y divide-white/[0.06] text-sm tabular-nums">
-                {[
-                  ["GST to pay", "₹61,420", "Due 20 Dec"],
-                  ["Customers owe you", "₹2,36,900", "3 invoices"],
-                  ["Bills read", "42", "2 need a look"],
-                ].map(([label, value, note]) => (
-                  <div key={label} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-slate-400">
-                      {label}
-                      <span className="block text-xs text-slate-600">{note}</span>
-                    </dt>
-                    <dd className="text-lg font-medium text-white">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </motion.div>
-
+      {/* Centred sign-in card under the arch */}
+      <main className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 items-start justify-center px-5 pb-16 pt-6 sm:px-8 sm:pt-[5vh]">
+        <div className="w-full">
           {/* RIGHT SECTION — AUTHENTICATION CARD */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0"
+            className="mx-auto w-full max-w-[420px]"
           >
-            <div className="relative rounded-2xl border border-white/[0.09] bg-[#0b0e13]/80 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+            <div className="relative rounded-3xl border border-white/[0.09] bg-[#070B14]/80 p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl sm:p-8">
               {/* Mode Selector (When not in OTP step or forgot password steps) */}
               {loginStep === "credentials" && forgotStep === "request" && (
                 <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1">
@@ -750,7 +705,7 @@ export default function Login() {
                         className="absolute inset-0 rounded-lg bg-white shadow-sm"
                       />
                     )}
-                    <span className="relative z-10">Business Sign In</span>
+                    <span className="relative z-10">Sign in</span>
                   </button>
                   <button
                     type="button"
@@ -770,17 +725,17 @@ export default function Login() {
                         className="absolute inset-0 rounded-lg bg-white shadow-sm"
                       />
                     )}
-                    <span className="relative z-10">Register Business</span>
+                    <span className="relative z-10">Create account</span>
                   </button>
                 </div>
               )}
 
               {/* Card Header */}
-              <div className="mb-6 border-b border-white/[0.07] pb-5">
-                <h2 className="text-2xl font-semibold tracking-tight text-white">
+              <div className="mb-6 text-center">
+                <h1 className="text-2xl font-semibold tracking-tight text-white">
                   {cardTitle}
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/55">
+                </h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
                   {cardSubtitle}
                 </p>
               </div>
@@ -893,7 +848,7 @@ export default function Login() {
                             required
                             value={identifier}
                             onChange={(e) => setIdentifier(e.target.value)}
-                            placeholder="founder@enterprise.com or +91 98765 43210"
+                            placeholder="you@company.com or mobile number"
                             className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                           />
                         </div>
@@ -953,8 +908,7 @@ export default function Login() {
                           </>
                         ) : (
                           <>
-                            <KeyRound className="mr-2 size-4" />
-                            Proceed to Verification <ArrowRight className="ml-2 size-4" />
+                            Continue
                           </>
                         )}
                       </Button>
@@ -1154,7 +1108,7 @@ export default function Login() {
                                 required
                                 value={identifier}
                                 onChange={(e) => setIdentifier(e.target.value)}
-                                placeholder="founder@enterprise.com or +91 98765 43210"
+                                placeholder="you@company.com or mobile number"
                                 className="h-10.5 rounded-xl border-white/[0.1] bg-white/[0.03] pl-10 text-xs text-white placeholder:text-white/35 transition-colors focus-visible:border-sky-400/50 focus-visible:ring-2 focus-visible:ring-sky-400/15"
                               />
                             </div>

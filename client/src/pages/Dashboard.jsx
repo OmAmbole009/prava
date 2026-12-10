@@ -19,7 +19,8 @@ import {
   Database,
   ExternalLink,
   FileText,
-  FileUp,
+  Paperclip,
+  ArrowUp,
   HelpCircle,
   Info,
   Landmark,
@@ -338,8 +339,8 @@ function PlainStatCard({
 // ─── Main Workspace Overview ────────────────────────────────────────────────
 const ASK_EXAMPLES = ["How much GST do I owe?", "Which customers owe me money?", "What is due this week?"];
 
-// The "ask Prava anything" box; the assistant page picks the question up from ?q=
-function AskBox() {
+// The "ask Prava anything" composer; the assistant page picks the question up from ?q=
+function AskBox({ onToday }) {
   const [, setLocation] = useLocation();
   const [prompt, setPrompt] = useState("");
   const ask = (text) => {
@@ -348,13 +349,22 @@ function AskBox() {
     try { sessionStorage.setItem("prava_pending_prompt", q); } catch {}
     setLocation(`/assistant?q=${encodeURIComponent(q)}`);
   };
+  const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70";
 
   return (
-    <div>
+    <div className="w-full">
       <form
         onSubmit={(e) => { e.preventDefault(); ask(prompt); }}
-        className="brandgenie-card p-4 focus-within:border-sky-500/40 sm:p-5"
+        className="flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#070B16]/85 p-2 shadow-[0_24px_60px_-20px_rgba(2,6,23,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-colors duration-150 focus-within:border-sky-400/40"
       >
+        <button
+          type="button"
+          onClick={() => setLocation("/documents")}
+          aria-label="Attach an invoice or statement"
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors duration-150 hover:bg-white/[0.06] hover:text-white ${ring}`}
+        >
+          <Paperclip className="size-[18px]" />
+        </button>
         <textarea
           rows={1}
           value={prompt}
@@ -363,34 +373,32 @@ function AskBox() {
             if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(prompt); }
           }}
           aria-label="Ask Prava about your finances"
-          placeholder="Ask about your money, GST or deadlines"
-          className="w-full resize-none bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none"
+          placeholder="Ask Prava a question"
+          className="max-h-32 min-w-0 flex-1 resize-none bg-transparent py-2 text-base leading-6 text-white placeholder:text-slate-500 focus:outline-none"
         />
-        <div className="mt-3 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => setLocation("/documents")}
-            aria-label="Attach an invoice or statement"
-            className="flex size-10 items-center justify-center rounded-full border border-white/[0.08] text-slate-400 transition-colors hover:text-white"
-          >
-            <FileUp className="size-4" />
-          </button>
-          <button
-            type="submit"
-            aria-label="Send question"
-            className="flex size-10 items-center justify-center rounded-full bg-white text-[#030712] transition-opacity hover:opacity-90"
-          >
-            <ArrowRight className="size-4" />
-          </button>
-        </div>
+        <button
+          type="submit"
+          aria-label="Send question"
+          disabled={!prompt.trim()}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[#030712] transition-opacity duration-150 hover:opacity-90 disabled:opacity-30 ${ring}`}
+        >
+          <ArrowUp className="size-[18px]" />
+        </button>
       </form>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex sm:-mx-16 flex-wrap justify-center gap-2">
+        <button
+          type="button"
+          onClick={onToday}
+          className={`rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-[13px] text-sky-100 transition-colors duration-150 hover:border-sky-300/50 hover:text-white ${ring}`}
+        >
+          What should I do today?
+        </button>
         {ASK_EXAMPLES.map((q) => (
           <button
             key={q}
             type="button"
             onClick={() => ask(q)}
-            className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-white/20 hover:text-white"
+            className={`rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1.5 text-[13px] text-slate-300 transition-colors duration-150 hover:border-white/20 hover:text-white ${ring}`}
           >
             {q}
           </button>
@@ -480,28 +488,17 @@ function WorkspaceOverview({ business }) {
       animate="visible"
       variants={staggerContainer(0.06)}
     >
-      {/* ── 1. Greeting and the main actions ── */}
-      <motion.div variants={fadeUp} className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-            {getGreeting()}, {business.name}
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">Here is where your money and taxes stand today.</p>
+      {/* ── 1. Greeting and the ask composer, centred under the arch ── */}
+      <motion.section variants={fadeUp} className="mx-auto flex max-w-3xl flex-col items-center pb-6 pt-10 text-center sm:pt-16">
+        <p className="text-sm text-slate-400">{getGreeting()}, {business.name}</p>
+        <h1 className="mt-3 min-w-0 text-balance text-3xl font-semibold tracking-tight text-white [overflow-wrap:break-word] sm:text-[44px] sm:leading-[1.1]">
+          What do you want to know?
+        </h1>
+        <p className="mt-3 text-[15px] text-slate-400">Answers come from your own invoices, bills and GST records.</p>
+        <div className="mt-8 w-full max-w-2xl">
+          <AskBox onToday={() => setShowTodayActions(true)} />
         </div>
-        <div className="flex flex-wrap gap-3">
-          <button onClick={() => setShowTodayActions(true)} className="brandgenie-pill-primary">
-            What should I do today?
-          </button>
-          <button onClick={() => setLocation("/documents")} className="brandgenie-pill-ghost">
-            <FileUp className="size-3.5 text-slate-400" />
-            <span>Upload invoices</span>
-          </button>
-        </div>
-      </motion.div>
-
-      <motion.div variants={fadeUp}>
-        <AskBox />
-      </motion.div>
+      </motion.section>
 
       {/* ── 2. Business Health Score Gauge & Plain Summary ────────────────── */}
       <motion.div

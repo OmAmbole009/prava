@@ -11,14 +11,29 @@ import { Link } from "wouter";
 
 const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70";
 
-// The signed-in header: wordmark and account on one row, the page tabs under it.
+// The signed-in header: wordmark, page links and account on one row (links wrap below on phones).
 export default function TopNav({ home, context, items, isActive, actions, user, menuItems = [], onSignOut }) {
     const initial = user?.name?.trim()?.charAt(0)?.toUpperCase() || "P";
+    const links = (extra) => items.map((item) => {
+        const active = isActive(item.path);
+        return (
+            <Link
+                key={item.path}
+                href={item.path}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors duration-150 ${ring} ${extra} ${
+                    active ? "bg-white/[0.09] font-medium text-white" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+                }`}
+            >
+                {item.label}
+            </Link>
+        );
+    });
     return (
-        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#05080F]/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#05080F]/80 backdrop-blur-xl">
             <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-                <div className="flex h-14 items-center justify-between gap-4">
-                    <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-16 items-center gap-6">
+                    <div className="flex shrink-0 items-center gap-3">
                         <Link href={home} className={`rounded-md ${ring}`} aria-label="Prava home">
                             <PravaWordmark size="md" />
                         </Link>
@@ -27,7 +42,11 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
                         ) : null}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] md:flex [&::-webkit-scrollbar]:hidden">
+                        {links("")}
+                    </nav>
+
+                    <div className="ml-auto flex shrink-0 items-center gap-2">
                         {actions}
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -63,24 +82,9 @@ export default function TopNav({ home, context, items, isActive, actions, user, 
                     </div>
                 </div>
 
-                <nav aria-label="Main" className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {items.map((item) => {
-                        const active = isActive(item.path);
-                        return (
-                            <Link
-                                key={item.path}
-                                href={item.path}
-                                aria-current={active ? "page" : undefined}
-                                className={`relative shrink-0 whitespace-nowrap border-b-2 pb-3 pt-1 text-[13px] transition-colors duration-150 ${ring} ${
-                                    active
-                                        ? "border-sky-400 font-medium text-white"
-                                        : "border-transparent text-slate-400 hover:text-slate-100"
-                                }`}
-                            >
-                                {item.label}
-                            </Link>
-                        );
-                    })}
+                {/* phones: the same links, one scrolling row under the logo */}
+                <nav aria-label="Main" className="-mx-1 flex gap-0.5 overflow-x-auto pb-2.5 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+                    {links("")}
                 </nav>
             </div>
         </header>
