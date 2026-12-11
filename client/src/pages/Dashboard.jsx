@@ -282,59 +282,41 @@ function TodayActionsDrawer({ isOpen, onClose, actions = [], onNavigate }) {
 }
 
 // ─── Integration Connector Modal ────────────────────────────────────────────
-function PlainStatCard({
-  label,
-  value,
-  sublabel,
-  icon: Icon,
-  iconColor,
-  iconBg,
-  borderAccent,
-  tag,
-  tagColor,
-  onClick,
-  onExplain,
-}) {
+// Surfaces stay neutral; colour is kept for meaning (late, to pay) and the one cyan accent.
+const TILE = "border-white/[0.08] bg-[rgba(5,14,30,0.66)] hover:border-white/20";
+const ICON = "bg-white/[0.06] text-slate-200";
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300";
+
+function PlainStatCard({ label, value, hint, status, alert, icon: Icon, onClick, onExplain }) {
   return (
-    <div
-      className="brandgenie-card group relative cursor-pointer p-5 transition-colors hover:border-white/15"
-      onClick={onClick}
-    >
-      <div className="relative z-10 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400">
-          {label}
-        </span>
-        <div className="flex items-center gap-1.5">
-          {tag && (
-            <span className={`rounded-full px-2 py-0.5 text-xs font-medium border ${tagColor || "bg-sky-500/15 text-sky-300 border-sky-500/25"}`}>
-              {tag}
-            </span>
-          )}
-          <span className="flex size-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-400 transition-colors group-hover:text-white">
-            <Icon className="size-3.5" />
-          </span>
-        </div>
-      </div>
-      <p className="relative z-10 mt-3 text-[28px] font-semibold tabular-nums tracking-tight text-white">
-        {value}
-      </p>
-      <div className="relative z-10 mt-1.5 flex items-center justify-between text-xs">
-        <span className="text-slate-400">{sublabel}</span>
-        {onExplain && (
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onExplain();
-            }}
-            className="flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition"
-          >
-            How calculated? <HelpCircle className="size-3" />
-          </button>
-        )}
-      </div>
+    <div className={`relative flex min-w-0 flex-col rounded-3xl border p-5 backdrop-blur-xl transition-colors duration-150 ${TILE}`}>
+      {/* the whole tile opens the page; "How we got this" sits above it */}
+      <button type="button" onClick={onClick} aria-label={`Open ${label}`} className={`absolute inset-0 rounded-3xl ${focusRing}`} />
+      <span className={`flex size-11 items-center justify-center rounded-2xl ${ICON}`}>
+        <Icon className="size-5" />
+      </span>
+      <p className="mt-4 text-base font-semibold text-white">{label}</p>
+      <p className="mt-0.5 text-sm text-slate-300">{hint}</p>
+      <p className="mt-3 break-words text-4xl font-semibold tabular-nums tracking-tight text-white">{value}</p>
+      <p className={`mt-2 text-sm ${alert ? "font-semibold text-amber-300" : "text-slate-300"}`}>{status}</p>
+      <button
+        type="button"
+        onClick={onExplain}
+        className={`relative z-10 mt-4 flex min-h-9 items-center gap-1.5 self-start rounded-full text-sm text-slate-300 hover:text-white ${focusRing}`}
+      >
+        <HelpCircle className="size-4" /> How we got this
+      </button>
     </div>
   );
 }
+
+// The four things people come here to do, as big buttons with plain names.
+const QUICK_ACTIONS = [
+  { label: "Add a bill", hint: "Photo or PDF, we read it", path: "/documents", icon: Paperclip },
+  { label: "Make an invoice", hint: "Bill your customer", path: "/invoice-studio", icon: FileText },
+  { label: "See my tax", hint: "GST you need to pay", path: "/tax", icon: Receipt },
+  { label: "Talk to my CA", hint: "Get your filing checked", path: "/ca-review", icon: UserCheck },
+];
 
 // ─── Main Workspace Overview ────────────────────────────────────────────────
 const ASK_EXAMPLES = ["How much GST do I owe?", "Which customers owe me money?", "What is due this week?"];
@@ -481,294 +463,94 @@ function WorkspaceOverview({ business }) {
 
   const todayActionsList = intelData?.todayActions || [];
 
+  // One to-do list, urgent first, instead of two severity columns.
+  const todos = [...criticalFindings, ...warningFindings];
+  const score = intelData?.healthScore ?? 75;
+  const scoreTone = score >= 80 ? "text-[#79dce8]" : score >= 60 ? "text-amber-300" : "text-rose-300";
+  const scoreWord = score >= 80 ? "Doing well" : score >= 60 ? "Okay, can be better" : "Needs care";
+
   return (
     <motion.div
-      className="mx-auto max-w-6xl space-y-7 py-2"
+      className="mx-auto max-w-6xl space-y-10 py-2"
       initial="hidden"
       animate="visible"
       variants={staggerContainer(0.06)}
     >
-      {/* ── 1. Greeting and the ask composer, centred under the arch ── */}
-      <motion.section variants={fadeUp} className="mx-auto flex max-w-3xl flex-col items-center pb-6 pt-10 text-center sm:pt-16">
-        <p className="text-sm text-slate-400">{getGreeting()}, {business.name}</p>
-        <h1 className="mt-3 min-w-0 text-balance text-3xl font-semibold tracking-tight text-white [overflow-wrap:break-word] sm:text-[44px] sm:leading-[1.1]">
-          What do you want to know?
+      <motion.section variants={fadeUp} className="mx-auto flex max-w-3xl flex-col items-center pt-6 text-center sm:pt-10">
+        <h1 className="min-w-0 text-balance text-4xl text-white [overflow-wrap:break-word] sm:text-[52px] sm:leading-[1.08]">
+          {business.name}
         </h1>
-        <p className="mt-3 text-[15px] text-slate-400">Answers come from your own invoices, bills and GST records.</p>
-        <div className="mt-8 w-full max-w-2xl">
+        <p className="mt-3 text-base text-slate-300">{getGreeting()}. What would you like to do today?</p>
+        <div className="mt-6 w-full max-w-2xl">
           <AskBox onToday={() => setShowTodayActions(true)} />
         </div>
       </motion.section>
 
-      {/* ── 2. Business Health Score Gauge & Plain Summary ────────────────── */}
-      <motion.div
-        variants={fadeUp}
-        className="brandgenie-card p-6"
-      >
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-5">
-            {/* Visual Health Gauge Badge */}
-            <div className="relative flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-950/20 shadow-sm">
-              <span className="text-3xl font-semibold tabular-nums text-white tracking-tight">
-                {intelData?.healthScore ?? 75}
-              </span>
-              <span className="text-xs font-medium text-slate-400">/ 100</span>
-              <span
-                className={`absolute -top-2.5 -right-2.5 rounded-full px-2 py-0.5 text-xs font-medium border ${
-                  (intelData?.healthScore ?? 75) >= 80
-                    ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
-                    : (intelData?.healthScore ?? 75) >= 60
-                    ? "bg-amber-500/20 text-amber-400 border-amber-500/30"
-                    : "bg-rose-500/20 text-rose-400 border-rose-500/30"
-                }`}
-              >
-                Grade {intelData?.healthGrade ?? "B"}
-              </span>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-400">
-                  Business health
-                </span>
-                <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-xs font-semibold text-sky-300">
-                  {intelData?.healthGradeLabel ?? "Good Standing"}
-                </span>
-              </div>
-              <p className="mt-1.5 text-sm font-medium text-white leading-snug">
-                {healthData?.plainEnglish ||
-                  "Your business records are in good shape. Review overdue invoices and tax deductions below to improve your score."}
-              </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Calculated from real invoice extractions, GST matching, customer receivables, and payment timeliness.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-3">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowScoreDetails(!showScoreDetails)}
-              className="rounded-full border border-white/[0.12] bg-white/[0.04] text-white hover:border-sky-500/40 hover:bg-sky-500/10 text-xs font-medium backdrop-blur-md"
-            >
-              {showScoreDetails ? "Hide breakdown" : "How the score works"}
-              {showScoreDetails ? <ChevronUp className="ml-1.5 size-3.5 text-slate-400" /> : <ChevronDown className="ml-1.5 size-3.5 text-slate-400" />}
-            </Button>
-          </div>
-        </div>
-
-        {/* Expandable Score Breakdown Components */}
-        <AnimatePresence>
-          {showScoreDetails && healthData?.components && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="mt-6 border-t border-white/[0.08] pt-5 overflow-hidden"
-            >
-              <h4 className="text-xs tabular-nums text-slate-400">
-                Verifiable Score Components (7 Factors)
-              </h4>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {healthData.components.map((c, i) => (
-                  <div key={i} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 backdrop-blur-md">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-white">{c.plainLabel || c.name}</span>
-                      <span className="tabular-nums text-xs font-semibold text-sky-400">{c.score}%</span>
-                    </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div
-                        className={`h-full rounded-full transition duration-500 ${
-                          c.score >= 80 ? "bg-emerald-400" : c.score >= 50 ? "bg-amber-400" : "bg-rose-400"
-                        }`}
-                        style={{ width: `${c.score}%` }}
-                      />
-                    </div>
-                    <p className="mt-2 text-xs text-slate-400">{c.reason}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* ── 3. Attention Feeds: Needs Action / Worth Reviewing / Looking Good ─ */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">Needs your attention</h2>
-          </div>
-          <span className="text-xs text-slate-400 tabular-nums">
-            {criticalFindings.length} critical · {warningFindings.length} worth reviewing
-          </span>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* 🔴 Section: Needs Action */}
-          <div className="brandgenie-card p-5">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400">
-                <ShieldAlert className="size-4 text-rose-400" /> Needs Action ({criticalFindings.length})
-              </span>
-              <span className="text-xs text-slate-400">Immediate obligations</span>
-            </div>
-
-            <div className="mt-3.5 space-y-3">
-              {criticalFindings.length === 0 ? (
-                <div className="flex items-center gap-2 py-4 text-xs font-medium text-slate-400">
-                  <CheckCircle2 className="size-4 text-emerald-400" />
-                  No critical actions pending right now.
-                </div>
-              ) : (
-                criticalFindings.map((finding) => (
-                  <div
-                    key={finding.id}
-                    className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition hover:border-sky-500/30 hover:bg-white/[0.04]"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h4 className="text-xs font-medium text-white">{finding.title}</h4>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                          {finding.plainEnglish}
-                        </p>
-                        {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-xs font-medium text-rose-400">
-                            {finding.amountLabel}
-                          </span>
-                        )}
-                      </div>
-                      {finding.actionPath && (
-                        <button
-                          onClick={() => setLocation(finding.actionPath)}
-                          className="shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-[#030712] hover:bg-slate-200 transition shadow-sm"
-                        >
-                          Review →
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          {/* 🟠 Section: Worth Reviewing */}
-          <div className="brandgenie-card p-5">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                <AlertTriangle className="size-4 text-amber-400" /> Worth Reviewing ({warningFindings.length})
-              </span>
-              <span className="text-xs text-slate-400">Avoid future surprises</span>
-            </div>
-
-            <div className="mt-3.5 space-y-3">
-              {warningFindings.length === 0 ? (
-                <div className="flex items-center gap-2 py-4 text-xs font-medium text-slate-400">
-                  <CheckCircle2 className="size-4 text-emerald-400" />
-                  All good! No warnings or approaching issues found.
-                </div>
-              ) : (
-                warningFindings.map((finding) => (
-                  <div
-                    key={finding.id}
-                    className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition hover:border-sky-500/30 hover:bg-white/[0.04]"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h4 className="text-xs font-medium text-white">{finding.title}</h4>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                          {finding.plainEnglish}
-                        </p>
-                        {finding.amountLabel && (
-                          <span className="mt-2 inline-block rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-xs font-medium text-amber-400">
-                            {finding.amountLabel}
-                          </span>
-                        )}
-                      </div>
-                      {finding.actionPath && (
-                        <button
-                          onClick={() => setLocation(finding.actionPath)}
-                          className="shrink-0 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-white hover:border-sky-500/40 hover:bg-sky-500/10 transition"
-                        >
-                          Check →
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. Key Financial Metrics in Plain Words ────────────────────────── */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Money snapshot</h2>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setLocation("/money")}
-            className="text-xs font-semibold text-primary hover:underline"
+      <motion.nav variants={fadeUp} aria-label="Quick actions" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {QUICK_ACTIONS.map(({ label, hint, path, icon: Icon }) => (
+          <button
+            key={path}
+            type="button"
+            onClick={() => setLocation(path)}
+            className={`flex min-w-0 flex-col items-start gap-3 rounded-3xl border p-4 text-left backdrop-blur-xl transition-colors duration-150 sm:flex-row sm:items-center ${TILE} ${focusRing}`}
           >
-            Full Money Ledger →
+            <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${ICON}`}>
+              <Icon className="size-6" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-base font-semibold text-white">{label}</span>
+              <span className="block text-sm text-slate-300">{hint}</span>
+            </span>
+          </button>
+        ))}
+      </motion.nav>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="space-serif text-3xl text-white">Your money</h2>
+          <Button variant="outline" size="sm" onClick={() => setLocation("/money")} className="rounded-full text-sm">
+            See all money
           </Button>
         </div>
 
         {summary.isError && (
-          <div className="flex items-center justify-between rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-xs text-destructive">
-            <span>Live financial figures could not be loaded. Showing the last known values.</span>
-            <button
-              type="button"
-              onClick={() => summary.refetch()}
-              className="font-semibold underline"
-            >
-              Retry
-            </button>
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            <span>We could not load your latest figures. These are the last ones we had.</span>
+            <button type="button" onClick={() => summary.refetch()} className="font-semibold underline">Try again</button>
           </div>
         )}
 
         {pendingCount > 0 && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 size-4 shrink-0 text-amber-500" />
-                <div>
-                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
-                    {pendingCount} document{pendingCount === 1 ? "" : "s"} awaiting review
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    Not yet included in finalized totals:{" "}
-                    {fmt(pendingReceivables)} unpaid sales and {fmt(pendingPayables)} vendor bills extracted and pending approval.
-                  </p>
-                </div>
+          <div className="flex flex-col gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 size-5 shrink-0 text-amber-300" />
+              <div>
+                <p className="text-base font-semibold text-amber-200">
+                  {pendingCount} document{pendingCount === 1 ? " needs" : "s need"} your check
+                </p>
+                <p className="mt-0.5 text-sm text-slate-300">
+                  Not counted below until you approve: {fmt(pendingReceivables)} to collect and {fmt(pendingPayables)} to pay.
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setLocation("/documents")}
-                className="shrink-0 rounded-full border border-amber-500/40 px-3 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
-              >
-                Review queue →
-              </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setLocation("/documents")}
+              className={`shrink-0 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-semibold text-[#030712] hover:bg-amber-200 ${focusRing}`}
+            >
+              Check now
+            </button>
           </div>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <PlainStatCard
-            label="Money Customers Owe"
+            label="Money to collect"
+            hint="Customers still have to pay you"
             value={fmt(receivables)}
-            sublabel="Unpaid customer sales"
-            tag={intelData?.arOverdueMinor > 0 ? `${fmt(intelData.arOverdueMinor)} Overdue` : "All on Track"}
-            tagColor={intelData?.arOverdueMinor > 0 ? "bg-red-500/15 text-red-600 dark:text-red-400" : "bg-emerald-500/15 text-emerald-600"}
+            status={intelData?.arOverdueMinor > 0 ? `${fmt(intelData.arOverdueMinor)} is late` : "Nothing is late"}
+            alert={intelData?.arOverdueMinor > 0}
             icon={ArrowDownLeft}
-            iconColor="text-emerald-500"
-            iconBg="bg-emerald-500/10"
             onClick={() => setLocation("/money")}
             onExplain={() =>
               setDisclosureModal({
@@ -796,14 +578,12 @@ function WorkspaceOverview({ business }) {
           />
 
           <PlainStatCard
-            label="Bills You Need to Pay"
+            label="Bills to pay"
+            hint="What you owe your suppliers"
             value={fmt(payables)}
-            sublabel="Vendor bills & expenses"
-            tag={intelData?.tdsEstimateMinor > 0 ? "TDS Check Needed" : "Current"}
-            tagColor={intelData?.tdsEstimateMinor > 0 ? "bg-amber-500/15 text-amber-600 dark:text-amber-400" : "bg-emerald-500/15 text-emerald-600"}
+            status={intelData?.tdsEstimateMinor > 0 ? "Check TDS before paying" : "Up to date"}
+            alert={intelData?.tdsEstimateMinor > 0}
             icon={ArrowUpRight}
-            iconColor="text-amber-500"
-            iconBg="bg-amber-500/10"
             onClick={() => setLocation("/money")}
             onExplain={() =>
               setDisclosureModal({
@@ -828,14 +608,12 @@ function WorkspaceOverview({ business }) {
           />
 
           <PlainStatCard
-            label="Estimated GST Position"
+            label="GST estimate"
+            hint="Tax worked out so far"
             value={fmt(taxPosition)}
-            sublabel="Reserved for tax filing"
-            tag={taxPosition > 0 ? "To Pay" : "In Credit"}
-            tagColor={taxPosition > 0 ? "bg-amber-500/15 text-amber-600 dark:text-amber-400" : "bg-emerald-500/15 text-emerald-600"}
+            status={taxPosition > 0 ? "Keep this aside to pay" : "Nothing to pay right now"}
+            alert={taxPosition > 0}
             icon={Receipt}
-            iconColor="text-amber-500"
-            iconBg="bg-amber-500/10"
             onClick={() => setLocation("/tax")}
             onExplain={() =>
               setDisclosureModal({
@@ -862,14 +640,11 @@ function WorkspaceOverview({ business }) {
           />
 
           <PlainStatCard
-            label="Available Liquidity"
+            label="Money in hand"
+            hint="What you have available"
             value={fmt(cash)}
-            sublabel="Verified available funds"
-            tag="Operating Funds"
-            tagColor="bg-sky-500/15 text-sky-600 dark:text-sky-400"
+            status="From your checked records"
             icon={Landmark}
-            iconColor="text-sky-500"
-            iconBg="bg-sky-500/10"
             onClick={() => setLocation("/money")}
             onExplain={() =>
               setDisclosureModal({
@@ -894,41 +669,108 @@ function WorkspaceOverview({ business }) {
         </div>
       </section>
 
-      {/* ── 6. Assigned CA Banner ─────────────────────────────────────────── */}
-      <AnimatePresence>
-        {assignedCa && (
-          <motion.section
-            variants={fadeUp}
-            className="brandgenie-card p-5"
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-950/30 text-sky-400 shadow-sm">
-                  <UserCheck className="size-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-white">Dedicated Chartered Accountant</span>
-                    <span className="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-xs font-medium text-sky-300">
-                      {assignedCa.membershipNumber}
-                    </span>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <section className="brandgenie-card p-6">
+          <h2 className="space-serif text-3xl text-white">Things to do</h2>
+          {todos.length === 0 ? (
+            <p className="mt-4 flex items-center gap-3 rounded-2xl bg-white/[0.03] p-4 text-base text-slate-200">
+              <CheckCircle2 className="size-6 shrink-0 text-emerald-300" /> All done. Nothing needs you right now.
+            </p>
+          ) : (
+            <ol className="mt-3 divide-y divide-white/10">
+              {todos.map((finding, i) => (
+                <li key={finding.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
+                  <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${i < criticalFindings.length ? "bg-rose-400/15 text-rose-300" : "bg-amber-400/15 text-amber-300"}`}>
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-base font-semibold text-white">{finding.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{finding.plainEnglish}</p>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {assignedCa.fullName} ({assignedCa.firmName || "Prava Audit Network"}) · Ready to inspect and certify your filings
-                  </p>
-                </div>
+                  {finding.actionPath && (
+                    <button
+                      type="button"
+                      onClick={() => setLocation(finding.actionPath)}
+                      className={`shrink-0 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#030712] hover:bg-slate-200 sm:self-center ${focusRing}`}
+                    >
+                      Open
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section className="brandgenie-card p-6">
+          <h2 className="space-serif text-3xl text-white">Business health</h2>
+          <div className="mt-4 flex items-center gap-5">
+            <div className="relative size-28 shrink-0">
+              <svg viewBox="0 0 36 36" className="size-full -rotate-90" aria-hidden="true">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="currentColor" strokeWidth="3" className="text-white/10" />
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${score} 100`} className={scoreTone} />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-3xl font-semibold tabular-nums text-white">{score}</span>
+                <span className="text-xs text-slate-400">out of 100</span>
               </div>
-              <Button
-                onClick={() => setLocation("/ca-review")}
-                size="sm"
-                className="rounded-full bg-white text-xs font-semibold text-[#030712] hover:bg-slate-200 transition shadow-sm"
-              >
-                Open CA Desk
-              </Button>
             </div>
-          </motion.section>
-        )}
-      </AnimatePresence>
+            <div className="min-w-0">
+              <p className={`text-xl font-semibold ${scoreTone}`}>{scoreWord}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                {healthData?.plainEnglish || "Pay and collect on time to keep this score high."}
+              </p>
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            aria-expanded={showScoreDetails}
+            onClick={() => setShowScoreDetails(!showScoreDetails)}
+            className="mt-5 rounded-full text-sm"
+          >
+            {showScoreDetails ? "Hide details" : "Why this score?"}
+            {showScoreDetails ? <ChevronUp className="ml-1.5 size-4" /> : <ChevronDown className="ml-1.5 size-4" />}
+          </Button>
+          {showScoreDetails && healthData?.components && (
+            <ul className="mt-4 space-y-4 border-t border-white/10 pt-4">
+              {healthData.components.map((c) => (
+                <li key={c.name || c.plainLabel}>
+                  <div className="flex justify-between gap-3 text-sm text-white">
+                    <span>{c.plainLabel || c.name}</span>
+                    <span className="tabular-nums">{c.score}%</span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+                    <div className={`h-full rounded-full ${c.score >= 80 ? "bg-emerald-400" : c.score >= 50 ? "bg-amber-400" : "bg-rose-400"}`} style={{ width: `${c.score}%` }} />
+                  </div>
+                  <p className="mt-1 text-sm text-slate-400">{c.reason}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      {assignedCa && (
+        <motion.section variants={fadeUp} className="brandgenie-card p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${ICON}`}>
+                <UserCheck className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-base font-semibold text-white">Your CA: {assignedCa.fullName}</p>
+                <p className="mt-0.5 text-sm text-slate-300">
+                  {assignedCa.firmName || "Prava Audit Network"}, membership {assignedCa.membershipNumber}
+                </p>
+              </div>
+            </div>
+            <Button onClick={() => setLocation("/ca-review")} className="rounded-full bg-white text-sm font-semibold text-[#030712] hover:bg-slate-200">
+              See my CA
+            </Button>
+          </div>
+        </motion.section>
+      )}
 
       {/* ── Drawers & Modals ──────────────────────────────────────────────── */}
       <TodayActionsDrawer

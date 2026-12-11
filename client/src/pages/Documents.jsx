@@ -315,7 +315,7 @@ export default function Documents() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    toast.success("Statutory Invoices Register exported successfully as CSV!");
+    toast.success("Spreadsheet downloaded");
   };
 
   return (
@@ -332,18 +332,15 @@ export default function Documents() {
                 <FileCheck className="size-4.5" />
               </div>
               <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
-                Document & Invoice Intelligence Vault
+                Your documents
               </h1>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
-                GST Verified
-              </span>
               <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-400 border border-sky-500/25 flex items-center gap-1.5">
-                <span className={`size-1.5 rounded-full ${ocrReady ? "bg-emerald-400 animate-pulse" : ocrStatus ? "bg-rose-400" : "bg-slate-400"}`} />
-                {ocrStatus?.label || (ocrReady ? "AI Vision Online" : ocrStatus ? "Gemini OCR Unavailable" : "Checking OCR…")}
+                <span className={`size-1.5 rounded-full ${ocrReady ? "bg-emerald-400" : ocrStatus ? "bg-rose-400" : "bg-slate-400"}`} />
+                {ocrStatus?.label || (ocrReady ? "Reading is on" : ocrStatus ? "Reading is off right now" : "Checking…")}
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Autonomous Indian GST tax invoice ingestion: Extracts GSTINs, supplier/buyer parties, invoice numbers, Section 17(5) eligibility, and mathematically balances taxes into your active ledger.
+              Upload a bill, invoice or bank statement. Prava reads it, finds the GST and adds it to your accounts.
             </p>
           </div>
 
@@ -353,14 +350,14 @@ export default function Documents() {
               className="inline-flex items-center rounded-full border border-white/[0.1] bg-[#0B0E14] px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:border-sky-500/40 transition gap-1.5"
             >
               <Download className="size-3.5 text-emerald-400" />
-              Export Register (CSV)
+              Download as spreadsheet
             </button>
             <button
               onClick={() => setLocation("/ca-suite")}
               className="inline-flex items-center rounded-full bg-sky-600 hover:bg-sky-500 text-white font-medium text-xs px-4 py-2 gap-1.5 transition"
             >
               <Layers className="size-3.5" />
-              Autonomous CA Suite
+              Tax checks
             </button>
           </div>
         </div>
@@ -407,60 +404,56 @@ export default function Documents() {
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
             <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">Total Invoices Ingested</span>
+              <span className="text-xs font-medium">Documents uploaded</span>
               <FileText className="size-4 text-slate-400" />
             </div>
             <div className="text-xl sm:text-2xl font-semibold tabular-nums text-white">
               {rawDocs.length}
             </div>
             <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
-              <span className="text-emerald-400 font-semibold">{totalVerifiedCount} Verified & Linked</span>
-              <span>100% Traceability</span>
+              <span className="text-emerald-400 font-semibold">{totalVerifiedCount} checked</span>
             </div>
           </div>
 
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
             <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">Gross Invoiced Volume</span>
+              <span className="text-xs font-medium">Total value</span>
               <TrendingUp className="size-4 text-emerald-400" />
             </div>
             <div className="text-xl sm:text-2xl font-semibold tabular-nums text-white">
               {fmt(totalGrossVolumeMinor)}
             </div>
             <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
-              <span>Balanced Double-Entry</span>
-              <span className="text-emerald-400 font-semibold">Active Ledger</span>
+              <span>All documents added up</span>
             </div>
           </div>
 
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
             <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">Claimable ITC (GSTR-2B)</span>
+              <span className="text-xs font-medium">GST you can claim back</span>
               <ShieldCheck className="size-4 text-slate-400" />
             </div>
             <div className="text-xl sm:text-2xl font-semibold tabular-nums text-sky-400">
               {fmt(totalItcClaimableMinor)}
             </div>
             <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
-              <span>Purchase GST Recoverable</span>
-              <span className="text-sky-400 font-semibold">Matched</span>
+              <span>From GST paid on purchases</span>
             </div>
           </div>
 
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07090E] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition hover:border-sky-500/30">
             <div className="absolute inset-x-0 -top-px h-px bg-white/[0.03]" />
             <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">Reconciled Documents</span>
+              <span className="text-xs font-medium">Totals that add up</span>
               <CheckCircle2 className="size-4 text-emerald-400" />
             </div>
             <div className="text-xl sm:text-2xl font-semibold tabular-nums text-emerald-400">
               {reconciledCount}/{rawDocs.length}
             </div>
             <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
-              <span>Taxable + Taxes + Round-off = Total</span>
-              <span className="text-slate-400 font-semibold">Per document checks</span>
+              <span>Amount plus tax matches the total</span>
             </div>
           </div>
         </div>
@@ -493,14 +486,14 @@ export default function Documents() {
               </div>
               <div className="space-y-1">
                 <h3 className="text-base font-semibold text-white">
-                  Drop Tax Invoices or Supporting Documents Here
+                  Drop a bill or invoice here
                 </h3>
                 <p className="text-xs text-slate-400 max-w-xl">
-                  Supports Indian GST Tax Invoices, Purchase Bills, Debit/Credit Notes, and Bank Statements. Automatically extracts supplier and buyer GSTINs, dates, line items, and computes CGST, SGST, IGST tax breakdown.
+                  Or tap to pick a file. A photo from your phone works too. We read the names, dates, amounts and GST for you.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-400">
-                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-xs">PDF (Vector & Scanned)</span>
-                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-xs">PNG / JPEG</span>
+                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-xs">PDF</span>
+                  <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-xs">Photo</span>
                   <span className="rounded-full bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 text-xs">Up to 15 MB</span>
                 </div>
               </div>
@@ -509,7 +502,7 @@ export default function Documents() {
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Label htmlFor="doc-type" className="text-xs text-slate-400 whitespace-nowrap">
-                  Document Classification:
+                  Type of document
                 </Label>
                 <select
                   id="doc-type"
@@ -554,7 +547,7 @@ export default function Documents() {
                 ) : (
                   <>
                     <FileUp className="size-4" />
-                    Select & Scan Document
+                    Choose a file
                   </>
                 )}
               </Button>
@@ -572,7 +565,7 @@ export default function Documents() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by vendor, buyer, GSTIN, invoice number, or file name…"
+              placeholder="Search by name, invoice number or GSTIN"
               className="w-full rounded-full border border-white/[0.08] bg-[#0B0E14] pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 shadow-sm outline-none focus:border-sky-500/50"
             />
           </div>
@@ -583,9 +576,9 @@ export default function Documents() {
               onChange={(e) => setDirectionFilter(e.target.value)}
               className="rounded-full border border-white/[0.08] bg-[#0B0E14] px-3.5 py-2 text-xs font-semibold text-slate-300 shadow-sm outline-none cursor-pointer hover:text-white"
             >
-              <option value="all">All Directions (Sales & Purchase)</option>
-              <option value="sales">Sales (Outward Liability)</option>
-              <option value="purchase">Purchase (Inward ITC)</option>
+              <option value="all">Sales and purchases</option>
+              <option value="sales">Sales only</option>
+              <option value="purchase">Purchases only</option>
             </select>
 
             <select
@@ -593,12 +586,12 @@ export default function Documents() {
               onChange={(e) => setTypeFilter(e.target.value)}
               className="rounded-full border border-white/[0.08] bg-[#0B0E14] px-3.5 py-2 text-xs font-semibold text-slate-300 shadow-sm outline-none cursor-pointer hover:text-white"
             >
-              <option value="all">All Document Types</option>
+              <option value="all">All types</option>
               <option value="invoice">Invoices</option>
               <option value="receipt">Receipts</option>
               <option value="credit_note">Credit Notes</option>
               <option value="debit_note">Debit Notes</option>
-              <option value="other">Other / Unclassified</option>
+              <option value="other">Other</option>
               <option value="bank_statement">Bank Statements</option>
             </select>
 
@@ -607,10 +600,10 @@ export default function Documents() {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="rounded-full border border-white/[0.08] bg-[#0B0E14] px-3.5 py-2 text-xs font-semibold text-slate-300 shadow-sm outline-none cursor-pointer hover:text-white"
             >
-              <option value="all">All Extraction Statuses</option>
-              <option value="extracted">Extracted & Verified</option>
+              <option value="all">Any status</option>
+              <option value="extracted">Checked</option>
               <option value="needs_review">Needs Review</option>
-              <option value="uploaded">Raw Upload</option>
+              <option value="uploaded">Not read yet</option>
             </select>
 
             {(search || typeFilter !== "all" || directionFilter !== "all" || statusFilter !== "all") && (
@@ -645,11 +638,11 @@ export default function Documents() {
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-[#0B0E14] text-slate-400 text-xs">
-                    <th className="py-3 px-4 font-semibold">Document & Parties</th>
-                    <th className="py-3 px-4 font-semibold">Invoice No & Date</th>
+                    <th className="py-3 px-4 font-semibold">Document</th>
+                    <th className="py-3 px-4 font-semibold">Number and date</th>
                     <th className="py-3 px-4 font-semibold">Direction</th>
-                    <th className="py-3 px-4 font-semibold text-right">Taxable Value</th>
-                    <th className="py-3 px-4 font-semibold text-right">GST (CGST+SGST/IGST)</th>
+                    <th className="py-3 px-4 font-semibold text-right">Amount before tax</th>
+                    <th className="py-3 px-4 font-semibold text-right">GST</th>
                     <th className="py-3 px-4 font-semibold text-right">Grand Total</th>
                     <th className="py-3 px-4 font-semibold text-center">Status</th>
                     <th className="py-3 px-4 font-semibold text-right">Actions</th>
@@ -813,9 +806,9 @@ export default function Documents() {
             <div className="p-16 text-center text-xs text-muted-foreground space-y-3">
               <FileSearch className="mx-auto size-10 text-muted-foreground/60" />
               <div>
-                <p className="font-semibold text-foreground text-sm">No documents found matching filters</p>
+                <p className="font-semibold text-foreground text-sm">Nothing here yet</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Drop a PDF or image above to scan your first tax invoice with instant verification.
+                  Upload a bill or invoice above and it will show here.
                 </p>
               </div>
             </div>

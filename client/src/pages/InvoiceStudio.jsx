@@ -328,8 +328,7 @@ export default function InvoiceStudio() {
                 Invoices and bills
               </h1>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
-                Fill in your own invoice or bill, and Prava produces a print-ready PDF with correct tax
-                treatment, an amount in words and a full audit trail — no external software needed.
+                Fill in the details and download a ready-to-send PDF, with GST worked out for you.
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">

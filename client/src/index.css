@@ -872,3 +872,66 @@ body, [data-slot="sidebar-inner"], header {
 @media (prefers-reduced-motion: reduce) {
   .workspace-type .space-scene .brandgenie-card { transition: none; }
 }
+
+/* ── Blue night gradient and grainy glass, on every signed-in page ───────────
+   Same navy as the landing page at the top, deepening into the Earth's blue at the
+   bottom. Grain is an inline SVG noise (no request; CSP allows data: images). */
+.space-scene {
+  --sky-top: #04101f;
+  --sky-mid: #072349;
+  --sky-low: #0c3a72;
+  --sky-glow: rgba(121, 220, 232, 0.22);
+  --glass: rgba(5, 14, 30, 0.66);
+  --glass-strong: rgba(6, 16, 34, 0.9);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.space-sky {
+  background:
+    radial-gradient(120% 45% at 50% 108%, var(--sky-glow), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-top) 18%, var(--sky-mid) 58%, var(--sky-low) 100%);
+}
+/* film grain over the whole sky, very light */
+.space-sky::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--grain); background-size: 160px 160px;
+  opacity: 0.04; mix-blend-mode: overlay;
+}
+
+/* Glass: dark smoked navy, so the sky shows through without turning the panel milky.
+   No white wash and no grain on panels: depth comes from one surface step and a hairline. */
+.workspace-type .space-scene main :is(
+  [data-slot="card"], .brandgenie-card, [data-slot="table-container"], .bg-card, .bg-background,
+  .bg-\[\#06090F\], .bg-\[\#0B0F19\], .bg-\[\#0A0F16\], .bg-\[\#07090E\], .bg-\[\#0B0E14\],
+  .bg-\[\#030712\], .bg-\[\#090d16\], .bg-\[\#080B0F\], .bg-\[\#070A12\], .bg-\[\#0E1424\]
+) {
+  background-color: var(--glass);
+  background-image: none;
+  border-color: var(--glass-line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: none;
+}
+.workspace-type .space-scene .brandgenie-card::before { display: none; }
+/* small inner tiles stay lighter, so glass is never stacked on glass */
+.workspace-type .space-scene main :is([data-slot="card"], .brandgenie-card) :is(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-secondary\/30, .bg-secondary\/40) {
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+/* overlays and menus above the page stay solid enough to read */
+.workspace-type .space-scene :is(.fixed, [role="dialog"], [data-slot="dropdown-menu-content"]) :is(.bg-card, [data-slot="card"], .bg-\[\#0B0F19\], .bg-\[\#070A12\], .bg-\[\#06090F\]) {
+  background-color: var(--glass-strong);
+  background-image: none;
+}
+/* Card's own decorative top line is replaced by the lit edge above */
+.workspace-type .space-scene main [data-slot="card"] > [aria-hidden="true"]:first-child { display: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .workspace-type .space-scene main :is([data-slot="card"], .brandgenie-card, .bg-card) {
+    background-color: var(--glass-strong);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}
